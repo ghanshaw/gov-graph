@@ -15,7 +15,7 @@
 
 import fs from 'fs';
 import { readSources } from '../lib/sources.js';
-import { readDownloads, checkDownloads, expandEntry, keyed, givenKeys, givenSigned, resolveSigned, SIZES_FILE } from '../lib/downloads.js';
+import { readDownloads, checkDownloads, expandEntry, keyed, givenKeys, givenSigned, resolveSigned, fillTemplate, SIZES_FILE } from '../lib/downloads.js';
 import { request, htmlExpected } from '../lib/polite-fetch.js';
 
 const arg = name => {
@@ -111,6 +111,16 @@ async function listLinks(entry) {
   return { urls: [...urls.values()] };
 }
 
+/** One file per record of a JSON index, its address and name filled from the record: { urls, names }. */
+async function listIndex(entry) {
+  const res = await request(entry.index);
+  if (!res.ok) return { error: `${entry.index}: ${res.status} ${res.error ?? ''}`.trim(), urls: [], names: new Map() };
+  const body = await res.json();
+  const records = Array.isArray(body) ? body : Object.values(body).find(Array.isArray) ?? [];
+  const names = new Map(records.map(r => [fillTemplate(entry.url, r), fillTemplate(entry.name, r)]));
+  return { urls: [...names.keys()], names };
+}
+
 /** The download URLs of a DCAT catalog's datasets whose title matches (and, with `match`, URLs matching). */
 async function listCatalog(entry) {
   const res = await request(entry.catalog);
@@ -130,8 +140,15 @@ async function measureProgram(slug, d) {
   const listed = [];
   const errors = [];
   const pages = new Set();
+  const indexNames = new Map();
   for (const e of d.files ?? []) {
-    if (e.catalog) {
+    if (e.index) {
+      const { urls, names, error } = await listIndex(e);
+      if (error) errors.push(error);
+      if (!urls.length && !error) errors.push(`${e.index}: no records`);
+      names.forEach((n, u) => indexNames.set(u, n));
+      listed.push(...urls);
+    } else if (e.catalog) {
       const { urls, error } = await listCatalog(e);
       if (error) errors.push(error);
       if (!urls.length && !error) errors.push(`${e.catalog}: no ${e.match ? `files matching ${e.match} in datasets` : 'datasets'} titled ${e.title}`);
@@ -153,6 +170,8 @@ async function measureProgram(slug, d) {
   await Promise.all(todo.map(async u => {
     sizes.files[u] = { program: slug, ...(await measure(u, pages.has(u), keys.get(u), signed.get(u))), checked: new Date().toISOString().slice(0, 10) };
   }));
+  // A name from an index is kept with the file, measured now or before.
+  indexNames.forEach((name, u) => { if (sizes.files[u]) sizes.files[u].name = name; });
   // Files no longer listed for this program are dropped.
   for (const [u, f] of Object.entries(sizes.files)) if (f.program === slug && !listed.includes(u)) delete sizes.files[u];
   sizes.listing_errors = { ...sizes.listing_errors, [slug]: errors.length ? errors : undefined };

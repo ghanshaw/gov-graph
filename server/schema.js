@@ -544,16 +544,19 @@ export const typeDefs = `#graphql
     series(limit: Int): [ProgramSeries!]!
     downloadPlan: DownloadPlan
     downloadState: String  # to-get | nothing | done; null when not on the download list
+    downloadNotFetched: String   # what is not on disk and why, in a sentence
+    downloadNeeds: String        # why it cannot simply be fetched (label): web pages only, refuses scripts, …
   }
 
   # A program's entry on the download list (seed/data/downloads.json, measured into download-sizes.json;
   # lib/downloads.js) and what of it is not on disk.
   type DownloadPlan {
     checked: String!
-    needs: String          # api-key | scrape | decision: left for the user to settle
+    needs: String          # api-key | scrape | app | refused | decision
     needsLabel: String
     none: String           # why there is no file to fetch
     note: String
+    notFetched: String     # what is not on disk and why, in a sentence
     draft: Boolean!
     entries: JSON!         # the list's entries: { url | list | catalog, years, match, follow, title, note }
     listed: Int!           # files the entries came to when measured

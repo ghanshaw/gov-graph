@@ -332,7 +332,8 @@
     },
     "cdc-hiv-surveillance": {
       "checked": "2026-10-18",
-      "needs": "scrape",
+      "not_fetched": "HIV and AIDS diagnoses (186, 187): www.cdc.gov refuses scripts (403), and AtlasPlus is an interactive tool with no file behind it; not worked around.",
+      "needs": "refused",
       "none": "HIV and AIDS diagnoses (186, 187) are served by AtlasPlus, an interactive tool, and the HIV Surveillance Reports on www.cdc.gov, which refuses scripts (403); data.cdc.gov holds no HIV surveillance datasets."
     },
     "cdc-national-immunization-survey": {
@@ -362,6 +363,7 @@
     },
     "census-american-housing-survey": {
       "checked": "2026-10-18",
+      "not_fetched": "The summary tables (988–1002) are served only by the AHS Table Creator, a web application; the table specifications, which hold the same estimates, are kept.",
       "needs": "scrape",
       "files": [
         { "list": "https://www2.census.gov/programs-surveys/ahs/{year}/", "years": "2015,2017,2019,2021,2023", "match": "Specifications.*\\.xlsx$", "note": "Named differently each year (2015_AHS_Table_Specifications.xlsx, AHS 2023 Table Specifications …). The published estimates for each table cell, by year. The summary tables themselves (988–1002) are served only by the AHS Table Creator, a web application; the folders hold microdata otherwise." }
@@ -405,6 +407,7 @@
     },
     "census-current-population-reports": {
       "checked": "2026-10-17",
+      "not_fetched": "Every year of the snapshot tables (31, 32, 34, 37, 40, 41, 57, 58, …): waiting on the decision about how snapshot tables are shown.",
       "needs": "decision",
       "note": "The snapshot tables (31, 32, 34, 37, 40, 41, 57, 58, 65, 66, 71, 90, 131, 148, 273, 400, 401, 568, 601, 650) are printed one year at a time in the yearly detailed tables (demo/tables/<topic>/<year>/); only the published time series and the latest year's income and poverty tables are listed. Whether to take every year of the snapshot tables waits on the open question of how snapshots are shown.",
       "files": [
@@ -439,6 +442,7 @@
     },
     "census-government-statistics": {
       "checked": "2026-10-18",
+      "not_fetched": "The 2023 public school finance summary tables (elsec23_sumtables.xlsx): Census’s firewall rejects every request for this one file (2026-10-21); the other 2023 files came through.",
       "files": [
         { "list": "https://www2.census.gov/programs-surveys/gov-finances/tables/{year}/", "years": "2008-2024", "recursive": true, "match": "\\.(xlsx?|zip|txt)$", "note": "State and local finances (435–460, 550 is aspp)." },
         { "list": "https://www2.census.gov/programs-surveys/school-finances/tables/{year}/", "years": "2008-2024", "recursive": true, "match": "\\.(xlsx?|zip)$", "note": "261." },
@@ -560,6 +564,7 @@
     },
     "cms-program-statistics": {
       "checked": "2026-10-18",
+      "not_fetched": "CMS-64 Financial Management Reports for fiscal 2014–2024 except 2016 (151, 152, 145): www.medicaid.gov refuses scripts (Akamai); data.medicaid.gov has fiscal 2016 only.",
       "files": [
         { "catalog": "https://data.cms.gov/data.json", "title": "^CMS Program Statistics - (Medicare Total Enrollment|Original Medicare Enrollment|Medicare Advantage & Other Health Plan Enrollment|Medicare-Medicaid Dual Enrollment)", "note": "Medicare enrollment by state, yearly (146, 147)." },
         { "url": "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy{year}.zip", "years": "2018-2024", "note": "CMS-64 Financial Management Reports, payments by state and service (151, 152, 145), one zip a fiscal year. www.medicaid.gov refuses scripts (Akamai, 2026-10-18; again 2026-10-21), so these are listed but not fetched." },
@@ -854,6 +859,7 @@
     },
     "fbi-uniform-crime-reporting": {
       "checked": "2026-10-21",
+      "not_fetched": "National and state estimates for years before 2005 (306, 308, 314, 321): not offered as a file, and the API routes tried did not answer. The NIBRS indicator tables (50 GB) are left out by choice.",
       "note": "Not found as a file (2026-10-21): the national and state estimates for years before 2005 (306, 308, 314, 321); the CDE’s pages draw them from its API, whose estimate routes did not answer at the addresses tried.",
       "files": [
         { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/cargo-theft-2020.zip", "signed": "key", "note": "Every file the Crime Data Explorer’s download pages offer (its own lists, assets/JSON/downloads/*.json, read 2026-10-21): Crime in the United States by year 2020–2025 (estimations, expanded homicide and offense tables, persons arrested, cargo theft, human trafficking), hate crime 2020–2025, officers killed and assaulted, NIBRS estimates, and the trend tables (rcn/, from 2005). The site hands each file out through a short-lived address from /LATEST/s3/signedurl, which needs no key. Not taken: the master files (agency-level records, 1985–2025), NIBRS incident files by state, and the NIBRS indicator tables (indicator/<year>/Indicator_Tables_<year>.zip, 6–21 GB a year, 50 GB for 2021–2024)." },
@@ -1344,6 +1350,7 @@
     },
     "nces-school-crime-and-safety": {
       "checked": "2026-10-18",
+      "not_fetched": "16 spreadsheets NCES’s table pages link no longer exist (404); the pages, which print the same tables, are kept instead.",
       "files": [
         { "list": "https://nces.ed.gov/programs/crime/tables.asp", "page": true, "follow": "/(surveys/ssocs|programs/crime)/tables/[^/]+\\.asp$", "match": "/xls/[^/]+\\.xlsx?$", "note": "The School Survey on Crime and Safety and School Crime Supplement tables, every year (247–251); the _se files are standard errors." },
         { "url": "https://nces.ed.gov/surveys/ssocs/tables/all_2016_tab_07.asp", "note": "NCES’s table pages link spreadsheets that are gone (404, 2026-10-21); each page prints its table, so the page is kept in their place." },
@@ -1357,6 +1364,7 @@
     },
     "nces-schools-and-staffing": {
       "checked": "2026-10-18",
+      "not_fetched": "25 spreadsheets NCES’s table pages link no longer exist (404); the pages, which print the same tables, are kept instead.",
       "files": [
         { "list": "https://nces.ed.gov/surveys/ntps/tables_list.asp", "page": true, "follow": "/surveys/ntps/tables/[^/]+\\.asp$", "match": "/surveys/ntps/xls/[^/]+\\.xlsx?$", "note": "National Teacher and Principal Survey tables (SASS’s successor; 239, 255, 257, 258, 266)." },
         { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps1516_20180119003_s1n.asp", "note": "NCES’s table pages link spreadsheets that are gone (404, 2026-10-21); each page prints its table, so the page is kept in their place." },
@@ -1416,16 +1424,19 @@
     },
     "nci-seer": {
       "checked": "2026-10-18",
-      "needs": "scrape",
+      "not_fetched": "Cancer survival and new cases (182): served only by SEER*Explorer, a web application; the Cancer Statistics Review, its printed tables, ended with 1975–2017.",
+      "needs": "app",
       "none": "Survival and new cases (182) are served by SEER*Explorer, a web application with CSV export; the Cancer Statistics Review (seer.cancer.gov/archive/csr/) ended with 1975–2017 as PDF tables."
     },
     "ncjj-juvenile-court-statistics": {
       "checked": "2026-10-18",
-      "needs": "scrape",
+      "not_fetched": "Delinquency cases (340, 341): served only by Easy Access to Juvenile Court Statistics, a web application.",
+      "needs": "app",
       "none": "Delinquency cases (340, 341) are served by Easy Access to Juvenile Court Statistics, a web application (OJJDP Statistical Briefing Book)."
     },
     "ncsc-court-statistics-project": {
       "checked": "2026-10-17",
+      "not_fetched": "State court caseloads: printed only in reports (PDF) and shown in an interactive viewer; no data file.",
       "needs": "scrape",
       "none": "No data file found on the publisher’s site (2026-10-17); the figures are printed in reports (PDF) or web pages."
     },
@@ -1641,13 +1652,17 @@
       ]
     },
     "opm-federal-workforce-data": {
-      "checked": "2026-10-18",
-      "needs": "scrape",
-      "none": "data.opm.gov (FedScope’s successor; 496–501) builds its download links in the browser; the page serves only a data dictionary to scripts."
+      "checked": "2026-10-21",
+      "files": [
+        { "index": "https://data.opm.gov/api/v1/files/employment?current=true", "url": "https://data.opm.gov/api/v1/files/employment/{year}/{month}/{version}/download", "name": "{filename}.parquet", "note": "Record-level files from OPM’s personnel records, one a month for each dataset (employment: everyone on the rolls at month’s end, from March 2005; accessions and separations: the personnel actions of the month, from January 2005), as Parquet, through the site’s open API (no key). Only the current version of each month is taken." },
+        { "index": "https://data.opm.gov/api/v1/files/accessions?current=true", "url": "https://data.opm.gov/api/v1/files/accessions/{year}/{month}/{version}/download", "name": "{filename}.parquet" },
+        { "index": "https://data.opm.gov/api/v1/files/separations?current=true", "url": "https://data.opm.gov/api/v1/files/separations/{year}/{month}/{version}/download", "name": "{filename}.parquet" }
+      ]
     },
     "optn-transplant-data": {
       "checked": "2026-10-18",
-      "needs": "scrape",
+      "not_fetched": "Transplants by organ and year (181): OPTN’s national data reports are a web application that refuses scripts (403); not worked around.",
+      "needs": "refused",
       "none": "Transplants by organ and year (181) are OPTN’s national data reports, a web application, which refused the sizer’s requests (403)."
     },
     "pew-internet-surveys": {

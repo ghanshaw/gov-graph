@@ -192,6 +192,7 @@ async function downloadPlan(slug) {
   const toGet = missing.length > 0 || listingErrors.length > 0 || Boolean(d.needs);
   return {
     checked: d.checked, needs: d.needs ?? null, needsLabel: NEEDS[d.needs] ?? null, none: d.none ?? null, note: d.note ?? null,
+    notFetched: d.not_fetched ?? null,
     draft: Boolean(d.draft), entries: d.files ?? [],
     listed: files.length, listedBytes: files.reduce((n, f) => n + (f.bytes ?? 0), 0), have: files.length - missing.length,
     missing, listingErrors, toGet,
@@ -269,6 +270,9 @@ export const sourceResolvers = {
     downloadPlan: d => downloadPlan(d.slug),
     // to-get | nothing | done, or null when it is not on the download list.
     downloadState: async d => (await downloadPlan(d.slug))?.state ?? null,
+    // What is not on disk and why, in a sentence (downloads.json `not_fetched`), with the reason's label.
+    downloadNotFetched: async d => (await downloadPlan(d.slug))?.notFetched ?? null,
+    downloadNeeds: async d => (await downloadPlan(d.slug))?.needsLabel ?? null,
     // The Abstract's tables that cite this program.
     abstractTables: d => coverageReport().byProgram.get(d.slug) ?? [],
     // Files by the folder they are in, in path order.

@@ -149,6 +149,11 @@ export default function DataSources() {
                       {d.seriesCount > 0 && ` · ${d.seriesCount.toLocaleString()} series`}
                       {d.abstractTableCount > 0 && ` · ${d.abstractTableCount} Abstract ${d.abstractTableCount === 1 ? 'table' : 'tables'}`}
                     </span>
+                    {d.downloadNotFetched && (
+                      <span className="sub source-not-fetched">
+                        <strong>Not fetched{d.downloadNeeds ? ` (${d.downloadNeeds.toLowerCase()})` : ''}:</strong> {d.downloadNotFetched}
+                      </span>
+                    )}
                     {d.inAbstract === false && (
                       <span className="sub source-flag" title={d.outsideAbstract}>Not in the Statistical Abstract: {d.outsideAbstract}</span>
                     )}

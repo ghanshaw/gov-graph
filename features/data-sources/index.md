@@ -139,6 +139,11 @@ here. The Abstract's coverage report (`features/statistical-abstract`, Phase 3) 
 - `courtlistener.com/scotus-slip-opinions.json` is GovGraph's own match list, not a download.
 
 ## Done
+- [x] Not-fetched notes (2026-10-22): every program on the download list with something missing has `not_fetched`, a
+  sentence saying what and why, shown under its row on `/sources` ("Not fetched (the site refuses scripts): …") and in
+  its Download list; `needs` gains `app` (only a web application) and `refused` (the site refuses scripts). OPM's
+  Federal Workforce Data through its open API (`index` entries: a JSON list of records filling each file's address and
+  name): employment, accessions and separations, every month from 2005, as Parquet (728 files, 13.9 GB measured)
 - [x] Still-to-get pass over 16 programs (2026-10-21). Downloader: `--retry` tries files that failed when measured and
   records what they answer now; entries may carry `key` (an API key from `server/.env`, never written down) and
   `signed` (a URL that hands out a short-lived address, logged under the URL asked). Got: the Census International

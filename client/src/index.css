@@ -1226,6 +1226,8 @@ ol.usc-outline > li { position: relative; padding-left: 16px; }
 /* ── Data sources (pages/DataSources.jsx, SourceProgram.jsx) ─────────────── */
 .records td.date .sub { display: block; margin-top: 3px; font-size: 11.5px; }
 .records td.title .source-flag { color: var(--warn); }
+.records td.title .source-not-fetched { color: var(--muted); }
+.records td.title .source-not-fetched strong { font-weight: 600; color: var(--text); }
 .section-title small { margin-left: 8px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .source-terms { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 14px; line-height: 1.55; max-width: 760px; }
 .source-terms dt { color: var(--muted); font-size: 13px; }

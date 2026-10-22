@@ -626,6 +626,9 @@ program (`sources.test.js`, and the loader reports files that match none).
 - Downloads (2026-10-21): a file fetched by `fetch-downloads.js` belongs to the program whose `downloads.json` entry
   listed it (`plannedFiles`, `lib/downloads.js`), so every file in the data folder has a program. Each program page shows
   its download list and what of it is not on disk (`SourceProgram.downloadPlan`); `/sources` filters by Downloads.
+  Entries may name an API key from `.env` (`key`; never written down), a short-lived-address URL (`signed`, the FBI's
+  CDE) or a JSON index of files (`index`, OPM); `fetch-downloads.js --retry` retries failed files. A program with
+  something missing says what and why in `not_fetched`, shown under its row on `/sources` (2026-10-22).
 - The list page has a search field (every word must appear in a program's name, description, notes or its
   organizations' names) that combines with the rail's filters; it is not kept in the URL.
 - Every downloader calls `recordFetch(file, url, { archive })` (`lib/data-dir.js`), which appends to

@@ -37,6 +37,9 @@ test('entries are checked', () => {
   const check = files => checkDownloads({ programs: { p: { checked: '2026-10-18', files } } }, sources);
   assert.deepEqual(check([{ catalog: 'https://x/data.json', title: 'Enrollment' }]), []);
   assert.deepEqual(check([{ catalog: 'https://x/data.json' }]), ['p: a catalog needs title']);
-  assert.deepEqual(check([{ url: 'https://x/a', list: 'https://x/' }]), ['p: an entry needs url, list or catalog']);
+  assert.deepEqual(check([{ url: 'https://x/a', list: 'https://x/' }]), ['p: an entry needs url, list, catalog or index']);
+  assert.deepEqual(check([{ index: 'https://x/files', url: 'https://x/{year}/download', name: '{filename}.parquet' }]), []);
+  assert.deepEqual(check([{ index: 'https://x/files', url: 'https://x/{year}/download' }]), ['p: an index needs a url and a name to fill from each record']);
+  assert.deepEqual(check([{ url: 'https://x/a?key=1' }]), ['p: https://x/a?key=1 carries a key; name it in key instead']);
   assert.deepEqual(check([{ list: 'https://x/page', page: true, follow: '(' }]), ['p: bad follow (']);
 });

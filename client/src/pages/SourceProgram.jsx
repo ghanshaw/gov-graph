@@ -235,7 +235,8 @@ function DownloadList({ plan }) {
     <section className="page-section">
       <h2 className="section-title">Download list <small>{summary}</small></h2>
       <dl className="source-terms">
-        {plan.needsLabel && <><dt>Left to settle</dt><dd><span className="chip">{plan.needsLabel}</span></dd></>}
+        {plan.notFetched && <><dt>Not fetched</dt><dd>{plan.notFetched}</dd></>}
+        {plan.needsLabel && <><dt>Why</dt><dd><span className="chip">{plan.needsLabel}</span></dd></>}
         {plan.none && <><dt>No file</dt><dd>{plan.none}</dd></>}
         {plan.note && <><dt>Note</dt><dd>{plan.note}</dd></>}
         {plan.listed > 0 && (
