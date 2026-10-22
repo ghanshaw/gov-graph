@@ -81,7 +81,8 @@
       "births-deaths-marriages-and-divorces/deaths/death-rates": {"category": "births-deaths-marriages-and-divorces/deaths", "basis": "table", "tables": [110, 128], "reason": "Tables 110 and 128 print death rates by age (128: suicide, by sex, race and age)."},
       "births-deaths-marriages-and-divorces/deaths/infant-mortality-rates": {"category": "births-deaths-marriages-and-divorces/deaths", "basis": "table", "tables": [114, 115], "reason": "Tables 114 and 115 print infant and neonatal mortality rates."},
       "births-deaths-marriages-and-divorces/life-expectancy/life-expectancy": {"category": "births-deaths-marriages-and-divorces/life-expectancy", "basis": "table", "tables": [104, 105, 106, 108], "reason": "Tables 104–106 and 108 print life expectancy at birth and at selected ages, by race, sex and state."},
-      "births-deaths-marriages-and-divorces/life-expectancy/survivors-to-age": {"category": "births-deaths-marriages-and-divorces/life-expectancy", "basis": "table", "tables": [106], "reason": "Table 106 prints the number of survivors out of 100,000 born alive at selected ages (the life table’s l(x))."}
+      "births-deaths-marriages-and-divorces/life-expectancy/survivors-to-age": {"category": "births-deaths-marriages-and-divorces/life-expectancy", "basis": "table", "tables": [106], "reason": "Table 106 prints the number of survivors out of 100,000 born alive at selected ages (the life table’s l(x))."},
+      "health-and-nutrition/health-expenditures/national-health-expenditures": {"category": "health-and-nutrition/health-expenditures", "basis": "table", "tables": [134, 135, 136, 137, 138, 139, 140, 141], "reason": "Tables 134–141 print national health expenditures by type, source of funds and sponsor (CMS’s National Health Expenditure Accounts)."}
     }
   },
   "comparative-agendas": {
@@ -165,7 +166,8 @@
       "births-deaths-marriages-and-divorces/deaths/death-rates": {"category": "300", "basis": "judgement", "reason": "Health, General, as for deaths."},
       "births-deaths-marriages-and-divorces/deaths/infant-mortality-rates": {"category": "300", "basis": "judgement", "reason": "Health, General, as for deaths."},
       "births-deaths-marriages-and-divorces/life-expectancy/life-expectancy": {"category": "300", "basis": "judgement", "reason": "Health, General, as for deaths."},
-      "births-deaths-marriages-and-divorces/life-expectancy/survivors-to-age": {"category": "300", "basis": "judgement", "reason": "Health, General, as for life expectancy."}
+      "births-deaths-marriages-and-divorces/life-expectancy/survivors-to-age": {"category": "300", "basis": "judgement", "reason": "Health, General, as for life expectancy."},
+      "health-and-nutrition/health-expenditures/national-health-expenditures": {"category": "300", "basis": "judgement", "reason": "Health, General: “issues related generally to health care”; national health spending covers all of it, not insurance alone."}
     }
   }
 }

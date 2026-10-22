@@ -459,6 +459,24 @@ Book order. **Section 1, Population:**
   indicators to 2026 (`76vv-a7x8`, `489q-934x`, `jqwm-z2g9`), the leading-causes rankings (118–122), NSFG, the ART
   summary, the marriage and divorce rates (133).
 
+**Section 3, Health and Nutrition** (begun 2026-10-22, with Section 2's remaining items above still to read):
+- **National health expenditures (tables 134–141; 2026-10-22).** CMS's National Health Expenditure Accounts, historical
+  release of January 2026 (data 1960–2024), read straight from the downloaded zips by `server/lib/nhe-series.js`;
+  `server/seed/build-nhe-series.js` writes `nhe-series.json`; load with `--source nhe`. 426 series, yearly (dated
+  January 1), as printed: NHE2024.csv's every type of spending (20 blocks: total, health consumption, personal health
+  care and its ten services, administration and net cost of insurance, public health, investment, research,
+  structures and equipment) by every source of funds (out of pocket; health insurance and its programs, with
+  Medicaid's and CHIP's federal and state and local shares; other third parties; CMS programs), in millions; Table 1's
+  per capita amounts, annual percent change, percent distribution and share of GDP; Table 5's sponsors (businesses,
+  households, other private, federal, state and local), 1987–2024 in billions. One measure (national health
+  expenditures) with breakdowns `health_spending`, `health_payer`, `health_sponsor`; publisher `cms`. Names are
+  "Hospital Spending Paid by Medicare"; five long types have a short form used only where a name would pass 80
+  characters (the federal and state and local shares of maternal and child health and vocational rehabilitation).
+  Table 5's percent rows are not read (CMS prints the first of each as a fraction, the rest as percents), nor Tables
+  5-1 to 5-6, Table 2's per capita by service (137 `partly`), or the projections (on disk). Placed in the Abstract's
+  Health Expenditures and CAP 300. Program `cms-national-health-expenditures` collected. Table 142 (medical CPI) was
+  already `have`.
+
 ## Open questions
 - **Economy tabs.** They cross-list (tariff revenue is under Trade and under Tax revenue; see
   `features/series-dimensions`). Keep them as they are and use the Abstract's order only in the catalogue, or

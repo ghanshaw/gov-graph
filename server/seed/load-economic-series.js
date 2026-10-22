@@ -91,6 +91,8 @@ function readSource(s) {
     if (!files.has(file)) files.set(file, file.endsWith('.xlsx') ? { rows: readXlsx(file), indents: readXlsxIndents(file) } : parseCsv(fs.readFileSync(file, 'utf8')));
     return files.get(file);
   };
+  // CMS's health expenditure files are read from their zips by lib/nhe-series.js itself.
+  if (s.source === 'nhe') return null;
   // DHS's Yearbook shows a row's depth by its indent.
   if (s.source === 'dhs-yearbook') return (url, sheet) => {
     const key = `${mirrorFile(url)}#${sheet}#indents`;

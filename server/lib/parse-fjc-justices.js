@@ -10,8 +10,8 @@
  * which Justices sat on a given day still comes from naturalCourts.js.
  */
 
-/** A small CSV reader: quoted fields, doubled quotes, newlines inside quotes. */
-export function parseCsv(text) {
+/** A small CSV reader: quoted fields, doubled quotes, newlines inside quotes. Rows as arrays of cells. */
+export function parseCsvRows(text) {
   const rows = [];
   let row = [];
   let field = '';
@@ -30,7 +30,12 @@ export function parseCsv(text) {
     } else field += ch;
   }
   if (field || row.length) { row.push(field); rows.push(row); }
-  const [header, ...body] = rows;
+  return rows;
+}
+
+/** CSV rows as objects keyed by the header row. */
+export function parseCsv(text) {
+  const [header, ...body] = parseCsvRows(text);
   const keys = header.map(k => k.replace(/^﻿/, ''));
   return body.filter(r => r.length > 1).map(r => Object.fromEntries(keys.map((k, i) => [k, r[i] ?? ''])));
 }

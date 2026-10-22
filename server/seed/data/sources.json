@@ -1547,9 +1547,9 @@
       "description": "Spending on health care by type of service and source of funds, yearly from 1960, with projections; by CMS’s Office of the Actuary.",
       "homepage": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data",
       "licence": { "type": "public-domain" },
-      "access": { "used": [], "best": "file" }, "collected": false,
+      "access": { "used": ["file"], "note": "Zips of CSV and Excel files on the historical and projected pages, replaced each year. Read: the historical accounts released January 2026 (NHE2024.csv, the summary, Table 5's sponsors); the projections are on disk, not read." },
       "status": "active",
-      "paths": []
+      "paths": ["cms.gov/files/zip/national-health-expenditures-", "cms.gov/files/zip/nhe-"]
     },
     {
       "slug": "medicare-trustees-report", "name": "Medicare Trustees Report",
