@@ -167,7 +167,7 @@ export default function TimelineChart({ events, rangeStart, rangeEnd, terms = nu
     scrollEl.addEventListener('scroll', onScroll, { passive: true });
     return () => { scrollEl.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
   }, [scrollEl]);
-  // Zooming keeps the same date under the focus: the pointer for a wheel or pinch, the middle of the
+  // Zooming keeps the same date under the focus: the pointer for a wheel, the middle of the
   // visible part for the buttons. Before the zoom the focus is noted as a fraction of the time axis;
   // after it, the chart is scrolled to put that fraction back under the focus.
   const anchorRef = useRef(null);
@@ -198,12 +198,14 @@ export default function TimelineChart({ events, rangeStart, rangeEnd, terms = nu
     return () => obs.disconnect();
   }, [scrollEl]);
 
-  // Scrolling up or down over the chart zooms; sideways scrolls it.
+  // Scrolling up or down over the chart zooms; sideways scrolls it. A trackpad pinch (a wheel event with ctrlKey)
+  // does not zoom the chart; it is left to the browser.
   useEffect(() => {
     const el = scrollEl;
     if (!el) return;
     const onWheel = (e) => {
-      if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      if (e.ctrlKey) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         e.preventDefault();
         anchorAt(e.clientX);
         setZoom(z => clamp(z * (e.deltaY > 0 ? 1 / 1.12 : 1.12), ZOOM_MIN, ZOOM_MAX));
