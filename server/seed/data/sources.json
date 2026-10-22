@@ -3525,9 +3525,9 @@
       "description": "Spending of consumer units by category and characteristics, yearly.",
       "homepage": "https://www.bls.gov/cex/",
       "licence": { "type": "public-domain" },
-      "access": { "used": [], "best": "file" }, "collected": false,
+      "access": { "used": ["bulk"], "best": "bulk", "note": "BLS’s cx survey files (download.bls.gov/pub/time.series/cx): every published series by item and household group, yearly from 1984. The metropolitan-area tables (685) are on disk, not read." },
       "status": "active",
-      "paths": []
+      "paths": ["download.bls.gov/pub/time.series/cx/"]
     },
     {
       "slug": "bls-occupational-employment-and-wages", "name": "Occupational Employment and Wage Statistics (OEWS)",

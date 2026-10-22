@@ -19,6 +19,7 @@ import { CENSUS_TABLE_MEASURES, censusTableDimensions } from './census-tables.js
 import { DHS_MEASURES, dhsDimensions } from './dhs-yearbook.js';
 import { NCHS_MEASURES, nchsDimensions } from './nchs-series.js';
 import { NHE_MEASURES, nheDimensions } from './nhe-series.js';
+import { CX_MEASURES, cxDimensions } from './cx-series.js';
 
 const V = (label, parent) => (parent ? { label, parent } : { label });
 export const DIMENSIONS = {
@@ -250,6 +251,13 @@ for (const [id, d] of Object.entries(nheDimensions())) {
   for (const [value, v] of Object.entries(d.values)) DIMENSIONS[id].values[value] ??= V(v.label, v.parent);
 }
 for (const [key, m] of Object.entries(NHE_MEASURES)) MEASURES[key] = { label: m.label, dims: m.dims };
+// The Consumer Expenditure Survey (lib/cx-series.js): what households spend on, and BLS's household groups, which join
+// the breakdowns already in use (age, race, region, household size, income fifth, education) where they mean the same.
+for (const [id, d] of Object.entries(cxDimensions())) {
+  DIMENSIONS[id] ??= { label: d.label, values: {} };
+  for (const [value, v] of Object.entries(d.values)) DIMENSIONS[id].values[value] ??= typeof v === 'string' ? V(v) : V(v.label, v.parent);
+}
+for (const [key, m] of Object.entries(CX_MEASURES)) MEASURES[key] = { label: m.label, dims: m.dims };
 for (const [key, m] of Object.entries(CPS_MEASURES)) {
   if (MEASURES[key]) MEASURES[key].dims = [...new Set([...MEASURES[key].dims, ...m.dims])];
   else MEASURES[key] = { label: m.label, dims: m.dims };

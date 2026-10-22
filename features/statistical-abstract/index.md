@@ -507,6 +507,28 @@ Book order. **Section 1, Population:**
   5-1 to 5-6, Table 2's per capita by service (137 `partly`), or the projections (on disk). Placed in the Abstract's
   Health Expenditures and CAP 300. Program `cms-national-health-expenditures` collected. Table 142 (medical CPI) was
   already `have`.
+- **Medicare and Medicaid (144–153): skipped for now** (user, 2026-10-22). On disk: the 2022–2026 Trustees Reports'
+  expanded tables, Medicare enrollment by state (data.cms.gov) and Medicaid and CHIP enrollment (data.medicaid.gov); the
+  CMS-64 spending reports by state were not fetched (medicaid.gov refuses scripts).
+- **Consumer Expenditure Survey (tables 143, 684, 686–688, 1148, 1232; 2026-10-22).** BLS's `cx` survey file, as the CPS:
+  the rows each table prints, hand-kept as cx codes in `server/seed/data/cx-tables.json` (table 684's rows matched to cx
+  items by text; ten renamed since 2009 set by hand: total spending, maintenance and repairs of owned homes, small
+  appliances, children under 2, gasoline, vehicle rentals, public transportation, pets and toys, other entertainment,
+  pensions), crossed with each table's household groups (demographics and characteristics codes).
+  `server/seed/build-cx-series.js` finds them in cx.series (2,879, none missing) and writes `cx-series.json`;
+  `server/lib/cx-series.js` labels and names them; slugs `cx--<series id>`; coverage names a table's rows as `cx:684`.
+  Yearly from 1984 (Hispanic origin from 1994, Asian from 2003; education groups end 2012, the old income ranges 2015),
+  averages per consumer unit in dollars, consumer units in thousands. Three measures in the Abstract's Consumer
+  Expenditures: household spending (breakdown `ce_item`, 99 items with BLS's nesting), consumer unit income (`taxes`:
+  before, after) and consumer units; CAP 100 (spending, income) and 2013 (units). Groups join the breakdowns in use
+  (`age`, `race` with new values for BLS's "all but Black" groupings, `hispanic_origin`, `region`, `household_size`,
+  `income_group` for income fifths, `education` with associate and graduate degrees) plus `income_range` (every range BLS
+  has printed: before 2003, 2003–2015 as the Abstract printed them, and from 2015). Names: "Household Spending on Food at
+  Home, Householder 25 to 34"; long items have short names in `SHORT`. Not loaded: the tables' averages per unit
+  (people, earners, vehicles, age), percent distributions, sources of income, taxes, assets, gifts, shares of spending,
+  and the metropolitan-area tables (685, on disk). 688 `have`; 143, 684, 686, 687, 1148, 1232 `partly`. Loaded in nine
+  transactions of up to 350 series (the remote session's three-minute limit). Program `bls-consumer-expenditure-survey`
+  collected.
 
 ## Open questions
 - **Economy tabs.** They cross-list (tariff revenue is under Trade and under Tax revenue; see
@@ -560,5 +582,5 @@ Book order. **Section 1, Population:**
 - [ ] Phase 5: population/ACS tables in hand (demographic loader)
 - [x] Phase 5a: the download list for the 279 programs still to collect, measured: 22.75 GB in 21,601 files; 87 with no file (2026-10-18)
 - [x] Phase 5b: download everything (throttled, logged): 21,245 files, 33 GB (2026-10-19)
-- [ ] Phase 5c: load section by section from disk (book order; Section 1: projections, estimates by age, sex, race, families and living arrangements, immigration done; the rest of Census paused 2026-10-19, see Phase 5c; Section 2: NCHS's final, provisional, life table, leading-cause and marriage tables built 2026-10-22, to load)
+- [ ] Phase 5c: load section by section from disk (book order; Section 1: projections, estimates by age, sex, race, families and living arrangements, immigration done; the rest of Census paused 2026-10-19, see Phase 5c; Section 2: NCHS's final, provisional, life table, leading-cause and marriage tables built 2026-10-22, to load; Section 3: national health expenditures 2026-10-22, Medicare and Medicaid skipped for now, Consumer Expenditure Survey 2026-10-22)
 - [ ] Phase 5: collect, section by section

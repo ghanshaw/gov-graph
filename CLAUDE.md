@@ -61,6 +61,11 @@ Connection string is in Supabase dashboard → Settings → Database.
 The direct host (`db.<ref>.supabase.co`) has an IPv6 address only. If it fails with
 `ENOTFOUND`, check whether the project is paused and whether the network resolves IPv6;
 the pooler connection string is the IPv4 alternative.
+Remote Claude sessions working on this Mac's folders run in a sandboxed VM that resolves no IPv6 and reaches Postgres only
+when the account allows all network domains (user, 2026-10-22). There, loaders run with `DATABASE_URL` pointed at the session
+pooler, built from `server/.env` without changing it: host `aws-1-us-west-2.pooler.supabase.com`, port 5432, user
+`postgres.<ref>`. A load that runs longer than about three minutes must be split (`--series` lists), since a detached
+process there is stopped.
 
 ### Live tables (as of 2026-10-02)
 
@@ -685,8 +690,8 @@ database) gives every table `programs` (slugs in `sources.json`), `coverage`, `s
 
 - `coverage`: `have` (every series it prints is loaded), `partly`, `wanted`, `licensed` (only for licensed programs),
   `discontinued` (the note names the successor), `unpublished` and `compiled` (no programs; the Abstract built it from
-  unpublished data or from sources named in footnotes). Totals (2026-10-22, through Section 3's health expenditures): 60 have, 69
-  partly, 1,085 wanted, 95 licensed, 67 discontinued, 25 unpublished, 5 compiled.
+  unpublished data or from sources named in footnotes). Totals (2026-10-22, through the Consumer Expenditure Survey): 61 have, 83
+  partly, 1,070 wanted, 95 licensed, 67 discontinued, 25 unpublished, 5 compiled.
 - `shape`: `time-series`, `by-place`, `snapshot`. `in_hand`: the publisher's file is in the data folder, not loaded (25; 81 before Phase 5).
 - `series` (required for have / partly, only for them): what is loaded, as series slugs, measures (a measure covers its
   national series and every place), `nipa:T20100` (a NIPA table's lines) or `prefix--*` (a family of published groups, e.g. `unemployment-rate--*`). The page
@@ -718,7 +723,7 @@ parameter, which "Loaded:" names would link to.
 | 5. Collect | Load the publisher's current data, label, name, place; first the 81 tables whose files were in hand | **Under way**: 20 NIPA tables (2026-10-15); 5 CPI, 20 CPS, 4 EIA, 2 H.15, 2 home-price, 2 OMB tables and 691 (2026-10-17); then 5c below. 60 have, 69 partly, 1,085 wanted (2026-10-22) |
 | 5a. Inventory | For each of the 279 programs still to collect (cited by wanted or partly tables, not licensed): the files, in `server/seed/data/downloads.json` (checked by `server/lib/downloads.js`), measured by `server/seed/size-downloads.js` into `download-sizes.json` (HEAD requests; nothing downloaded) | Done (2026-10-18): 22.75 GB in 21,601 files, 192 programs; 87 with no file (64 only in PDFs or pages, 5 to decide, 4 key-only); details in the feature file |
 | 5b. Download | Everything in one throttled run (`server/seed/fetch-downloads.js`, through `server/lib/polite-fetch.js`: 2 requests at a time per host, backing off on 429), each file through `recordFetch` | Done (2026-10-19): 21,245 files, 33 GB (the files 5a could not size added 10 GB); a re-run skips files on disk |
-| 5c. Load | Section by section from disk, in book order; snapshot tables at their latest edition only, by-place tables for the nation and states only (user, 2026-10-19). Census printed tables through `server/lib/census-tables.js`, its years-down history tables (families, CPS) through `server/lib/census-history.js` (series list built into `census-tables.json` by `build-census-tables.js`; `--source census-tables`). DHS's immigration Yearbook through `server/lib/dhs-yearbook.js` (`build-dhs-yearbook.js` → `dhs-yearbook.json`; `--source dhs-yearbook`; rows indented, not dotted: `readXlsxIndents`; coverage names a DHS table as `dhs:6`). NCHS's vital statistics tables on data.cdc.gov through `server/lib/nchs-series.js` (`build-nchs-series.js` → `nchs-series.json`; `--source nchs`; states as places; rates per 1,000 or 100,000 have form `per-population`). CMS's National Health Expenditure Accounts through `server/lib/nhe-series.js` (read from the zips; `build-nhe-series.js` → `nhe-series.json`; `--source nhe`) | **Under way**: Section 1 (projections 3, 9, 12; estimates by age, sex, race 5–8, 10; families and living arrangements 56, 59–62, 67–69, 72; immigration 43, 44, 46–51). The rest of Section 1's Census tables paused (user, 2026-10-19; list in the feature file). Section 2: NCHS births, deaths, infant mortality, life expectancy, Health, United States 2020–2021's mortality tables, and the U.S. (2018–2024) and state (2018–2022) life tables (78–80, 84, 85, 89, 104–106, 108, 110, 111, 113–115, 117, 123–126, 128, 129, all partly). Section 3: CMS's national health expenditures 1960–2024 by type, source of funds and sponsor (134–141; 137 partly; 2026-10-22) |
+| 5c. Load | Section by section from disk, in book order; snapshot tables at their latest edition only, by-place tables for the nation and states only (user, 2026-10-19). Census printed tables through `server/lib/census-tables.js`, its years-down history tables (families, CPS) through `server/lib/census-history.js` (series list built into `census-tables.json` by `build-census-tables.js`; `--source census-tables`). DHS's immigration Yearbook through `server/lib/dhs-yearbook.js` (`build-dhs-yearbook.js` → `dhs-yearbook.json`; `--source dhs-yearbook`; rows indented, not dotted: `readXlsxIndents`; coverage names a DHS table as `dhs:6`). NCHS's vital statistics tables on data.cdc.gov through `server/lib/nchs-series.js` (`build-nchs-series.js` → `nchs-series.json`; `--source nchs`; states as places; rates per 1,000 or 100,000 have form `per-population`). CMS's National Health Expenditure Accounts through `server/lib/nhe-series.js` (read from the zips; `build-nhe-series.js` → `nhe-series.json`; `--source nhe`). BLS's Consumer Expenditure Survey through `server/lib/cx-series.js` (rows and household groups hand-kept as cx codes in `cx-tables.json`; `build-cx-series.js` → `cx-series.json`; coverage names a table's rows as `cx:684`) | **Under way**: Section 1 (projections 3, 9, 12; estimates by age, sex, race 5–8, 10; families and living arrangements 56, 59–62, 67–69, 72; immigration 43, 44, 46–51). The rest of Section 1's Census tables paused (user, 2026-10-19; list in the feature file). Section 2: NCHS births, deaths, infant mortality, life expectancy, Health, United States 2020–2021's mortality tables, and the U.S. (2018–2024) and state (2018–2022) life tables (78–80, 84, 85, 89, 104–106, 108, 110, 111, 113–115, 117, 123–126, 128, 129, all partly). Section 3: CMS's national health expenditures 1960–2024 by type, source of funds and sponsor (134–141; 137 partly; 2026-10-22); Medicare and Medicaid (144–153) skipped for now (user, 2026-10-22); BLS's Consumer Expenditure Survey, 2,879 series (143, 684, 686–688, 1148, 1232; 688 have, the rest partly; 2026-10-22) |
 
 **Phase 5, national accounts (2026-10-15).** Whole publisher tables, yearly and quarterly where both are printed
 (user). `server/lib/nipa-series.js` lists 15 measures, each drawing every line of some NIPA tables (31 tables, 2,439
@@ -736,6 +741,13 @@ The CPS (2026-10-17): only the rows each Abstract table prints (user), hand-kept
 `server/seed/data/cps-tables.json`; `server/seed/build-cps-series.js` finds their `ln` series (`cps-series.json`,
 `--misses` lists rows with none) and `server/lib/cps-series.js` labels and names them (1,652 new series, `cps--<id>`);
 coverage names them as `cps:586`.
+The Consumer Expenditure Survey (2026-10-22): the same approach on BLS's `cx` file. `server/seed/data/cx-tables.json` (hand-kept)
+lists each table's rows as cx item codes (table 684's spending rows, matched by text, ten renamed rows by hand) and its household
+groups as demographics and characteristics codes; `server/seed/build-cx-series.js` finds the series (`cx-series.json`) and
+`server/lib/cx-series.js` labels and names them (2,879 series, `cx--<id>`, yearly from 1984, averages per consumer unit): three
+measures (household spending by `ce_item`; consumer unit income before and after taxes; consumer units), with BLS's groups as
+the breakdowns already in use (age, race, Hispanic origin, region, household size, income fifth, education) plus `income_range`.
+Load with `--series` lists of the `cx--` slugs (`load-economic-series.js` has no `--source` for it: the source is `bls-bulk`).
 
 **Download first, then load (user, 2026-10-17).** Until now each batch was fetched and loaded together; from here every
 file is downloaded first (5a, 5b), then loaded section by section (5c), because loading is the slow, judgement-heavy part.

@@ -85,7 +85,10 @@
       "births-deaths-marriages-and-divorces/marriages-and-divorces/marriages": {"category": "births-deaths-marriages-and-divorces/marriages-and-divorces", "basis": "table", "tables": [133], "reason": "Table 133 prints NCHS’s marriages and marriage rates, nationally and by state."},
       "births-deaths-marriages-and-divorces/marriages-and-divorces/divorces": {"category": "births-deaths-marriages-and-divorces/marriages-and-divorces", "basis": "table", "tables": [133], "reason": "Table 133 prints NCHS’s divorces and divorce rates, nationally and by state."},
       "births-deaths-marriages-and-divorces/life-expectancy/survivors-to-age": {"category": "births-deaths-marriages-and-divorces/life-expectancy", "basis": "table", "tables": [106], "reason": "Table 106 prints the number of survivors out of 100,000 born alive at selected ages (the life table’s l(x))."},
-      "health-and-nutrition/health-expenditures/national-health-expenditures": {"category": "health-and-nutrition/health-expenditures", "basis": "table", "tables": [134, 135, 136, 137, 138, 139, 140, 141], "reason": "Tables 134–141 print national health expenditures by type, source of funds and sponsor (CMS’s National Health Expenditure Accounts)."}
+      "health-and-nutrition/health-expenditures/national-health-expenditures": {"category": "health-and-nutrition/health-expenditures", "basis": "table", "tables": [134, 135, 136, 137, 138, 139, 140, 141], "reason": "Tables 134–141 print national health expenditures by type, source of funds and sponsor (CMS’s National Health Expenditure Accounts)."},
+      "income-expenditures-poverty-and-wealth/consumer-expenditures/household-spending": {"category": "income-expenditures-poverty-and-wealth/consumer-expenditures", "basis": "table", "tables": [684, 686, 687, 688], "reason": "Tables 684 and 686–688 print BLS’s Consumer Expenditure Survey: average annual spending per consumer unit by type, for all units and by householder age, race, Hispanic origin, region, size and income (also printed by 143, health care; 1148, telephone; 1232, entertainment and reading)."},
+      "income-expenditures-poverty-and-wealth/consumer-expenditures/consumer-unit-income": {"category": "income-expenditures-poverty-and-wealth/consumer-expenditures", "basis": "table", "tables": [684, 686, 687], "reason": "Tables 684, 686 and 687 print the Consumer Expenditure Survey’s average income before and after taxes per consumer unit."},
+      "income-expenditures-poverty-and-wealth/consumer-expenditures/consumer-units": {"category": "income-expenditures-poverty-and-wealth/consumer-expenditures", "basis": "table", "tables": [684, 686, 687, 688], "reason": "Tables 684 and 686–688 print the number of consumer units (thousands)."}
     }
   },
   "comparative-agendas": {
@@ -173,7 +176,10 @@
       "births-deaths-marriages-and-divorces/marriages-and-divorces/marriages": {"category": "1208", "basis": "judgement", "reason": "Family Issues, which includes family law (marriage and divorce); Census & Statistics (2013), where births sit, is the alternative."},
       "births-deaths-marriages-and-divorces/marriages-and-divorces/divorces": {"category": "1208", "basis": "judgement", "reason": "Family Issues, as for marriages."},
       "births-deaths-marriages-and-divorces/life-expectancy/survivors-to-age": {"category": "300", "basis": "judgement", "reason": "Health, General, as for life expectancy."},
-      "health-and-nutrition/health-expenditures/national-health-expenditures": {"category": "300", "basis": "judgement", "reason": "Health, General: “issues related generally to health care”; national health spending covers all of it, not insurance alone."}
+      "health-and-nutrition/health-expenditures/national-health-expenditures": {"category": "300", "basis": "judgement", "reason": "Health, General: “issues related generally to health care”; national health spending covers all of it, not insurance alone."},
+      "income-expenditures-poverty-and-wealth/consumer-expenditures/household-spending": {"category": "100", "basis": "judgement", "reason": "No Macroeconomics subtopic for household spending; General, as for BEA’s consumer spending."},
+      "income-expenditures-poverty-and-wealth/consumer-expenditures/consumer-unit-income": {"category": "100", "basis": "judgement", "reason": "No subtopic for household income; Macroeconomics, General, as for Census household income. A weak fit."},
+      "income-expenditures-poverty-and-wealth/consumer-expenditures/consumer-units": {"category": "2013", "basis": "judgement", "reason": "Census & Statistics: a count of households, as for Census households."}
     }
   }
 }
