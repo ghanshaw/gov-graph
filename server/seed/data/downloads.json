@@ -1413,7 +1413,11 @@
       "checked": "2026-10-19",
       "files": [
         { "catalog": "https://data.cdc.gov/data.json", "title": "^NCHS - (?!All-County)", "note": "NCHS's published vital statistics series: births, fertility, deaths by cause, infant mortality, life expectancy (78–129); the All-County microdata files are left out. CSV only: the catalog also lists the same data as JSON, XML and map formats.", "match": "\\.csv(\\?|$)" },
-        { "list": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/", "recursive": true, "match": "\\.xlsx?$", "note": "Tables of the National Vital Statistics Reports (births and deaths, final data)." }
+        { "list": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/", "recursive": true, "match": "\\.xlsx?$", "note": "Tables of the National Vital Statistics Reports (births and deaths, final data)." },
+        { "url": "https://web.archive.org/web/20250323215604id_/https://www.cdc.gov/nchs/data/dvs/marriage-divorce/state-marriage-rates-90-95-00-23.xlsx", "note": "Marriage rates by state, 1990, 1995, 2000–2023 (133). www.cdc.gov refuses scripts (Akamai), so the files are the Internet Archive’s captures (2026-10-22); the 2024 editions were captured only as PDF, the national one alone." },
+        { "url": "https://web.archive.org/web/20250320181348id_/https://www.cdc.gov/nchs/data/dvs/marriage-divorce/state-divorce-rates-90-95-00-23.xlsx", "note": "Divorce rates by state (133)." },
+        { "url": "https://web.archive.org/web/20250325141622id_/https://www.cdc.gov/nchs/data/dvs/marriage-divorce/national-marriage-divorce-rates-00-23.xlsx", "note": "Marriages, divorces and their rates, United States, 2000–2023 (78, 133)." },
+        { "url": "https://web.archive.org/web/20261009215448id_/https://www.cdc.gov/nchs/data/dvs/marriage-divorce/national-marriage-divorce-rates-00-24.pdf", "note": "The same to 2024 (PDF only)." }
       ]
     },
     "nchs-nhanes": {

@@ -446,8 +446,9 @@ Book order. **Section 1, Population:**
   postneonatal mortality by race of child or mother. Where a table prints 2018 twice (bridged race, then single race),
   the single-race printing is a race's `race_scope: alone` series, as for births. Names leave "age-adjusted" to the
   description (NCHS's headline rate: "Lung Cancer Death Rate of Non-Hispanic Black People"); crude rates say "Crude".
-  Program `nchs-health-united-states` collected. The 2019 edition (on disk) has the age-specific rates for heart
-  disease, stroke, cancer and HIV (124–126, 129), not read.
+  Program `nchs-health-united-states` collected. (The 2019 edition on disk was thought to hold age-specific rates for
+  heart disease, stroke, cancer and HIV (124–126, 129); read 2026-10-22, it does not: its Tables 5, 6, 7 and 9 are the
+  same tables as SlctMort, LCODRace, LCODAge and SuicMort a year earlier.)
 - **Life tables (tables 104–106, 108; 2026-10-19).** NCHS's U.S. life tables 2018–2024 (NVSR 69-12 to 75-05, one
   workbook per group, single race; read in `nchs-series.js` as layout `life-table`, the folders listed in
   `US_LIFE_TABLES`) give life expectancy and survivors (l(x), new measure, unit `per-100k-born`) at the Abstract's
@@ -455,11 +456,41 @@ Book order. **Section 1, Population:**
   Values rounded as the reports print them (one decimal; survivors whole): the workbooks carry float noise
   (78.971031…). Life expectancy at birth, 65 and 75 now runs to 2024. Editions before 2018 (bridged race) are on disk,
   not read.
-  Still to read for Section 2: the provisional quarterly
-  indicators to 2026 (`76vv-a7x8`, `489q-934x`, `jqwm-z2g9`), the leading-causes rankings (118–122), NSFG, the ART
-  summary, the marriage and divorce rates (133).
+- **Provisional quarterly estimates (tables 80, 84, 86, 87, 113–115, 117, 120, 122, 123; 2026-10-22).** NCHS's Vital
+  Statistics Rapid Release on data.cdc.gov, read in `nchs-series.js` as layout `vsrr`: births (`76vv-a7x8`, 2024 Q1 to
+  2026 Q2), mortality (`489q-934x`, 2023 Q1 to 2025 Q3) and infant mortality (`jqwm-z2g9`, 2023 Q1 to 2025 Q4). 5,032
+  series (748 national, the rest states), frequency `quarterly`, dated at the quarter's first day. Separate series from
+  the final yearly figures, never joined (user's rule): labelled `estimate: provisional` and `rate_window`
+  (`twelve-months`, the 12 months ending with the quarter, or `quarter`, the quarter alone at an annual rate; the
+  births and infant tables print only the first), named "Provisional …" and "Provisional Quarterly …". Mortality: 20
+  causes plus all causes, age-adjusted and crude, overall, by sex, ten age groups (crude) and every state; falls are
+  counted for people 65 and over ("Fall Death Rate (65 and Over)"). Births: birth rates by age, general fertility rate
+  and a new measure, share of births (`birth_characteristic`: cesarean, low-risk cesarean, VBAC, preterm and term
+  groups, low birthweight, Medicaid, NICU; unit `%`), each by race and Hispanic origin as NCHS labels them. Infant:
+  infant, neonatal, postneonatal, and death rates for five causes per 100,000 births (new unit `per-100k-births`).
+  New causes: COVID-19, drug overdoses, falls, firearm injuries, hypertension, Parkinson's, pneumonitis, and the infant
+  causes. A name past 80 characters with "District of Columbia" says "DC".
+- **Leading causes of death (tables 118–122, `partly`; 2026-10-22).** Health, United States, 2020–2021, Tables LCODRace
+  and LCODAge (layout `hus-lcod`): deaths from all causes and the ten leading causes in 1980 and 2019, by sex, race and
+  Hispanic origin (36 groups) and by age (7 groups). 511 series of the deaths measure (which gains race, Hispanic origin,
+  sex and age), "Deaths of Black Males from Diabetes"; a series has values only in the years its cause ranks. Causes
+  NCHS renamed at ICD-10 are one cause (its footnote: COPD became CLRD; "Pneumonia and influenza" → "Influenza and
+  pneumonia"; congenital anomalies → malformations). Where a cause's national deaths were already loaded (1999–2017,
+  `bi63-dtpu`) the two tables are joined year by year. Ranks are not loaded.
+- **Marriages and divorces (tables 78, 133, `partly`; 2026-10-22).** www.cdc.gov refuses scripts, so NCHS's 2023
+  workbooks are the Internet Archive's captures (`downloads.json`, fetched to `cdc.gov/nchs/data/dvs/marriage-divorce/`
+  with `archive` in the log): the national table (marriages, divorces and annulments, and their rates, 2000–2023) and
+  the state rate tables (1990, 1995, 2000–2023). Layouts `md-national` and `md-state`; measures marriages and divorces
+  (Marriages and divorces subsection), units `marriages` and `divorces`; rates rounded to one decimal as printed. 105
+  series (4 national, 101 states). The 2024 national edition is a PDF only (on disk, not read).
+- **Not loaded from Section 2:** NSFG (95–98): only conference papers are on the ftp server; the Key Statistics pages
+  are on www.cdc.gov. ART (100): the 2022 success rates file has 828 national values (questions × age or egg type ×
+  reason), one year, not the Abstract's cycles and outcomes by procedure; left for a decision. Women who had a child
+  (90–94) and abortions (101–103) are Census and Guttmacher; 127 is NSC (licence unchecked).
+- **Load:** the database is reachable only from the user's computer (the cloud and Cowork shells cannot open a
+  Postgres connection): `node --env-file=server/.env server/seed/load-economic-series.js --source nchs`.
 
-**Section 3, Health and Nutrition** (begun 2026-10-22, with Section 2's remaining items above still to read):
+**Section 3, Health and Nutrition** (begun 2026-10-22; Section 2's remaining items were read the same day, above):
 - **National health expenditures (tables 134–141; 2026-10-22).** CMS's National Health Expenditure Accounts, historical
   release of January 2026 (data 1960–2024), read straight from the downloaded zips by `server/lib/nhe-series.js`;
   `server/seed/build-nhe-series.js` writes `nhe-series.json`; load with `--source nhe`. 426 series, yearly (dated
@@ -529,5 +560,5 @@ Book order. **Section 1, Population:**
 - [ ] Phase 5: population/ACS tables in hand (demographic loader)
 - [x] Phase 5a: the download list for the 279 programs still to collect, measured: 22.75 GB in 21,601 files; 87 with no file (2026-10-18)
 - [x] Phase 5b: download everything (throttled, logged): 21,245 files, 33 GB (2026-10-19)
-- [ ] Phase 5c: load section by section from disk (book order; Section 1: projections, estimates by age, sex, race, families and living arrangements, immigration done; the rest of Census paused 2026-10-19, see Phase 5c)
+- [ ] Phase 5c: load section by section from disk (book order; Section 1: projections, estimates by age, sex, race, families and living arrangements, immigration done; the rest of Census paused 2026-10-19, see Phase 5c; Section 2: NCHS's final, provisional, life table, leading-cause and marriage tables built 2026-10-22, to load)
 - [ ] Phase 5: collect, section by section
