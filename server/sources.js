@@ -172,6 +172,7 @@ function onDisk() {
 
 // Why a listed file is not on disk, from what measuring it found (download-sizes.json `status`).
 const missingReason = status => (status === 'html' ? 'A web page came back, not the file'
+  : [404, 410].includes(Number(status)) ? `Not on the publisher’s site (HTTP ${status})`
   : Number(status) >= 400 ? `Refused (HTTP ${status})` : 'Not fetched yet');
 
 /**

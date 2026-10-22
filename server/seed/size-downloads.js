@@ -15,7 +15,7 @@
 
 import fs from 'fs';
 import { readSources } from '../lib/sources.js';
-import { readDownloads, checkDownloads, expandEntry, SIZES_FILE } from '../lib/downloads.js';
+import { readDownloads, checkDownloads, expandEntry, keyed, givenKeys, givenSigned, resolveSigned, SIZES_FILE } from '../lib/downloads.js';
 import { request, htmlExpected } from '../lib/polite-fetch.js';
 
 const arg = name => {
@@ -36,9 +36,16 @@ if (problems.length) {
 const sizes = fs.existsSync(SIZES_FILE) ? JSON.parse(fs.readFileSync(SIZES_FILE, 'utf8')) : { files: {} };
 const save = () => fs.writeFileSync(SIZES_FILE, `${JSON.stringify(sizes, null, 1)}\n`);
 
-/** A file's size and type without fetching it. `wanted` marks a web page saved on purpose (`name: '….html'`). */
-async function measure(url, wanted) {
-  let res = await request(url, { method: 'HEAD' });
+/**
+ * A file's size and type without fetching it. `wanted` marks a web page saved on purpose (`name: '….html'`); `key`
+ * names the API key to request it with (never kept: a redirect's address is left out for a keyed URL).
+ */
+async function measure(listedUrl, wanted, key, signed) {
+  // A signed URL is measured at the short-lived address it gives, which answers GET only.
+  const resolved = await resolveSigned(keyed(listedUrl, key), signed, u => request(u));
+  if (!resolved.url) return { status: resolved.status, bytes: null, type: null, modified: null };
+  const url = resolved.url;
+  let res = signed ? { ok: false, headers: new Headers() } : await request(url, { method: 'HEAD' });
   let bytes = Number(res.headers.get('content-length')) || null;
   if (!res.ok || !bytes) {
     // Some servers refuse HEAD or leave out the length; a one-byte range gives the whole size.
@@ -57,14 +64,14 @@ async function measure(url, wanted) {
     }
   }
   const type = res.headers.get('content-type')?.split(';')[0] ?? null;
-  const page = type === 'text/html' && !wanted && !htmlExpected(url);
+  const page = type === 'text/html' && !wanted && !htmlExpected(listedUrl);
   return {
     status: page ? 'html' : res.status,
     ...(res.error && { error: res.error }),
     bytes,
     type,
     modified: res.headers.get('last-modified') ?? null,
-    final: res.url && res.url !== url ? res.url : undefined,
+    final: !key && !signed && res.url && res.url !== url ? res.url : undefined,
   };
 }
 
@@ -118,6 +125,8 @@ async function listCatalog(entry) {
 }
 
 async function measureProgram(slug, d) {
+  const keys = givenKeys({ programs: { [slug]: d } });
+  const signed = givenSigned({ programs: { [slug]: d } });
   const listed = [];
   const errors = [];
   const pages = new Set();
@@ -142,7 +151,7 @@ async function measureProgram(slug, d) {
   }
   const todo = [...new Set(listed)].filter(u => REFRESH || !sizes.files[u] || !(sizes.files[u].status < 400));
   await Promise.all(todo.map(async u => {
-    sizes.files[u] = { program: slug, ...(await measure(u, pages.has(u))), checked: new Date().toISOString().slice(0, 10) };
+    sizes.files[u] = { program: slug, ...(await measure(u, pages.has(u), keys.get(u), signed.get(u))), checked: new Date().toISOString().slice(0, 10) };
   }));
   // Files no longer listed for this program are dropped.
   for (const [u, f] of Object.entries(sizes.files)) if (f.program === slug && !listed.includes(u)) delete sizes.files[u];

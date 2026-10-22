@@ -12,6 +12,12 @@
 //     DCAT catalog (the federal data.json) whose title matches; `match` filters the URLs. For sites whose
 //     file paths carry ids that change on each release (data.cms.gov)
 // Each may carry a `note`, and `name` where the URL does not end in the file's name (the Fed's Output.aspx).
+// `key` names the variable in server/.env holding an API key, for a program only an API with a key serves (the
+// Census International Database): the key is added when the file is requested and never written down (the fetch
+// log, download-sizes.json and the database keep the URL without it). A keyed entry needs a `name`.
+// `signed: "<param>"` marks a URL that answers with a short-lived address for the file named in that query parameter
+// (the FBI's Crime Data Explorer: /LATEST/s3/signedurl?key=cius/2024/…zip answers { "<file>": "<address>" }); the file
+// is saved at <host>/<file> and logged under the URL asked, never the short-lived address.
 // A program with nothing to fetch as a file says why in `none`. `needs` marks what is left for the user
 // to settle: 'api-key' (only an API with a key serves it), 'scrape' (only web pages), 'decision' (a choice).
 // `draft: true` marks an entry made from the program's home page and not yet reviewed.
@@ -72,6 +78,9 @@ export function checkDownloads(downloads, sources) {
         try { yearList(e.years); } catch (err) { problems.push(`${slug}: ${err.message}`); }
       } else if (/\{y(ear|y)\}/.test(u)) problems.push(`${slug}: ${u} has {year} but no years`);
       if (e.catalog && !e.title) problems.push(`${slug}: a catalog needs title`);
+      if (e.key && (!/^[A-Z][A-Z0-9_]*$/.test(e.key) || !e.url || !e.name)) problems.push(`${slug}: key is an .env name, on a url entry with a name`);
+      if (/[?&]key=/i.test(u) && !e.signed) problems.push(`${slug}: ${u} carries a key; name it in key instead`);
+      if (e.signed && (!e.url || !new URL(e.url.replaceAll('{', '').replaceAll('}', '')).searchParams.get(e.signed))) problems.push(`${slug}: signed names the URL's file parameter`);
       for (const k of ['match', 'follow', 'title']) {
         if (e[k]) try { new RegExp(e[k]); } catch { problems.push(`${slug}: bad ${k} ${e[k]}`); }
       }
@@ -84,6 +93,37 @@ export const readSizes = () => JSON.parse(fs.readFileSync(SIZES_FILE, 'utf8'));
 
 // An Internet Archive capture is kept at the original address, with the capture in the log.
 export const ARCHIVED = /^https?:\/\/web\.archive\.org\/web\/\d+(?:id_)?\/(https?:\/\/.+)$/;
+
+/** A URL as requested: with the API key its entry names (from the environment), or as it is. */
+export function keyed(url, key) {
+  if (!key) return url;
+  if (!process.env[key]) throw new Error(`${url} needs ${key} in server/.env`);
+  return `${url}${url.includes('?') ? '&' : '?'}key=${encodeURIComponent(process.env[key])}`;
+}
+
+/** The file parameter of each signed entry's URLs, by URL. */
+export function givenSigned(downloads) {
+  const signed = new Map();
+  for (const p of Object.values(downloads.programs)) for (const e of p.files ?? []) if (e.signed) for (const u of expandEntry(e)) signed.set(u, e.signed);
+  return signed;
+}
+
+/** For a signed URL, the short-lived address it answers with (a Response from `request`-like `get`); else the URL. */
+export async function resolveSigned(url, param, get) {
+  if (!param) return { url };
+  const res = await get(url);
+  if (!res.ok) return { status: res.status };
+  const file = new URL(url).searchParams.get(param);
+  const address = (await res.json().catch(() => ({})))[file];
+  return address ? { url: address } : { status: 404 };
+}
+
+/** The .env names of the API keys entries ask for, by URL. */
+export function givenKeys(downloads) {
+  const keys = new Map();
+  for (const p of Object.values(downloads.programs)) for (const e of p.files ?? []) if (e.key) for (const u of expandEntry(e)) keys.set(u, e.key);
+  return keys;
+}
 
 /** The names given in downloads.json, for URLs whose path does not end in the file's name (Output.aspx?rel=G19). */
 function givenNames(downloads) {
@@ -105,16 +145,19 @@ function givenNames(downloads) {
 /**
  * Every file measured into download-sizes.json, with where 5b saves it in the data folder (`path`, relative, with
  * forward slashes; `file` is the full path): the publisher's path, its given name in that folder, or index.html for a
- * page address: [{ url, program, status, bytes, file, path }]. Files that failed to measure (status 400 and over) are included.
+ * page address; `name` is the name downloads.json gives it, if any, and `key` the .env name of its API key: [{ url, program, status, bytes,
+ * name, key, signed, file, path }]. Files that failed to measure (status 400 and over) are included.
  */
 export function plannedFiles(downloads = readDownloads(), sizes = readSizes()) {
   const names = givenNames(downloads);
+  const keys = givenKeys(downloads);
+  const signed = givenSigned(downloads);
   return Object.entries(sizes.files).map(([url, f]) => {
     const u = new URL(url.match(ARCHIVED)?.[1] ?? url);
-    const base = mirrorFile(u.origin + u.pathname);
+    const base = signed.has(url) ? mirrorFile(`${u.origin}/${u.searchParams.get(signed.get(url))}`) : mirrorFile(u.origin + u.pathname);
     const name = names.get(url);
     const file = name ? path.join(u.pathname.endsWith('/') ? base : path.dirname(base), name)
       : u.pathname.endsWith('/') ? path.join(base, 'index.html') : base;
-    return { url, program: f.program, status: f.status ?? null, bytes: f.bytes ?? null, file, path: dataPath(file) };
+    return { url, program: f.program, status: f.status ?? null, bytes: f.bytes ?? null, name: name ?? null, key: keys.get(url) ?? null, signed: signed.get(url) ?? null, file, path: dataPath(file) };
   });
 }

@@ -139,6 +139,16 @@ here. The Abstract's coverage report (`features/statistical-abstract`, Phase 3) 
 - `courtlistener.com/scotus-slip-opinions.json` is GovGraph's own match list, not a download.
 
 ## Done
+- [x] Still-to-get pass over 16 programs (2026-10-21). Downloader: `--retry` tries files that failed when measured and
+  records what they answer now; entries may carry `key` (an API key from `server/.env`, never written down) and
+  `signed` (a URL that hands out a short-lived address, logged under the URL asked). Got: the Census International
+  Database (API with `CENSUS_API_KEY`, which the API now requires: 227 countries, 1950–2100, 3 files), the FBI's Crime
+  Data Explorer downloads (117 files, 183 MB; the NIBRS indicator tables, 50 GB, left out), NCVS 2016, Nonemployer
+  2017 (its folder listing is refused by Census's firewall; files by name), AHS table specifications (named differently
+  each year), CMS-64 fiscal 2016 from data.medicaid.gov, 21 NCES table pages in place of spreadsheets NCES links but no
+  longer serves, two Census files that had failed. Left: OPM (record-level monthly files through the browser only;
+  which months is a decision), CDC HIV and OPTN (refuse scripts), SEER, NCSC and juvenile court (web applications),
+  medicaid.gov's yearly CMS-64 zips (Akamai), one Census school-finance file (firewall)
 - [x] Downloads in the app (2026-10-21): every file 5b fetched belongs to the program whose download list fetched it
   (`plannedFiles` in `lib/downloads.js`, shared with `fetch-downloads.js`; paths compared without case), so all 45,561
   files (37 GB) now sit under a program, none unmatched. Each program page has a "Download list" section (what

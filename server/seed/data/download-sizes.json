@@ -41170,11 +41170,11 @@
   },
   "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-income-households/H10AR_2011.xls": {
    "program": "census-current-population-reports",
-   "status": "html",
-   "bytes": 247,
+   "status": 200,
+   "bytes": 267264,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://www2.census.gov/programs-surveys/cps/tables/hinc-02/2026/hinc02_10_7.xlsx": {
    "program": "census-current-population-reports",
@@ -47458,11 +47458,11 @@
   },
   "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/localtqrr22.xlsx": {
    "program": "census-government-statistics",
-   "status": "html",
-   "bytes": 247,
+   "status": 200,
+   "bytes": 11201,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/elsec23_sumtables.xlsx": {
    "program": "census-government-statistics",
@@ -47470,7 +47470,7 @@
    "bytes": 247,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://www2.census.gov/programs-surveys/mhs/tables/time-series/Annual_AvgPrice-1.xlsx": {
    "program": "census-manufactured-housing-survey",
@@ -65077,30 +65077,6 @@
    "modified": "Thu, 29 Sep 2022 17:43:44 GMT",
    "checked": "2026-10-18"
   },
-  "https://www2.census.gov/programs-surveys/ahs/2015/2015%20AHS%20Table%20Specifications%20and%20PUF%20Estimates%20for%20User%20Verification.xlsx": {
-   "program": "census-american-housing-survey",
-   "status": "html",
-   "bytes": null,
-   "type": "text/html",
-   "modified": null,
-   "checked": "2026-10-18"
-  },
-  "https://www2.census.gov/programs-surveys/ahs/2017/2017%20AHS%20Table%20Specifications%20and%20PUF%20Estimates%20for%20User%20Verification.xlsx": {
-   "program": "census-american-housing-survey",
-   "status": "html",
-   "bytes": null,
-   "type": "text/html",
-   "modified": null,
-   "checked": "2026-10-18"
-  },
-  "https://www2.census.gov/programs-surveys/ahs/2023/2023%20AHS%20Table%20Specifications%20and%20PUF%20Estimates%20for%20User%20Verification.xlsx": {
-   "program": "census-american-housing-survey",
-   "status": "html",
-   "bytes": null,
-   "type": "text/html",
-   "modified": null,
-   "checked": "2026-10-18"
-  },
   "https://www2.census.gov/programs-surveys/aces/tables/2000/table1a.xls": {
    "program": "census-annual-capital-expenditures-survey",
    "status": 200,
@@ -71719,36 +71695,12 @@
    "modified": "Thu, 09 Jan 2020 18:27:29 GMT",
    "checked": "2026-10-18"
   },
-  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2024.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 20,
-   "type": "text/html",
-   "modified": "Wed, 30 Jul 2025 21:24:13 GMT",
-   "checked": "2026-10-18"
-  },
-  "https://download.medicaid.gov/data/managed-care-enrollment-summary-2024-table1.csv": {
-   "program": "cms-program-statistics",
-   "status": 200,
-   "bytes": 20,
-   "type": "application/octet-stream",
-   "modified": "Tue, 10 Feb 2026 16:23:20 GMT",
-   "checked": "2026-10-18"
-  },
   "https://data.cms.gov/sites/default/files/2020-01/2014_Total_Med_Enroll.zip": {
    "program": "cms-program-statistics",
    "status": 200,
    "bytes": 111267,
    "type": "application/zip",
    "modified": "Thu, 09 Jan 2020 18:24:52 GMT",
-   "checked": "2026-10-18"
-  },
-  "https://download.medicaid.gov/data/managed-care-enrollment-by-program-and-population-all-2024-table2.csv": {
-   "program": "cms-program-statistics",
-   "status": 200,
-   "bytes": 20,
-   "type": "application/octet-stream",
-   "modified": "Tue, 10 Feb 2026 16:23:28 GMT",
    "checked": "2026-10-18"
   },
   "https://data.cms.gov/sites/default/files/2020-01/2015_Total_Med_Enroll.zip": {
@@ -71759,44 +71711,12 @@
    "modified": "Wed, 08 Jan 2020 14:25:53 GMT",
    "checked": "2026-10-18"
   },
-  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2023.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 1050685,
-   "type": "text/html",
-   "modified": "Fri, 31 May 2024 13:49:59 GMT",
-   "checked": "2026-10-18"
-  },
-  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2022.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 20,
-   "type": "text/html",
-   "modified": "Mon, 14 Aug 2023 17:17:03 GMT",
-   "checked": "2026-10-18"
-  },
   "https://data.cms.gov/sites/default/files/2020-01/2016_Total_Med_Enroll_0.zip": {
    "program": "cms-program-statistics",
    "status": 200,
    "bytes": 110457,
    "type": "application/zip",
    "modified": "Tue, 07 Jan 2020 22:16:40 GMT",
-   "checked": "2026-10-18"
-  },
-  "https://download.medicaid.gov/data/ProgramType-montly.csv": {
-   "program": "cms-program-statistics",
-   "status": 200,
-   "bytes": 20,
-   "type": "application/octet-stream",
-   "modified": "Fri, 05 Jan 2024 14:00:37 GMT",
-   "checked": "2026-10-18"
-  },
-  "https://download.medicaid.gov/data/share-of-medicaid-enrollees-in-managed-care.2024-table5.csv": {
-   "program": "cms-program-statistics",
-   "status": 200,
-   "bytes": 20,
-   "type": "application/octet-stream",
-   "modified": "Tue, 10 Feb 2026 16:23:46 GMT",
    "checked": "2026-10-18"
   },
   "https://data.cms.gov/sites/default/files/2019-12/2017_Total_Med_Enroll.zip": {
@@ -71807,44 +71727,12 @@
    "modified": "Thu, 05 Dec 2019 14:33:43 GMT",
    "checked": "2026-10-18"
   },
-  "https://download.medicaid.gov/data/ProgramType-anul.csv": {
-   "program": "cms-program-statistics",
-   "status": 200,
-   "bytes": 20,
-   "type": "application/octet-stream",
-   "modified": "Fri, 05 Jan 2024 14:00:32 GMT",
-   "checked": "2026-10-18"
-  },
-  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2021.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 20,
-   "type": "text/html",
-   "modified": "Fri, 19 Aug 2022 19:29:17 GMT",
-   "checked": "2026-10-18"
-  },
-  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2020.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 20,
-   "type": "text/html",
-   "modified": "Tue, 28 Sep 2021 14:00:25 GMT",
-   "checked": "2026-10-18"
-  },
   "https://data.cms.gov/sites/default/files/2021-01/CPS%20MDCR%20TOTAL%20ENROLL%20AB%201-8.zip": {
    "program": "cms-program-statistics",
    "status": 200,
    "bytes": 110648,
    "type": "application/zip",
    "modified": "Thu, 14 Jan 2021 16:27:16 GMT",
-   "checked": "2026-10-18"
-  },
-  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2019.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 20,
-   "type": "text/html",
-   "modified": "Mon, 28 Sep 2020 19:52:11 GMT",
    "checked": "2026-10-18"
   },
   "https://data.cms.gov/sites/default/files/2021-01/CPS_MDCR_ENROLL_AB_1-8.zip": {
@@ -71855,28 +71743,12 @@
    "modified": "Fri, 15 Jan 2021 16:51:51 GMT",
    "checked": "2026-10-18"
   },
-  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2018.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 1000346,
-   "type": "text/html",
-   "modified": "Tue, 05 May 2020 13:03:38 GMT",
-   "checked": "2026-10-18"
-  },
   "https://data.cms.gov/sites/default/files/2022-02/CPS%20MDCR%20ENROLL%20AB%201-8%202020.zip": {
    "program": "cms-program-statistics",
    "status": 200,
    "bytes": 69943,
    "type": "application/zip",
    "modified": "Wed, 02 Feb 2022 14:18:24 GMT",
-   "checked": "2026-10-18"
-  },
-  "https://www.medicaid.gov/medicaid/downloads/financial-management-report-fy2017.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 20,
-   "type": "text/html",
-   "modified": "Sun, 02 Feb 2020 14:45:12 GMT",
    "checked": "2026-10-18"
   },
   "https://data.cms.gov/sites/default/files/2023-02/CPS%20MDCR%20ENROLL%20AB%201-8%202021.zip": {
@@ -71887,14 +71759,6 @@
    "modified": "Tue, 14 Feb 2023 16:08:19 GMT",
    "checked": "2026-10-18"
   },
-  "https://www.medicaid.gov/medicaid/downloads/financial-management-report-fy2016.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 20,
-   "type": "text/html",
-   "modified": "Sun, 02 Feb 2020 14:46:15 GMT",
-   "checked": "2026-10-18"
-  },
   "https://data.cms.gov/sites/default/files/2025-09/dd229ae6-3570-4311-9a52-6e987e95f0a2/MDCR%20ENROLL%20AB%201-8_CPS_02ENR_2022.zip": {
    "program": "cms-program-statistics",
    "status": 200,
@@ -71903,28 +71767,12 @@
    "modified": "Fri, 26 Sep 2025 12:23:24 GMT",
    "checked": "2026-10-18"
   },
-  "https://www.medicaid.gov/medicaid/downloads/financial-management-report-fy2015.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 20,
-   "type": "text/html",
-   "modified": "Sun, 02 Feb 2020 14:48:08 GMT",
-   "checked": "2026-10-18"
-  },
   "https://data.cms.gov/sites/default/files/2025-09/e97fd774-4859-43bd-87b7-38e734075aa5/MDCR%20ENROLL%20AB%201-8_CPS_02ENR_2023.zip": {
    "program": "cms-program-statistics",
    "status": 200,
    "bytes": 54015,
    "type": "application/zip",
    "modified": "Fri, 26 Sep 2025 12:28:37 GMT",
-   "checked": "2026-10-18"
-  },
-  "https://www.medicaid.gov/medicaid/downloads/financial-management-report-fy2014.zip": {
-   "program": "cms-program-statistics",
-   "status": "html",
-   "bytes": 975798,
-   "type": "text/html",
-   "modified": "Sun, 02 Feb 2020 14:50:20 GMT",
    "checked": "2026-10-18"
   },
   "https://data.cms.gov/sites/default/files/2026-09/0a06b80d-bccb-4634-b062-7e53acdae289/MDCR%20ENROLL%20AB%201-8_CPS_02ENR_2024.zip": {
@@ -136456,7 +136304,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/md_2010_tab_2-.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136464,7 +136312,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/all_2016_tab_07.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136472,7 +136320,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/all_2016_tab_07_SE.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136480,7 +136328,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/all_2016_tab_07_se.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136488,7 +136336,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/all_2016_tab_37.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136496,7 +136344,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/all_2016_tab_37_SE.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136504,7 +136352,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/pr_2016_tab_07.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136512,7 +136360,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/pr_2016_tab_07_SE.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136520,7 +136368,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/pr_2016_tab_07_se.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136528,7 +136376,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/md_2016_tab_07.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136536,7 +136384,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/md_2016_tab_07_SE.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136544,7 +136392,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/md_2016_tab_07_se.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136552,7 +136400,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/hs_2016_tab_07.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136560,7 +136408,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/hs_2016_tab_07_SE.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136568,7 +136416,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ssocs/xls/hs_2016_tab_07_se.xlsx": {
    "program": "nces-school-crime-and-safety",
@@ -136576,7 +136424,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps1718_2207131_a12n.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140360,7 +140208,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps1718_20050401_s1s_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140368,7 +140216,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps1516_20180119003_t1n_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140376,7 +140224,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps1516_20180119005_s1n_s1n.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140384,7 +140232,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps1516_20180119006_s1n_s1n.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140392,7 +140240,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_1t_051617.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140400,7 +140248,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_1t_051617_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140408,7 +140256,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_2t_051617.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140416,7 +140264,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_2t_051617_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140424,7 +140272,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_3t_051617.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140432,7 +140280,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_3t_051617_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140440,7 +140288,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_4t_051617.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140448,7 +140296,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_4t_051617_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140456,7 +140304,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_5t_051617.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140464,7 +140312,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_5t_051617_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140472,7 +140320,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_6t_051617.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140480,7 +140328,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_6t_051617_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140488,7 +140336,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_7t_051617.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140496,7 +140344,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_7t_051617_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140504,7 +140352,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_8t_051617.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140512,7 +140360,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_8t_051617_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140520,7 +140368,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_9t_051617.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140528,7 +140376,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_9t_051617_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140536,7 +140384,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_10t_051617.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140544,7 +140392,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://nces.ed.gov/surveys/ntps/xls/ntps_10t_051617_SE.xlsx": {
    "program": "nces-schools-and-staffing",
@@ -140552,7 +140400,7 @@
    "bytes": 1245,
    "type": "text/html",
    "modified": null,
-   "checked": "2026-10-18"
+   "checked": "2026-10-22"
   },
   "https://data.cdc.gov/api/v3/views/6vwk-ensg/export.csv?accessType=DOWNLOAD": {
    "program": "nchs-ambulatory-care-surveys",
@@ -171944,19 +171792,1331 @@
    "type": "application/vnd.ms-excel",
    "modified": "Wed, 24 Aug 2016 20:50:40 GMT",
    "checked": "2026-10-19"
+  },
+  "https://www2.census.gov/programs-surveys/ahs/2015/2015_AHS_Table_Specifications.xlsx": {
+   "program": "census-american-housing-survey",
+   "status": 200,
+   "bytes": 319831,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Mon, 23 Apr 2018 13:59:38 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www2.census.gov/programs-surveys/ahs/2017/2017%20Table%20Specifications%20and%20PUF%20Estimates%20for%20User%20Verification.xlsx": {
+   "program": "census-american-housing-survey",
+   "status": 200,
+   "bytes": 312596,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Tue, 29 Jan 2019 14:59:07 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www2.census.gov/programs-surveys/ahs/2023/AHS%202023%20Table%20Specifications%20and%20PUF%20Estimates%20for%20User%20Verification.xlsx": {
+   "program": "census-american-housing-survey",
+   "status": 200,
+   "bytes": 290259,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Wed, 22 Jan 2025 15:26:42 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://bjs.ojp.gov/content/pub/sheets/cv16.zip": {
+   "program": "bjs-ncvs",
+   "status": 200,
+   "bytes": 29885,
+   "type": "application/zip",
+   "modified": "Fri, 14 May 2021 19:03:02 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/2017/historical-datasets/nonemp17us.zip": {
+   "program": "census-nonemployer-statistics",
+   "status": 200,
+   "bytes": 41402,
+   "type": "application/zip",
+   "modified": "Thu, 27 Jun 2019 11:26:41 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/2017/historical-datasets/nonemp17st.zip": {
+   "program": "census-nonemployer-statistics",
+   "status": 200,
+   "bytes": 645851,
+   "type": "application/zip",
+   "modified": "Thu, 27 Jun 2019 11:26:41 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://download.medicaid.gov/data/medicaid-financial-management-data.7kua-37xz.csv": {
+   "program": "cms-program-statistics",
+   "status": 200,
+   "bytes": 20,
+   "type": "application/octet-stream",
+   "modified": "Fri, 06 Aug 2021 01:27:47 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://download.medicaid.gov/data/medicaid-financial-management-data-national-totals.h7at-haku.csv": {
+   "program": "cms-program-statistics",
+   "status": 200,
+   "bytes": 20,
+   "type": "application/octet-stream",
+   "modified": "Fri, 06 Aug 2021 01:27:47 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2018.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 20,
+   "type": "text/html",
+   "modified": "Tue, 05 May 2020 13:03:38 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2019.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 20,
+   "type": "text/html",
+   "modified": "Mon, 28 Sep 2020 19:52:11 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2020.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 1065200,
+   "type": "text/html",
+   "modified": "Tue, 28 Sep 2021 14:00:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2021.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 20,
+   "type": "text/html",
+   "modified": "Fri, 19 Aug 2022 19:29:17 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2022.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 20,
+   "type": "text/html",
+   "modified": "Mon, 14 Aug 2023 17:17:03 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2023.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 1050685,
+   "type": "text/html",
+   "modified": "Fri, 31 May 2024 13:49:59 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy2024.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 1050243,
+   "type": "text/html",
+   "modified": "Wed, 30 Jul 2025 21:24:13 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/downloads/financial-management-report-fy2014.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 20,
+   "type": "text/html",
+   "modified": "Sun, 02 Feb 2020 14:50:20 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/downloads/financial-management-report-fy2015.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 20,
+   "type": "text/html",
+   "modified": "Sun, 02 Feb 2020 14:48:08 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/downloads/financial-management-report-fy2016.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 20,
+   "type": "text/html",
+   "modified": "Sun, 02 Feb 2020 14:46:15 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://www.medicaid.gov/medicaid/downloads/financial-management-report-fy2017.zip": {
+   "program": "cms-program-statistics",
+   "status": "html",
+   "bytes": 1007306,
+   "type": "text/html",
+   "modified": "Sun, 02 Feb 2020 14:45:12 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ssocs/tables/all_2016_tab_07.asp": {
+   "program": "nces-school-crime-and-safety",
+   "status": 200,
+   "bytes": 100814,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ssocs/tables/all_2016_tab_37.asp": {
+   "program": "nces-school-crime-and-safety",
+   "status": 200,
+   "bytes": 41573,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ssocs/tables/el_2010_tab_20.asp": {
+   "program": "nces-school-crime-and-safety",
+   "status": 200,
+   "bytes": 77958,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ssocs/tables/hs_2016_tab_07.asp": {
+   "program": "nces-school-crime-and-safety",
+   "status": 200,
+   "bytes": 94929,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ssocs/tables/md_2010_tab_20.asp": {
+   "program": "nces-school-crime-and-safety",
+   "status": 200,
+   "bytes": 82283,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ssocs/tables/md_2016_tab_07.asp": {
+   "program": "nces-school-crime-and-safety",
+   "status": 200,
+   "bytes": 95215,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ssocs/tables/pr_2016_tab_07.asp": {
+   "program": "nces-school-crime-and-safety",
+   "status": 200,
+   "bytes": 94927,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps1516_20180119003_s1n.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 18398,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps1516_20180119005_s1n.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 18502,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps1516_20180119006_s1n.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 18486,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps1718_20050401_s1s.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 47053,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps_10t_051617.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 29325,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps_1t_051617.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 30611,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps_2t_051617.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 29966,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps_3t_051617.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 34016,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps_4t_051617.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 22236,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps_5t_051617.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 24616,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps_6t_051617.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 41779,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps_7t_051617.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 31796,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps_8t_051617.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 31584,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://nces.ed.gov/surveys/ntps/tables/ntps_9t_051617.asp": {
+   "program": "nces-schools-and-staffing",
+   "status": 200,
+   "bytes": 31858,
+   "type": "text/html",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://api.census.gov/data/timeseries/idb/5year?get=NAME,GENC,YR,AREA_KM2,ASFR15_19,ASFR20_24,ASFR25_29,ASFR30_34,ASFR35_39,ASFR40_44,ASFR45_49,BIRTHS,BIRTHS15_19,BIRTHS20_24,BIRTHS25_29,BIRTHS30_34,BIRTHS35_39,BIRTHS40_44,BIRTHS45_49,CBR,CDR,DEATHS,DEPND,DEPND0_14,DEPND65_,E0,E0_F,E0_M,FMR0_4,FMR1_4,FPOP,FPOP0_4,FPOP100_,FPOP10_14,FPOP15_19,FPOP20_24,FPOP25_29,FPOP30_34,FPOP35_39,FPOP40_44,FPOP45_49&for=genc+standard+countries+and+areas:*": {
+   "program": "census-international-database",
+   "status": 200,
+   "bytes": null,
+   "type": "application/json",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://api.census.gov/data/timeseries/idb/5year?get=NAME,GENC,YR,FPOP50_54,FPOP55_59,FPOP5_9,FPOP60_64,FPOP65_69,FPOP70_74,FPOP75_79,FPOP80_84,FPOP85_89,FPOP90_94,FPOP95_99,GR,GRR,IMR,IMR_F,IMR_M,MEDAGE,MEDAGE_F,MEDAGE_M,MMR0_4,MMR1_4,MPOP,MPOP0_4,MPOP100_,MPOP10_14,MPOP15_19,MPOP20_24,MPOP25_29,MPOP30_34,MPOP35_39,MPOP40_44,MPOP45_49,MPOP50_54,MPOP55_59,MPOP5_9,MPOP60_64,MPOP65_69,MPOP70_74&for=genc+standard+countries+and+areas:*": {
+   "program": "census-international-database",
+   "status": 200,
+   "bytes": null,
+   "type": "application/json",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://api.census.gov/data/timeseries/idb/5year?get=NAME,GENC,YR,MPOP75_79,MPOP80_84,MPOP85_89,MPOP90_94,MPOP95_99,MR0_4,MR1_4,NATINCR,NIM,NMR,POP,POP0_4,POP100_,POP10_14,POP15_19,POP20_24,POP25_29,POP30_34,POP35_39,POP40_44,POP45_49,POP50_54,POP55_59,POP5_9,POP60_64,POP65_69,POP70_74,POP75_79,POP80_84,POP85_89,POP90_94,POP95_99,POP_DENS,RNI,SEXRATIO,SRB,TFR&for=genc+standard+countries+and+areas:*": {
+   "program": "census-international-database",
+   "status": 200,
+   "bytes": null,
+   "type": "application/json",
+   "modified": null,
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/cargo-theft-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 413433,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/cargo-theft-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 434774,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/cargo-theft-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 455974,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/cargo-theft-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 412510,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/cargo-theft-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 511209,
+   "type": "application/zip",
+   "modified": "Fri, 09 Oct 2026 12:02:29 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/cius-estimations-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 766665,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/cius-estimations-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 876250,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/cius-estimations-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 791896,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/cius-estimations-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 837087,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/cius-estimations-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 818498,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/expanded-homicide-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 142037,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/expanded-homicide-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 144748,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/expanded-homicide-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 145604,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/expanded-homicide-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 149633,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/expanded-homicide-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 149954,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/expanded-offense-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 68188,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/expanded-offense-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 67582,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/expanded-offense-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 65946,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/expanded-offense-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 72774,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/expanded-offense-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 67287,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/federal-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1798776,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2021/federal-2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 220493,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/federal-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 259167,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/federal-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 260415,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/federal-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 238952,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/federal-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 276793,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/cius-figures-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 631309,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/cius-figures-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 414903,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/cius-figures-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 415256,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/human-trafficking-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 522692,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/human-trafficking-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 438168,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/human-trafficking-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 370027,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/human-trafficking-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 364591,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/human-trafficking-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 567096,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/pe-data-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 3277697,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2021/lee-data-2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 3023230,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/lee-data-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 4015180,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/lee-data-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 3510098,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/lee-data-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1201471,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/lee-data-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1284478,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/offenses-known-to-le-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 4223151,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2021/offenses-known-to-le-2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 6619594,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/offenses-known-to-le-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 6608530,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/offenses-known-to-le-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 4545258,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/offenses-known-to-le-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1796241,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/offenses-known-to-le-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1799756,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/persons-arrested-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1051267,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2021/persons-arrested-2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 296127,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/persons-arrested-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1324975,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/persons-arrested-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1228447,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/persons-arrested-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1260670,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/persons-arrested-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1281747,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/resource-pages-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1471007,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2021/resource-pages-2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 457236,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/resource-pages-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1605092,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/resource-pages-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1511992,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/resource-pages-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1378694,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/resource-pages-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1504929,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/topic-resource-pages-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 3977187,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:25 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/topic-resource-pages-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 5058054,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/topic-resource-pages-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 4479516,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:26 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2020/LEOKA-Felonious-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1324971,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2021/LEOKA-Felonious-2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 2646463,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2022/LEOKA-Felonious-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 5414812,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2023/LEOKA-Felonious-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 4107097,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2020/LEOKA-Accidental-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 495414,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2021/LEOKA-Accidental-2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 975673,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2022/LEOKA-Accidental-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 2936699,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2023/LEOKA-Accidental-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 2705556,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2020/LEOKA-Assaulted-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1306254,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2021/LEOKA-Assaulted-2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 767500,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2022/LEOKA-Assaulted-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1327816,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2023/LEOKA-Assaulted-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 2315819,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2024/LEOKA-Assaulted-2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1277438,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2025/LEOKA-Assaulted-2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1110162,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2021/LEOKA-Assaulted-Estimates-2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 88620,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2020/LEOKA-Assaulted-and-Injured-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 594946,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2020/LEOKA-Fed-2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 353638,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2021/LEOKA-Fed-2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 707315,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2022/LEOKA-Fed-2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1560659,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2023/LEOKA-Fed-2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1569685,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2020.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 6367213,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:22 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2021.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 3910250,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:22 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 4680381,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:22 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 4988955,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:22 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1744077,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:22 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2025.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 1937420,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:28:22 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/table0/2025/Table0.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 46663,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:29:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/analytical/2022/Analytical_Tables_2022.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 814856,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:29:03 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/analytical/2023/NIBRS_Estimate_Annual_Descriptive_Tables_2023.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 30093,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:29:03 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/analytical/2024/NIBRS_Estimate_Annual_Descriptive_Tables_2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 36560,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:29:04 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/geography/2021/NIBRS_Estimates_General_Purpose_Geography_Linkages_2021.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 4475542,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:29:04 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/geography/2022/NIBRS_Estimates_General_Purpose_Geography_Linkages_2022.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 4472163,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:29:04 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/geography/2023/NIBRS_Estimates_General_Purpose_Geography_Linkages_2023.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 5425225,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:29:04 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/geography/2024/NIBRS_Estimates_General_Purpose_Geography_Linkages_2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 5549620,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:29:04 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/trend/2023/NIBRS_Estimates_LEOKA_Trend_Analysis_2023.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 64630,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:29:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/trend/2024/NIBRS_Estimates_LEOKA_Trend_Analysis_2024.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 22029,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:29:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/trend/2023/NIBRS_Estimates_Two-Year_Descriptive_Tables_2023.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 532256,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:29:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/trend/2024/NIBRS_Estimates_Two-Year_Descriptive_Tables_2024.zip": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 316522,
+   "type": "application/zip",
+   "modified": "Fri, 14 Aug 2026 19:29:29 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=_all/Crime_in_the_United_States_by_Volume_and_Percent_Change.csv": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 14810684,
+   "type": "text/csv",
+   "modified": "Thu, 15 Oct 2026 10:00:53 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=_all/Table10.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 202935,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:28:20 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=_all/Table11.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 176856,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:28:20 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=_all/Table8.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 685876,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:28:20 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=_all/Table9.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 64997,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:28:20 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_12_Crime_Trends_by_Population_Group_2024-2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 17619,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2005-2024.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 17897,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 17478,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_25_Percent_of_Offenses_Cleared_by_Arrest_or_Exceptional_Means_by_Population_Group_2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 22814,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_28_Number_of_Offenses_Cleared_by_Arrest_or_Exceptional_Means_Under_18_2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 22747,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_38_Arrests_by_Age_2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 19931,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/Hate_Crime_Table_1_Incidents_Offenses_Victims_and_Known_Offenders_by_Bias_Motivation_2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 23161,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/NIBRS_Table_16_Relationship_of_Victims_to_Offenders_by_Offense_Category_2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 11663,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/NIBRS_Table_21_Crimes_Against_Property_Incidents_Offense_Category_by_Time_of_Day_2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 14213,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/NIBRS_Table_23_Offenses_Involving_Weapon_Use_Off_Cat_by_Type_of_Weapon_Force_Involved_2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 12787,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/NIBRS_Table_3_Incidents_Offenses_Victims_and_Known_Offenders_by_Offense_Category_2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 12464,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/RCN_Agency_Participation_2024_2025.csv": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 3523505,
+   "type": "text/csv",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/Table_85_Type_of_Weapon_and_Percent_Injured_2016-2025.xlsx": {
+   "program": "fbi-uniform-crime-reporting",
+   "status": 206,
+   "bytes": 19980,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "modified": "Fri, 14 Aug 2026 19:32:19 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://download.medicaid.gov/data/managed-care-enrollment-summary-2024-table1.csv": {
+   "program": "cms-program-statistics",
+   "status": 200,
+   "bytes": 20,
+   "type": "application/octet-stream",
+   "modified": "Tue, 10 Feb 2026 16:23:20 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://download.medicaid.gov/data/managed-care-enrollment-by-program-and-population-all-2024-table2.csv": {
+   "program": "cms-program-statistics",
+   "status": 200,
+   "bytes": 20,
+   "type": "application/octet-stream",
+   "modified": "Tue, 10 Feb 2026 16:23:28 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://download.medicaid.gov/data/share-of-medicaid-enrollees-in-managed-care.2024-table5.csv": {
+   "program": "cms-program-statistics",
+   "status": 200,
+   "bytes": 20,
+   "type": "application/octet-stream",
+   "modified": "Tue, 10 Feb 2026 16:23:46 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://download.medicaid.gov/data/ProgramType-montly.csv": {
+   "program": "cms-program-statistics",
+   "status": 200,
+   "bytes": 20,
+   "type": "application/octet-stream",
+   "modified": "Fri, 05 Jan 2024 14:00:37 GMT",
+   "checked": "2026-10-22"
+  },
+  "https://download.medicaid.gov/data/ProgramType-anul.csv": {
+   "program": "cms-program-statistics",
+   "status": 200,
+   "bytes": 20,
+   "type": "application/octet-stream",
+   "modified": "Fri, 05 Jan 2024 14:00:32 GMT",
+   "checked": "2026-10-22"
   }
  },
  "listing_errors": {
   "acf-afcars": [
    "https://acf.gov/cb/research-data/reports-publications: no files listed"
-  ],
-  "bjs-ncvs": [
-   "https://bjs.ojp.gov/library/publications/criminal-victimization-2013: 404",
-   "https://bjs.ojp.gov/library/publications/criminal-victimization-2016: no files listed",
-   "https://bjs.ojp.gov/library/publications/criminal-victimization-2020: no files listed"
-  ],
-  "census-nonemployer-statistics": [
-   "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/2017/: no files listed"
   ]
  }
 }

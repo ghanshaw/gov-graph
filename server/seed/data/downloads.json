@@ -165,8 +165,9 @@
     "bjs-ncvs": {
       "checked": "2026-10-18",
       "files": [
-        { "list": "https://bjs.ojp.gov/library/publications/criminal-victimization-{year}", "years": "2009-2024", "page": true, "match": "\\.(zip|xlsx|csv)$", "note": "Criminal Victimization data tables (315, 316, 320), one edition a year." },
+        { "list": "https://bjs.ojp.gov/library/publications/criminal-victimization-{year}", "years": "2009-2012,2014,2015,2017-2019,2021-2024", "page": true, "match": "\\.(zip|xlsx|csv)$", "note": "Criminal Victimization data tables (315, 316, 320), one edition a year." },
         { "url": "https://bjs.ojp.gov/document/cv13.zip", "note": "The 2013 edition’s page is gone (404); its data tables are still at the usual address." },
+        { "url": "https://bjs.ojp.gov/content/pub/sheets/cv16.zip", "note": "The 2016 edition’s page links no data file; its tables are at the old address. 2020 has no main tables zip (its page links the report only); its supplemental tables (cv20sst.zip) come through the collection page." },
         { "list": "https://bjs.ojp.gov/data-collection/ncvs", "page": true, "follow": "/library/publications/[^/]*(statistical-tables|supplemental|stalking|intimate)", "match": "\\.(zip|xlsx|csv)$", "note": "Supplemental tables the collection page links (317–319)." }
       ]
     },
@@ -363,7 +364,7 @@
       "checked": "2026-10-18",
       "needs": "scrape",
       "files": [
-        { "url": "https://www2.census.gov/programs-surveys/ahs/{year}/{year}%20AHS%20Table%20Specifications%20and%20PUF%20Estimates%20for%20User%20Verification.xlsx", "years": "2015,2017,2019,2021,2023", "note": "The published estimates for each table cell, by year. The summary tables themselves (988–1002) are served only by the AHS Table Creator, a web application; the folders hold microdata otherwise." }
+        { "list": "https://www2.census.gov/programs-surveys/ahs/{year}/", "years": "2015,2017,2019,2021,2023", "match": "Specifications.*\\.xlsx$", "note": "Named differently each year (2015_AHS_Table_Specifications.xlsx, AHS 2023 Table Specifications …). The published estimates for each table cell, by year. The summary tables themselves (988–1002) are served only by the AHS Table Creator, a web application; the folders hold microdata otherwise." }
       ]
     },
     "census-annual-capital-expenditures-survey": {
@@ -447,10 +448,13 @@
       ]
     },
     "census-international-database": {
-      "checked": "2026-10-17",
-      "needs": "api-key",
-      "none": "The International Database is served as a web tool and through the Census API (key-free for small requests, keyed for volume); no bulk file was found on www2.census.gov.",
-      "note": "Ask: use the API without a key, a few hundred requests (one per country)?"
+      "checked": "2026-10-21",
+      "note": "Served only by the IDB web tool and the Census API, which since 2026 answers every request without a key with its missing-key page; requested with CENSUS_API_KEY (user, 2026-10-21: download it).",
+      "files": [
+        { "url": "https://api.census.gov/data/timeseries/idb/5year?get=NAME,GENC,YR,AREA_KM2,ASFR15_19,ASFR20_24,ASFR25_29,ASFR30_34,ASFR35_39,ASFR40_44,ASFR45_49,BIRTHS,BIRTHS15_19,BIRTHS20_24,BIRTHS25_29,BIRTHS30_34,BIRTHS35_39,BIRTHS40_44,BIRTHS45_49,CBR,CDR,DEATHS,DEPND,DEPND0_14,DEPND65_,E0,E0_F,E0_M,FMR0_4,FMR1_4,FPOP,FPOP0_4,FPOP100_,FPOP10_14,FPOP15_19,FPOP20_24,FPOP25_29,FPOP30_34,FPOP35_39,FPOP40_44,FPOP45_49&for=genc+standard+countries+and+areas:*", "key": "CENSUS_API_KEY", "name": "idb-5year-countries-1.json", "note": "Every measure of the 5-year table (population by sex and five-year age group, births, deaths, fertility, mortality and life expectancy, migration, density) for every country, 1950–2100, in three requests of at most 50 columns, the API’s limit. The single-year table by age (1year) is left out: about 10 million rows, and the Abstract’s tables (1313, 1329–1332) print five-year groups. The API has no world or regional totals." },
+        { "url": "https://api.census.gov/data/timeseries/idb/5year?get=NAME,GENC,YR,FPOP50_54,FPOP55_59,FPOP5_9,FPOP60_64,FPOP65_69,FPOP70_74,FPOP75_79,FPOP80_84,FPOP85_89,FPOP90_94,FPOP95_99,GR,GRR,IMR,IMR_F,IMR_M,MEDAGE,MEDAGE_F,MEDAGE_M,MMR0_4,MMR1_4,MPOP,MPOP0_4,MPOP100_,MPOP10_14,MPOP15_19,MPOP20_24,MPOP25_29,MPOP30_34,MPOP35_39,MPOP40_44,MPOP45_49,MPOP50_54,MPOP55_59,MPOP5_9,MPOP60_64,MPOP65_69,MPOP70_74&for=genc+standard+countries+and+areas:*", "key": "CENSUS_API_KEY", "name": "idb-5year-countries-2.json" },
+        { "url": "https://api.census.gov/data/timeseries/idb/5year?get=NAME,GENC,YR,MPOP75_79,MPOP80_84,MPOP85_89,MPOP90_94,MPOP95_99,MR0_4,MR1_4,NATINCR,NIM,NMR,POP,POP0_4,POP100_,POP10_14,POP15_19,POP20_24,POP25_29,POP30_34,POP35_39,POP40_44,POP45_49,POP50_54,POP55_59,POP5_9,POP60_64,POP65_69,POP70_74,POP75_79,POP80_84,POP85_89,POP90_94,POP95_99,POP_DENS,RNI,SEXRATIO,SRB,TFR&for=genc+standard+countries+and+areas:*", "key": "CENSUS_API_KEY", "name": "idb-5year-countries-3.json" }
+      ]
     },
     "census-manufactured-housing-survey": {
       "checked": "2026-10-17",
@@ -475,7 +479,9 @@
     "census-nonemployer-statistics": {
       "checked": "2026-10-17",
       "files": [
-        { "list": "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/{year}/", "years": "2000-2024", "recursive": true, "match": "(us|st)\\.(zip|txt|csv)$", "note": "National and state files each year." }
+        { "list": "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/{year}/", "years": "2000-2016,2018-2024", "recursive": true, "match": "(us|st)\\.(zip|txt|csv)$", "note": "National and state files each year." },
+        { "url": "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/2017/historical-datasets/nonemp17us.zip", "note": "Census’s firewall rejects the 2017 folder’s listing (2026-10-21); its files are at the usual names." },
+        { "url": "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/2017/historical-datasets/nonemp17st.zip" }
       ]
     },
     "census-population-estimates": {
@@ -556,8 +562,10 @@
       "checked": "2026-10-18",
       "files": [
         { "catalog": "https://data.cms.gov/data.json", "title": "^CMS Program Statistics - (Medicare Total Enrollment|Original Medicare Enrollment|Medicare Advantage & Other Health Plan Enrollment|Medicare-Medicaid Dual Enrollment)", "note": "Medicare enrollment by state, yearly (146, 147)." },
-        { "catalog": "https://data.medicaid.gov/data.json", "title": "^(Program Information for Medicaid and CHIP Beneficiaries by (Month|Year)|Managed Care Enrollment Summary|Managed Care Enrollment by Program and Population \\(All\\)|Share of Medicaid Enrollees in Managed Care)", "note": "Medicaid and CHIP enrollment by state, managed care enrollment (145, 151–153)." },
-        { "list": "https://www.medicaid.gov/medicaid/financial-management/state-budget-expenditure-reporting-for-medicaid-and-chip/expenditure-reports-mbes/cbes", "page": true, "match": "financial-management-report-fy\\d{4}\\.zip$", "note": "CMS-64 Financial Management Reports, payments by state and service (151, 152, 145). www.medicaid.gov refuses scripts (403, Akamai, 2026-10-18): the page lists the files but they could not be measured." }
+        { "url": "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy{year}.zip", "years": "2018-2024", "note": "CMS-64 Financial Management Reports, payments by state and service (151, 152, 145), one zip a fiscal year. www.medicaid.gov refuses scripts (Akamai, 2026-10-18; again 2026-10-21), so these are listed but not fetched." },
+        { "url": "https://www.medicaid.gov/medicaid/downloads/financial-management-report-fy{year}.zip", "years": "2014-2017", "note": "Earlier years, at the older address." },
+        { "catalog": "https://data.medicaid.gov/data.json", "title": "^Medicaid Financial Management Data", "note": "The same reports as CSV on data.medicaid.gov, which serves them openly, but only fiscal year 2016 (checked 2026-10-21): by state and service, and national totals." },
+        { "catalog": "https://data.medicaid.gov/data.json", "title": "^(Program Information for Medicaid and CHIP Beneficiaries by (Month|Year)|Managed Care Enrollment Summary|Managed Care Enrollment by Program and Population \\(All\\)|Share of Medicaid Enrollees in Managed Care)", "note": "Medicaid and CHIP enrollment by state, managed care enrollment (145, 151–153)." }
       ]
     },
     "college-board-sat-reports": {
@@ -845,9 +853,127 @@
       ]
     },
     "fbi-uniform-crime-reporting": {
-      "checked": "2026-10-18",
-      "needs": "scrape",
-      "none": "The Crime Data Explorer serves its downloads (estimated crimes, arrests, hate crime, expanded homicide; 306–331) as signed links from a web application, and its API needs an api.data.gov key."
+      "checked": "2026-10-21",
+      "note": "Not found as a file (2026-10-21): the national and state estimates for years before 2005 (306, 308, 314, 321); the CDE’s pages draw them from its API, whose estimate routes did not answer at the addresses tried.",
+      "files": [
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/cargo-theft-2020.zip", "signed": "key", "note": "Every file the Crime Data Explorer’s download pages offer (its own lists, assets/JSON/downloads/*.json, read 2026-10-21): Crime in the United States by year 2020–2025 (estimations, expanded homicide and offense tables, persons arrested, cargo theft, human trafficking), hate crime 2020–2025, officers killed and assaulted, NIBRS estimates, and the trend tables (rcn/, from 2005). The site hands each file out through a short-lived address from /LATEST/s3/signedurl, which needs no key. Not taken: the master files (agency-level records, 1985–2025), NIBRS incident files by state, and the NIBRS indicator tables (indicator/<year>/Indicator_Tables_<year>.zip, 6–21 GB a year, 50 GB for 2021–2024)." },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/cargo-theft-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/cargo-theft-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/cargo-theft-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/cargo-theft-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/cius-estimations-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/cius-estimations-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/cius-estimations-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/cius-estimations-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/cius-estimations-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/expanded-homicide-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/expanded-homicide-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/expanded-homicide-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/expanded-homicide-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/expanded-homicide-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/expanded-offense-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/expanded-offense-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/expanded-offense-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/expanded-offense-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/expanded-offense-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/federal-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2021/federal-2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/federal-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/federal-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/federal-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/federal-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/cius-figures-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/cius-figures-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/cius-figures-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/human-trafficking-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/human-trafficking-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/human-trafficking-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/human-trafficking-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/human-trafficking-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/pe-data-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2021/lee-data-2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/lee-data-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/lee-data-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/lee-data-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/lee-data-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/offenses-known-to-le-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2021/offenses-known-to-le-2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/offenses-known-to-le-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/offenses-known-to-le-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/offenses-known-to-le-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/offenses-known-to-le-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/persons-arrested-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2021/persons-arrested-2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/persons-arrested-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/persons-arrested-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/persons-arrested-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/persons-arrested-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/resource-pages-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2021/resource-pages-2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/resource-pages-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/resource-pages-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/resource-pages-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/resource-pages-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2020/topic-resource-pages-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/topic-resource-pages-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/topic-resource-pages-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2020/LEOKA-Felonious-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2021/LEOKA-Felonious-2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2022/LEOKA-Felonious-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2023/LEOKA-Felonious-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2020/LEOKA-Accidental-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2021/LEOKA-Accidental-2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2022/LEOKA-Accidental-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2023/LEOKA-Accidental-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2020/LEOKA-Assaulted-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2021/LEOKA-Assaulted-2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2022/LEOKA-Assaulted-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2023/LEOKA-Assaulted-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2024/LEOKA-Assaulted-2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2025/LEOKA-Assaulted-2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2021/LEOKA-Assaulted-Estimates-2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2020/LEOKA-Assaulted-and-Injured-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2020/LEOKA-Fed-2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2021/LEOKA-Fed-2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2022/LEOKA-Fed-2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=leoka/2023/LEOKA-Fed-2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2020.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2021.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/hate-crime/hate_crime_2025.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/table0/2025/Table0.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/analytical/2022/Analytical_Tables_2022.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/analytical/2023/NIBRS_Estimate_Annual_Descriptive_Tables_2023.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/analytical/2024/NIBRS_Estimate_Annual_Descriptive_Tables_2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/geography/2021/NIBRS_Estimates_General_Purpose_Geography_Linkages_2021.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/geography/2022/NIBRS_Estimates_General_Purpose_Geography_Linkages_2022.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/geography/2023/NIBRS_Estimates_General_Purpose_Geography_Linkages_2023.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/geography/2024/NIBRS_Estimates_General_Purpose_Geography_Linkages_2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/trend/2023/NIBRS_Estimates_LEOKA_Trend_Analysis_2023.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/trend/2024/NIBRS_Estimates_LEOKA_Trend_Analysis_2024.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/trend/2023/NIBRS_Estimates_Two-Year_Descriptive_Tables_2023.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=nibrs/estimation/trend/2024/NIBRS_Estimates_Two-Year_Descriptive_Tables_2024.zip", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=_all/Crime_in_the_United_States_by_Volume_and_Percent_Change.csv", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=_all/Table10.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=_all/Table11.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=_all/Table8.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=_all/Table9.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_12_Crime_Trends_by_Population_Group_2024-2025.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2005-2024.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_25_Percent_of_Offenses_Cleared_by_Arrest_or_Exceptional_Means_by_Population_Group_2025.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_28_Number_of_Offenses_Cleared_by_Arrest_or_Exceptional_Means_Under_18_2025.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_38_Arrests_by_Age_2025.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/Hate_Crime_Table_1_Incidents_Offenses_Victims_and_Known_Offenders_by_Bias_Motivation_2025.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/NIBRS_Table_16_Relationship_of_Victims_to_Offenders_by_Offense_Category_2025.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/NIBRS_Table_21_Crimes_Against_Property_Incidents_Offense_Category_by_Time_of_Day_2025.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/NIBRS_Table_23_Offenses_Involving_Weapon_Use_Off_Cat_by_Type_of_Weapon_Force_Involved_2025.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/NIBRS_Table_3_Incidents_Offenses_Victims_and_Known_Offenders_by_Offense_Category_2025.xlsx", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/RCN_Agency_Participation_2024_2025.csv", "signed": "key" },
+        { "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/Table_85_Type_of_Weapon_and_Percent_Injured_2016-2025.xlsx", "signed": "key" }
+      ]
     },
     "fdic-banking-statistics": {
       "checked": "2026-10-19",
@@ -1219,13 +1345,34 @@
     "nces-school-crime-and-safety": {
       "checked": "2026-10-18",
       "files": [
-        { "list": "https://nces.ed.gov/programs/crime/tables.asp", "page": true, "follow": "/(surveys/ssocs|programs/crime)/tables/[^/]+\\.asp$", "match": "/xls/[^/]+\\.xlsx?$", "note": "The School Survey on Crime and Safety and School Crime Supplement tables, every year (247–251); the _se files are standard errors." }
+        { "list": "https://nces.ed.gov/programs/crime/tables.asp", "page": true, "follow": "/(surveys/ssocs|programs/crime)/tables/[^/]+\\.asp$", "match": "/xls/[^/]+\\.xlsx?$", "note": "The School Survey on Crime and Safety and School Crime Supplement tables, every year (247–251); the _se files are standard errors." },
+        { "url": "https://nces.ed.gov/surveys/ssocs/tables/all_2016_tab_07.asp", "note": "NCES’s table pages link spreadsheets that are gone (404, 2026-10-21); each page prints its table, so the page is kept in their place." },
+        { "url": "https://nces.ed.gov/surveys/ssocs/tables/all_2016_tab_37.asp" },
+        { "url": "https://nces.ed.gov/surveys/ssocs/tables/el_2010_tab_20.asp" },
+        { "url": "https://nces.ed.gov/surveys/ssocs/tables/hs_2016_tab_07.asp" },
+        { "url": "https://nces.ed.gov/surveys/ssocs/tables/md_2010_tab_20.asp" },
+        { "url": "https://nces.ed.gov/surveys/ssocs/tables/md_2016_tab_07.asp" },
+        { "url": "https://nces.ed.gov/surveys/ssocs/tables/pr_2016_tab_07.asp" }
       ]
     },
     "nces-schools-and-staffing": {
       "checked": "2026-10-18",
       "files": [
-        { "list": "https://nces.ed.gov/surveys/ntps/tables_list.asp", "page": true, "follow": "/surveys/ntps/tables/[^/]+\\.asp$", "match": "/surveys/ntps/xls/[^/]+\\.xlsx?$", "note": "National Teacher and Principal Survey tables (SASS’s successor; 239, 255, 257, 258, 266)." }
+        { "list": "https://nces.ed.gov/surveys/ntps/tables_list.asp", "page": true, "follow": "/surveys/ntps/tables/[^/]+\\.asp$", "match": "/surveys/ntps/xls/[^/]+\\.xlsx?$", "note": "National Teacher and Principal Survey tables (SASS’s successor; 239, 255, 257, 258, 266)." },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps1516_20180119003_s1n.asp", "note": "NCES’s table pages link spreadsheets that are gone (404, 2026-10-21); each page prints its table, so the page is kept in their place." },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps1516_20180119005_s1n.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps1516_20180119006_s1n.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps1718_20050401_s1s.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps_10t_051617.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps_1t_051617.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps_2t_051617.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps_3t_051617.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps_4t_051617.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps_5t_051617.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps_6t_051617.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps_7t_051617.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps_8t_051617.asp" },
+        { "url": "https://nces.ed.gov/surveys/ntps/tables/ntps_9t_051617.asp" }
       ]
     },
     "nchs-ambulatory-care-surveys": {
