@@ -47,6 +47,18 @@ export default function DataSources() {
   };
   const set = key => value => setFilters(f => ({ ...f, [key]: value }));
 
+  // The filters in force, as [key, group, value label], so a narrowed list says why it is narrow.
+  const labelOf = {
+    publisher: ['Publisher', v => vocabulary?.organizationKinds[v]],
+    licence: ['Terms', v => vocabulary?.licences[v]],
+    access: ['Fetched by', v => vocabulary?.access[v]],
+    abstract: ['Statistical Abstract', v => ABSTRACT_OPTIONS.find(o => o.value === v)?.label],
+    download: ['Downloads', v => DOWNLOAD_OPTIONS.find(o => o.value === v)?.label],
+    database: ['Database', v => DATABASE_OPTIONS.find(o => o.value === v)?.label],
+  };
+  const active = Object.entries(filters).filter(([, v]) => v != null)
+    .map(([key, v]) => [key, labelOf[key][0], labelOf[key][1](v) ?? v]);
+
   const files = all.reduce((n, d) => n + d.fileCount, 0);
   const size = all.reduce((n, d) => n + d.fileBytes, 0);
   // How far along collecting is, over every program and collection known (licensed ones included).
@@ -102,6 +114,18 @@ export default function DataSources() {
         </h1>
         <SearchBox value={search} onChange={setSearch} placeholder="Program, publisher, subject…" />
       </div>
+      {active.length > 0 && (
+        <div className="source-active-filters">
+          <span>Showing only, all at once:</span>
+          {active.map(([key, group, label]) => (
+            <button key={key} type="button" className="chip accent" onClick={() => set(key)(null)} title={`Take out ${group}: ${label}`}>
+              {group}: {label} ×
+            </button>
+          ))}
+          <button type="button" className="btn small" onClick={() => setFilters(f => Object.fromEntries(Object.keys(f).map(k => [k, null])))}>Clear filters</button>
+          <span className="source-active-note">Counts in the rail are within the other filters; the bars below are over every program.</span>
+        </div>
+      )}
       {all.length > 0 && (
         <div className="source-progress">
           {progress.map(([label, what, n]) => (

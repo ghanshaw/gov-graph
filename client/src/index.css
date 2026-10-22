@@ -1228,6 +1228,9 @@ ol.usc-outline > li { position: relative; padding-left: 16px; }
 .records td.title .source-flag { color: var(--warn); }
 .records td.title .source-not-fetched { color: var(--muted); }
 .records td.title .source-not-fetched strong { font-weight: 600; color: var(--text); }
+.source-active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -8px 0 20px; font-size: 13px; color: var(--muted); }
+.source-active-filters .chip { cursor: pointer; font: inherit; font-size: 12px; }
+.source-active-note { flex-basis: 100%; font-size: 12px; }
 .section-title small { margin-left: 8px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .source-terms { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 14px; line-height: 1.55; max-width: 760px; }
 .source-terms dt { color: var(--muted); font-size: 13px; }
