@@ -7,13 +7,13 @@ import Crumbs from '../components/Crumbs';
 import { RailGroup, RadioOptions, Fact } from '../components/Rail';
 import Loading from '../components/Loading';
 import SearchBox from '../components/SearchBox';
-import { bytes, LICENCE_CHIP, accessChip, ABSTRACT_OPTIONS, DOWNLOAD_OPTIONS, publishers } from '../sources';
+import { bytes, LICENCE_CHIP, accessChip, ABSTRACT_OPTIONS, DOWNLOAD_OPTIONS, DATABASE_OPTIONS, publishers } from '../sources';
 
 // Every program (statistics) and collection (documents) GovGraph uses (seed/data/sources.json): who publishes it,
 // its terms, how it is fetched, and what was downloaded. Programs first, then collections, each in the file's order.
 export default function DataSources() {
   const { data, loading, error } = useQuery(GET_SOURCE_PROGRAMS);
-  const [filters, setFilters] = useState({ publisher: null, licence: null, access: null, abstract: null, download: null });
+  const [filters, setFilters] = useState({ publisher: null, licence: null, access: null, abstract: null, download: null, database: null });
   const [search, setSearch] = useState('');
   const all = data?.sourcePrograms ?? [];
   const vocabulary = data?.sourceVocabulary;
@@ -32,6 +32,7 @@ export default function DataSources() {
     access: v => d => d.accessUsed.includes(v),
     abstract: v => ABSTRACT_OPTIONS.find(o => o.value === v).test,
     download: v => DOWNLOAD_OPTIONS.find(o => o.value === v).test,
+    database: v => DATABASE_OPTIONS.find(o => o.value === v).test,
   };
   const passes = (d, except) => matches(d) && Object.entries(filters).every(([key, v]) => key === except || v == null || tests[key](v)(d));
   const shown = all.filter(d => passes(d));
@@ -48,6 +49,11 @@ export default function DataSources() {
 
   const files = all.reduce((n, d) => n + d.fileCount, 0);
   const size = all.reduce((n, d) => n + d.fileBytes, 0);
+  // How far along collecting is, over every program and collection known (licensed ones included).
+  const progress = [
+    ['Downloaded', 'files on disk', all.filter(d => d.fileCount > 0).length],
+    ['In the database', 'series or documents loaded', all.filter(d => d.loaded).length],
+  ];
   const organizations = new Set(all.flatMap(d => publishers(d).map(o => o.slug))).size;
 
   const rail = vocabulary && (
@@ -62,6 +68,11 @@ export default function DataSources() {
         <RadioOptions label="Downloads"
           options={options('download', Object.fromEntries(DOWNLOAD_OPTIONS.map(o => [o.value, o.label])))}
           value={filters.download} onChange={set('download')} />
+      </RailGroup>
+      <RailGroup title="Database">
+        <RadioOptions label="Database"
+          options={options('database', Object.fromEntries(DATABASE_OPTIONS.map(o => [o.value, o.label])))}
+          value={filters.database} onChange={set('database')} />
       </RailGroup>
       <RailGroup title="Publisher">
         <RadioOptions label="Publisher" options={options('publisher', vocabulary.organizationKinds)} value={filters.publisher} onChange={set('publisher')} />
@@ -91,6 +102,20 @@ export default function DataSources() {
         </h1>
         <SearchBox value={search} onChange={setSearch} placeholder="Program, publisher, subject…" />
       </div>
+      {all.length > 0 && (
+        <div className="source-progress">
+          {progress.map(([label, what, n]) => (
+            <div key={label} className="source-progress-item">
+              <div className="source-progress-head">
+                <span>{label}</span>
+                <strong>{Math.round((100 * n) / all.length)}%</strong>
+              </div>
+              <div className="source-progress-bar"><span style={{ width: `${(100 * n) / all.length}%` }} /></div>
+              <span className="sub">{n} of {all.length} programs and collections · {what}</span>
+            </div>
+          ))}
+        </div>
+      )}
       <p className="lede">
         Every program (statistics) and collection (documents) GovGraph uses: who publishes it, what its terms allow, how it is fetched, and each file
         downloaded. Federal works are public domain; other publishers' terms are read on their sites, and marked not checked until then. The 2012
@@ -134,6 +159,7 @@ export default function DataSources() {
                       {d.collected ? d.accessUsed.map(a => <span key={a} className={accessChip(a)}>{vocabulary.access[a]}</span>)
                         : <span className="chip">{d.fileCount ? 'Downloaded, not loaded' : 'Not collected'}</span>}
                       {d.downloadState === 'to-get' && <span className="chip">Still to get</span>}
+                      {d.loaded && <span className="chip ok">In the database</span>}
                     </div>
                   </td>
                   <td className="date">

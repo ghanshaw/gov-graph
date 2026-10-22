@@ -700,7 +700,7 @@ const ABSTRACT_TABLE_FIELDS = `
 const SOURCE_PROGRAM_FIELDS = `
   slug name kind kindLabel description homepage licence licenceLabel licenceDetail
   accessUsed accessBest accessKey accessContact accessNote status statusLabel ended successor successorName
-  collected inAbstract outsideAbstract notes fileCount fileBytes lastModified seriesCount abstractTableCount downloadState
+  collected inAbstract outsideAbstract notes fileCount fileBytes lastModified seriesCount loaded abstractTableCount downloadState
   organizations { role organization { slug name shortName kind kindLabel branch parent parentName url notes } }
 `;
 

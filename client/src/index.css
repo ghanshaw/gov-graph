@@ -1232,6 +1232,13 @@ ol.usc-outline > li { position: relative; padding-left: 16px; }
 .source-terms dd { margin: 0; }
 .download-subhead { font-size: 13px; font-weight: 600; margin: 18px 0 8px; }
 .download-subhead small { margin-left: 6px; font-weight: 400; color: var(--muted); }
+.source-progress { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 32px; max-width: 760px; margin: 0 0 24px; }
+.source-progress-item { display: flex; flex-direction: column; gap: 6px; }
+.source-progress-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--muted); }
+.source-progress-head strong { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--text); }
+.source-progress-bar { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.source-progress-bar span { display: block; height: 100%; background: var(--accent); }
+.source-progress-item .sub { font-size: 12px; color: var(--muted); }
 .source-text { margin: 0; font-size: 14px; line-height: 1.6; max-width: 760px; }
 .inline-link { color: var(--accent); white-space: nowrap; }
 .inline-link:hover { text-decoration: underline; text-underline-offset: 3px; }

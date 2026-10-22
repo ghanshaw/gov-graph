@@ -35,6 +35,13 @@ export const DOWNLOAD_OPTIONS = [
   { value: 'none', label: 'Nothing downloaded', test: d => d.fileCount === 0 },
 ];
 
+// Whether a program's data is in the database (server/sources.js, isLoaded).
+export const DATABASE_OPTIONS = [
+  { value: 'loaded', label: 'Loaded', test: d => d.loaded },
+  { value: 'downloaded', label: 'Downloaded, not loaded', test: d => !d.loaded && d.fileCount > 0 },
+  { value: 'not', label: 'Not loaded', test: d => !d.loaded },
+];
+
 export const publishers = d => d.organizations.filter(o => o.role === 'publisher').map(o => o.organization);
 
 // How much of an Abstract table GovGraph holds (lib/abstract-coverage.js), as a chip; the order the report counts them in.

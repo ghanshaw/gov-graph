@@ -537,6 +537,7 @@ export const typeDefs = `#graphql
     fileBytes: Float!
     lastModified: String
     seriesCount: Int!
+    loaded: Boolean!       # its data is in the database (series, documents, or a table of its own)
     abstractTableCount: Int!
     abstractTables: [AbstractTable!]!
     folders(limit: Int): [SourceFolder!]!

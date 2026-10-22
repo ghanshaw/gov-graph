@@ -47,8 +47,16 @@ async function organizationsOf(slugs) {
 
 // A program a table cites is in the Abstract, whatever sources.json says (in_abstract is set there only to say why
 // one is not).
+// Statistics programs whose data is in a table of its own rather than economic_series.
+const STORED_ELSEWHERE = { 'supreme-court-database': 'cg_scdb_cases' };
+
+// In the database: a program with series loaded, a document collection in use (orders, bills, votes, opinions, the
+// Code), or one stored in a table of its own. Programs kept only as files (the Abstract's tables, CAP's codebook) are not.
+const isLoaded = d => d.seriesCount > 0 || (d.collected && d.kind === 'documents') || Boolean(STORED_ELSEWHERE[d.slug]);
+
 const labelled = d => ({
   ...d,
+  loaded: isLoaded(d),
   inAbstract: coverageReport().byProgram.has(d.slug) ? true : d.inAbstract,
   abstractTableCount: coverageReport().byProgram.get(d.slug)?.length ?? 0,
   kindLabel: PROGRAM_KINDS[d.kind] ?? d.kind,

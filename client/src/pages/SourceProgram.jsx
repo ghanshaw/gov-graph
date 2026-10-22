@@ -85,6 +85,7 @@ export default function SourceProgram() {
       <Fact label="On disk">{bytes(d.fileBytes)}</Fact>
       {d.lastModified && <Fact label="Latest file">{shortDate(d.lastModified)}</Fact>}
       <Fact label="Series">{d.seriesCount.toLocaleString()}</Fact>
+      <Fact label="In the database">{d.loaded ? 'Yes' : 'No'}</Fact>
       {d.abstractTableCount > 0 && <Fact label="Abstract tables">{d.abstractTableCount}</Fact>}
     </RailGroup>
   );
