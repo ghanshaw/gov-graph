@@ -42,6 +42,7 @@ export function formatValue(value, unit) {
   if (unit === 'per-1000-births') return `${value} per 1,000 births`;
   if (unit === 'per-100k-births') return `${value} per 100,000 births`;
   if (unit === 'pupils-per-teacher') return `${value} pupils per teacher`;
+  if (unit === 'score') return `${value} points`;
   if (unit === 'per-100k') return `${value} per 100,000`;
   if (unit === 'life-years') return `${value.toFixed(1)} years`;
   if (unit === 'per-100k-born') return `${Math.round(value).toLocaleString()} of 100,000`;
@@ -696,7 +697,7 @@ const DOLLAR_SCALE = { '$': 1, '$k': 1e3, '$m': 1e6, '$bn': 1e9 };
 const UNIT_NAMES = {
   '%': 'Percent', '$/bbl': 'Dollars a barrel', '$/gal': 'Dollars a gallon', thousands: 'Thousands',
   'kb/d': 'Thousand barrels a day', kbbl: 'Thousand barrels', weeks: 'Weeks', hours: 'Hours a week', deaths: 'Deaths', x: 'Ratio', index: 'Index',
-  people: 'People', 'average-people': 'People (average)', households: 'Households', petitions: 'Petitions', births: 'Births', marriages: 'Marriages', divorces: 'Divorces and annulments', degrees: 'Degrees', institutions: 'Institutions', 'pupils-per-teacher': 'Pupils per teacher', 'per-1000': 'Per 1,000 people', 'per-1000-births': 'Per 1,000 live births', 'per-100k-births': 'Per 100,000 live births',
+  people: 'People', 'average-people': 'People (average)', households: 'Households', petitions: 'Petitions', births: 'Births', marriages: 'Marriages', divorces: 'Divorces and annulments', degrees: 'Degrees', institutions: 'Institutions', 'pupils-per-teacher': 'Pupils per teacher', score: 'Average score', 'per-1000': 'Per 1,000 people', 'per-1000-births': 'Per 1,000 live births', 'per-100k-births': 'Per 100,000 live births',
   'per-100k': 'Per 100,000 people', 'life-years': 'Years of life', 'per-100k-born': 'Survivors per 100,000 born', seats: 'House seats', years: 'Years of age', gini: 'Gini index',
 };
 const FREQUENCY_NAMES = {

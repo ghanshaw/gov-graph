@@ -605,10 +605,20 @@ Book order. **Section 1, Population:**
   `field_of_study`). Breakdowns `school_level`, `control`, `attendance`, `institution_level`, `campuses`. New units
   `degrees`, `institutions`, `pupils-per-teacher`. Placed by table, graduation rates by judgement; CAP 600–602.
   Program `nces-digest-of-education-statistics` collected.
-- **Still to do for Section 4:** the other Digest tables (222 federal funds 401.x; 220 expenditures 106.20; 241, 263
+- **Digest, second batch (220, 222, 267, 269, 300, 304; 2026-10-22).** Spending by schools and colleges (106.20, millions
+  of dollars, current and constant); federal support for education by category and tax expenditures (401.10, thousands
+  of dollars, by federal fiscal year: frequency `fiscal-year`, dated October 1 of the year before); degrees by
+  race/ethnicity and sex (321.20–324.20; the percentage distributions and the totals 318.10 prints are not read); SAT
+  means by section and sex to 2015–16 (226.20, an old .xls); NAEP average scores by state, reading and math, grades 4 and
+  8 (221.40, 221.60, 222.50, 222.60; Puerto Rico where printed); dentistry, medicine and law degrees and the institutions
+  conferring them (324.40). The reader now takes a heading row printed in a later column ("Current dollars"), year labels
+  with leader dots ("1966-67 ....."), `rowMap`, `require` (skip a cell another table prints) and `dates: "fiscal"`.
+  918 series in all (362 by state); four more measures (education spending, federal education funds, SAT scores, NAEP
+  scores), placed by table; CAP 600 and 602.
+- **Still to do for Section 4:** the other Digest tables (241, 263
   schools by type and racial concentration 216.x; 245 largest districts 215.10; 247–251 crime and safety 228–233;
-  234, 238, 240, 252 NHES 206–207; 255, 257, 258, 266 teachers 209–210; 265 private schools 205.x; 267–269 SAT, ACT, NAEP
-  226.x, 221–222.x; 275 equivalency tests 219.60; 279, 285, 287–289, 296, 300, 301, 304, 305), mostly snapshots by
+  234, 238, 240, 252 NHES 206–207; 255, 257, 258, 266 teachers 209–210; 265 private schools 205.x; 268 ACT 226.50; 275
+  equivalency tests 219.60; 279, 285, 287–289, 296, 301, 305), mostly snapshots by
   characteristic; the Census tables (223–226, 229, 230, 237, 271–273, 281) wait with the rest of Census; 274 is BLS's.
 
 ## Open questions

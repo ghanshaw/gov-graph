@@ -45,7 +45,7 @@ const text = c => String(c ?? '').replace(/\s+/g, ' ').trim();
 /** A label without its footnote marks ("Total\\3\\" → "Total") and the marks: { label, notes: ['3'] }. */
 export function marked(c) {
   const notes = [];
-  const label = text(c).replace(/\\(\d+(?:,\d+)*)\\/g, (_, n) => { notes.push(...n.split(',')); return ''; }).replace(/\s+/g, ' ').trim();
+  const label = text(c).replace(/\\(\d+(?:,\d+)*)\\/g, (_, n) => { notes.push(...n.split(',')); return ''; }).replace(/\s*\.{2,}\s*$/, '').replace(/\s+/g, ' ').trim();
   return { label, notes };
 }
 const isNumberRow = r => {
@@ -110,13 +110,15 @@ export function readDigest({ rows, indents = [], decimals = [] }) {
       continue;
     }
     if (!raw && r.every(c => !text(c))) continue;
-    const { label, notes } = marked(r[0]);
+    let { label, notes } = marked(r[0]);
     const values = new Map();
     for (const c of columns) { const v = digestValue(r[c.j], decimals[i]?.[c.j]); if (v !== null) values.set(c.number, v); }
     const symbols = columns.some(c => /^(---|†|‡|#)$/.test(text(r[c.j])));
     const depth = anyIndent ? indents[i] ?? 0 : 0;
     if (!values.size && !symbols) {
-      // A heading row: it heads the rows below it, at its depth.
+      // A heading row: it heads the rows below it, at its depth. Some tables print it in a later column ("Current
+      // dollars" across the body).
+      if (!label) label = marked(r.find(c => text(c)) ?? '').label;
       while (stack.length && stack.at(-1).depth >= depth && (anyIndent || stack.at(-1).heading)) stack.pop();
       stack.push({ depth, label, heading: true });
       continue;
@@ -135,6 +137,7 @@ export function digestYear(label, dates) {
   if (!m) return null;
   const year = Number(m[2]);
   const season = m[1]?.toLowerCase();
+  if (dates === 'fiscal' && !season && !m[3]) return { year, date: `${year - 1}-10-01` }; // a federal fiscal year, from October 1
   if (season === 'fall') return { year, date: `${year}-10-01` };
   if (season === 'spring') return { year, date: `${year}-04-01` };
   if (m[3]) return { year, date: `${year}-07-01` }; // a school or academic year, from July 1
@@ -258,13 +261,22 @@ function tableCells(t, sheet) {
       if ((t.skipRows ?? []).some(s => rowPath.includes(s))) continue;
       const v = r.values.get(c.number);
       if (v === undefined) continue;
-      const row = labelsOf(t.years === 'rows' ? rowPath : rowPath.filter(p => !(t.skipHeadings ?? []).includes(p)), rowDims, null);
+      let row;
+      let rowKind = null;
+      if (t.rowMap) {
+        // A table with `rowMap` names each row it reads (its path, " > " between levels), as `colMap` does columns.
+        rowKind = t.rowMap[rowPath.join(' > ')];
+        if (rowKind === undefined && !(t.rowSkip ?? []).some(k => rowPath.join(' > ').startsWith(k))) throw new Error(`digest ${t.table}: row "${rowPath.join(' > ')}" is not in rowMap`);
+        if (!rowKind) continue;
+        row = { labels: rowKind.labels ?? {}, words: rowKind.words ?? {}, vlabels: {}, place: null };
+      } else row = labelsOf(t.years === 'rows' ? rowPath : rowPath.filter(p => !(t.skipHeadings ?? []).includes(p)), rowDims, null);
       if (row.place === false) continue;
       if (t.national && !row.place) continue; // the nation is printed by the table named in `national`
       const labels = { ...(t.fixed ?? {}), ...row.labels, ...col.labels, ...(special?.labels ?? {}), ...(isProjected ? { estimate: 'projected' } : {}) };
       const words = { ...row.words, ...col.words, ...(t.fixedWords ?? {}) };
       const vlabels = { ...row.vlabels, ...col.vlabels, ...(special?.valueLabels ?? {}) };
-      const kind = special ?? {};
+      const kind = { ...(rowKind ?? {}), ...(special ?? {}) };
+      if ((t.require ?? []).some(k => !labels[k])) continue; // a cell another table prints (a total)
       const base = slugOf(t, labels, kind);
       const key = row.place ? `${base}--${row.place.toLowerCase()}` : base;
       if (!cells.has(key)) cells.set(key, { labels, words, vlabels, kind, place: row.place ?? null, national: t.national ?? base, column: c.path.join(' / '), row: rowPath.join(' / '), values: new Map() });
@@ -301,7 +313,7 @@ export function buildDigestSeries(rowsOf) {
       const unit = c.kind.unit ?? t.unit;
       const where = [c.column, t.years === 'rows' ? c.row : c.row].filter(Boolean).join('; ');
       out.set(key, {
-        slug: key, source: 'nces-digest', table: t.table, url: digestUrl(t), frequency: 'annual', category: 'education', unit, name,
+        slug: key, source: 'nces-digest', table: t.table, url: digestUrl(t), frequency: t.dates === 'fiscal' ? 'fiscal-year' : 'annual', category: 'education', unit, name,
         ...(state ? { measure: c.national, place: c.place } : { labels: { measure, form: c.kind.form ?? t.form ?? 'level', ...c.labels } }),
         source_id: `Table ${t.table}: ${where}`, abstract: t.abstract, ...(Object.keys(c.vlabels).length && !state ? { valueLabels: c.vlabels } : {}),
         description: `${projected ? 'Projected: ' : ''}${where}${state ? `, ${state.name}` : ''}. NCES, Digest of Education Statistics ${2000 + Number(t.edition.slice(1))}, Table ${t.table}: “${d.title}”${d.note ? ` ${d.note}` : ''}.${t.dates === 'school-year' || t.datesNote ? ` ${t.datesNote ?? 'School and academic years are dated at their first July 1; fall enrollment at October 1 of the fall.'}` : ''}${projected ? ' NCES’s projections, apart from the years it prints as data.' : ''}`,
