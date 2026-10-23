@@ -48,12 +48,35 @@ function readFile(file, asText, sheet = null) {
     if (!fs.existsSync(file)) throw new Error(`no file at ${file}; run fetch-economic-series.js first`);
     if (file.endsWith('.xlsx')) files.set(key, readXlsx(file, sheet));
     else if (file.endsWith('.xls')) files.set(key, readXls(file));
+    else if (asText && fs.statSync(file).size > BIG_FILE) files.set(key, readWantedLines(file));
     else {
       const text = fs.readFileSync(file, 'utf8');
       files.set(key, asText ? text : JSON.parse(text));
     }
   }
   return files.get(key);
+}
+
+// A BLS survey file larger than a string can hold (sm.data.1.AllData, 546 MB) is read in chunks, keeping the lines of
+// the series being loaded (a line begins with its series id, then a tab).
+const BIG_FILE = 256 * 1024 * 1024;
+function readWantedLines(file) {
+  const wanted = new Set(SERIES.filter(s => s.source === 'bls-bulk' && seriesFile(s) === file).map(s => s.source_id));
+  const fd = fs.openSync(file, 'r');
+  const buffer = Buffer.alloc(64 * 1024 * 1024);
+  const kept = [];
+  let rest = '';
+  try {
+    for (let n; (n = fs.readSync(fd, buffer, 0, buffer.length, null)) > 0;) {
+      const lines = (rest + buffer.toString('utf8', 0, n)).split('\n');
+      rest = lines.pop();
+      for (const line of lines) if (wanted.has(line.slice(0, line.indexOf('\t')).trim())) kept.push(line);
+    }
+    if (rest && wanted.has(rest.slice(0, rest.indexOf('\t')).trim())) kept.push(rest);
+  } finally {
+    fs.closeSync(fd);
+  }
+  return kept.join('\n');
 }
 
 // EIA's petroleum bulk file is one 370 MB text file in a zip, a JSON line per series: only our series' lines are

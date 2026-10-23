@@ -11,6 +11,7 @@ import { nipaTable } from './lib/nipa-series.js';
 import { cpsTable } from './lib/cps-series.js';
 import { cxTable } from './lib/cx-series.js';
 import { ncsTable } from './lib/ncs-series.js';
+import { cesTable } from './lib/ces-series.js';
 import { eiaTable } from './lib/eia-series.js';
 import { dhsTable } from './lib/dhs-yearbook.js';
 import { coverageReport, COVERAGE, SHAPES } from './lib/abstract-coverage.js';
@@ -207,6 +208,7 @@ const TABLE_SERIES = {
   cps: { ids: cpsTable, source: 'bls-bulk', name: 'Current Population Survey' },
   cx: { ids: cxTable, source: 'bls-bulk', name: 'Consumer Expenditure Survey' },
   ncs: { ids: ncsTable, source: 'bls-bulk', name: 'National Compensation Survey' },
+  ces: { ids: cesTable, source: 'bls-bulk', name: 'Current Employment Statistics' },
   eia: { ids: eiaTable, source: 'eia', name: 'EIA petroleum data' },
   // dhs:3 is DHS's own table number, not the Abstract's.
   dhs: { ids: dhsTable, source: 'dhs-yearbook', name: 'DHS Yearbook', title: table => `DHS Yearbook of Immigration Statistics, Table ${table}` },
@@ -227,7 +229,7 @@ function describeSeries(key, rows) {
   }
   // cps:586, cx:684, eia:731: every series printing that Abstract table's rows (lib/cps-series.js, lib/eia-series.js), by publisher id;
   // dhs:3: every series read from DHS Yearbook Table 3 (lib/dhs-yearbook.js).
-  const byTable = /^(cps|cx|ncs|eia|dhs):(\d+)$/.exec(key);
+  const byTable = /^(cps|cx|ncs|ces|eia|dhs):(\d+)$/.exec(key);
   if (byTable) {
     const [, kind, table] = byTable;
     const ids = TABLE_SERIES[kind].ids(table);

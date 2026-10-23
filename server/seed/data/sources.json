@@ -921,9 +921,9 @@
       "description": "The payroll survey: employment, hours and earnings by industry, monthly, nationally from 1939 (BLS survey code `ce`) and for states and metro areas (`sm`).",
       "homepage": "https://www.bls.gov/ces/",
       "licence": { "type": "public-domain" },
-      "access": { "used": [], "best": "bulk", "contact": true, "note": "download.bls.gov/pub/time.series/ce/ and sm/." }, "collected": false,
+      "access": { "used": ["bulk"], "best": "bulk", "contact": true, "note": "BLS’s ce (national) and sm (state and area) survey files, download.bls.gov/pub/time.series/ce/ and sm/; monthly, seasonally adjusted and not." },
       "status": "active",
-      "paths": []
+      "paths": ["download.bls.gov/pub/time.series/ce/", "download.bls.gov/pub/time.series/sm/"]
     },
     {
       "slug": "bls-local-area-unemployment-statistics", "name": "Local Area Unemployment Statistics (LAUS)",

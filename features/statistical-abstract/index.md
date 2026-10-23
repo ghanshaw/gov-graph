@@ -561,6 +561,26 @@ Book order. **Section 1, Population:**
   (158's and 655's dollar wage ranges, 551's years before 2010 and older occupation groups, 651's few older groups).
   553 (pension formulas: BLS's categories since 2014 do not match) and 645 (NCS wages: not in these files; OEWS since)
   stay `wanted`, with notes. Program `bls-national-compensation-survey` collected.
+- **Current Employment Statistics (tables 162, 630–633, 644, 901, 1013, 1014, 1016, 1050, 1064; 2026-10-22).** BLS's
+  payroll survey, national (`ce`) and state (`sm`, statewide), monthly, seasonally adjusted and not: the industries and
+  data types each table prints, hand-kept in `server/seed/data/ces-tables.json` (CES's current industry codes, matched
+  to the printed rows by NAICS code or name; where CES now combines two printed industries, both map to the combined
+  series). `server/seed/build-ces-series.js` writes `ces-series.json` (with each state table's national twins);
+  `server/lib/ces-series.js` labels and names them; slugs `ces--ce{s|u}<industry><datatype>`, states as places
+  (`…--tx`); coverage names a table's rows as `ces:632`. 2,768 series (1,482 national, 1,286 state), 1,375,060 values.
+  Hours and earnings are production and nonsupervisory employees', as the 2010 tables print them. Three measures:
+  payroll employment (Employment and Earnings, Establishment Basis; `employees`: all, women, production), weekly hours
+  (with overtime) and average earnings (Compensation, Wages and Earnings; hourly and weekly, current and 1982–84
+  dollars); breakdown `ces_industry` with CES's nesting; CAP 500. Names: "Jobs in Hospitals", "Real Weekly Earnings in
+  Manufacturing", "Total Nonfarm Payroll Jobs", "(Unadjusted)" on a twin as the CPS does; ~50 long CES industry names
+  have short forms in `server/seed/data/ces-names.json`. State series carry no publisher's title (sm.series has none).
+  Not loaded, as the coverage notes say: retail industries BLS regrouped under NAICS 2022 (most of 1050 and part of
+  632), some textile, apparel and leather industries BLS no longer publishes alone, and hours or earnings BLS does not
+  publish for many detailed industries. 162, 630, 631, 644, 1016, 1064 `have`; the rest `partly`. Program
+  `bls-current-employment-statistics` collected.
+  Two loader changes came with it: `load-economic-series.js` reads a BLS file too big for one string (sm's 546 MB) in
+  chunks, keeping only the wanted series' lines; `load-sources.js` writes each table in one multi-row statement and
+  relinks only series whose program changed (a run went from over three minutes to under one).
 
 ## Open questions
 - **Economy tabs.** They cross-list (tariff revenue is under Trade and under Tax revenue; see
@@ -614,5 +634,5 @@ Book order. **Section 1, Population:**
 - [ ] Phase 5: population/ACS tables in hand (demographic loader)
 - [x] Phase 5a: the download list for the 279 programs still to collect, measured: 22.75 GB in 21,601 files; 87 with no file (2026-10-18)
 - [x] Phase 5b: download everything (throttled, logged): 21,245 files, 33 GB (2026-10-19)
-- [ ] Phase 5c: load section by section from disk (book order; Section 1: projections, estimates by age, sex, race, families and living arrangements, immigration done; the rest of Census paused 2026-10-19, see Phase 5c; Section 2: NCHS's final, provisional, life table, leading-cause and marriage tables built 2026-10-22, to load; Section 3: national health expenditures 2026-10-22, Medicare and Medicaid skipped for now, Consumer Expenditure Survey and National Compensation Survey 2026-10-22)
+- [ ] Phase 5c: load section by section from disk (book order; Section 1: projections, estimates by age, sex, race, families and living arrangements, immigration done; the rest of Census paused 2026-10-19, see Phase 5c; Section 2: NCHS's final, provisional, life table, leading-cause and marriage tables built 2026-10-22, to load; Section 3: national health expenditures 2026-10-22, Medicare and Medicaid skipped for now, Consumer Expenditure Survey, National Compensation Survey and Current Employment Statistics 2026-10-22)
 - [ ] Phase 5: collect, section by section

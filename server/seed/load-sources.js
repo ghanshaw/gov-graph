@@ -126,45 +126,38 @@ async function storeSources(client, { organizations, lineage, programs }) {
   await client.query('DELETE FROM source_programs WHERE NOT (slug = ANY($1))', [programs.map(d => d.slug)]);
   await client.query('DELETE FROM source_organizations WHERE NOT (slug = ANY($1))', [organizations.map(o => o.slug)]);
 
-  for (const o of organizations) {
-    await client.query(
-      `INSERT INTO source_organizations (slug, name, short_name, kind, branch, parent, country, url, notes)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-       ON CONFLICT (slug) DO UPDATE SET name = $2, short_name = $3, kind = $4, branch = $5, parent = $6, country = $7, url = $8, notes = $9`,
-      [o.slug, o.name, o.short_name, o.kind, o.branch ?? null, o.parent ?? null, o.country ?? null, o.url ?? null, o.notes ?? null]);
-  }
-  for (const l of lineage) {
-    await client.query(
-      'INSERT INTO source_lineage (from_org, to_org, date, kind, citation, document, notes) VALUES ($1, $2, $3, $4, $5, $6, $7)',
-      [l.from, l.to, l.date, l.kind, l.citation ?? null, l.document ?? null, l.notes ?? null]);
-  }
-  for (const [position, d] of programs.entries()) {
+  // One multi-row statement per table (four round trips, not one per row: the database may be far away).
+  const upsert = async (table, cols, rows, conflict) => {
+    if (!rows.length) return;
+    const { sql, params } = valuesClause(rows);
+    const update = conflict ? ` ON CONFLICT (${conflict}) DO UPDATE SET ${cols.filter(c => c !== conflict).map(c => `${c} = EXCLUDED.${c}`).join(', ')}` : '';
+    await client.query(`INSERT INTO ${table} (${cols.join(', ')}) VALUES ${sql}${update}`, params);
+  };
+  await upsert('source_organizations', ['slug', 'name', 'short_name', 'kind', 'branch', 'parent', 'country', 'url', 'notes'],
+    organizations.map(o => [o.slug, o.name, o.short_name, o.kind, o.branch ?? null, o.parent ?? null, o.country ?? null, o.url ?? null, o.notes ?? null]), 'slug');
+  await upsert('source_lineage', ['from_org', 'to_org', 'date', 'kind', 'citation', 'document', 'notes'],
+    lineage.map(l => [l.from, l.to, l.date, l.kind, l.citation ?? null, l.document ?? null, l.notes ?? null]));
+  await upsert('source_programs', ['slug', 'name', 'kind', 'description', 'homepage', 'licence', 'licence_detail', 'access_used', 'access_best',
+    'access_key', 'access_contact', 'access_note', 'status', 'ended', 'successor', 'collected', 'in_abstract', 'outside_abstract', 'paths', 'notes', 'position'],
+  programs.map((d, position) => {
     const { type, ...detail } = d.licence;
     const a = d.access;
-    await client.query(
-      `INSERT INTO source_programs (slug, name, kind, description, homepage, licence, licence_detail, access_used, access_best,
-         access_key, access_contact, access_note, status, ended, successor, collected, in_abstract, outside_abstract, paths, notes, position)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)
-       ON CONFLICT (slug) DO UPDATE SET name = $2, kind = $3, description = $4, homepage = $5, licence = $6, licence_detail = $7,
-         access_used = $8, access_best = $9, access_key = $10, access_contact = $11, access_note = $12, status = $13, ended = $14,
-         successor = $15, collected = $16, in_abstract = $17, outside_abstract = $18, paths = $19, notes = $20, position = $21`,
-      [d.slug, d.name, d.kind, d.description, d.homepage, type, detail, a.used ?? [], a.best ?? null, a.key ?? null,
-        Boolean(a.contact), a.note ?? null, d.status, d.ended ?? null, d.successor ?? null, d.collected !== false,
-        d.in_abstract ?? null, d.outside_abstract ?? null, d.paths, d.notes ?? null, position]);
-    for (const o of d.organizations) {
-      await client.query('INSERT INTO source_program_organizations (program, org, role) VALUES ($1, $2, $3)', [d.slug, o.org, o.role]);
-    }
-  }
+    return [d.slug, d.name, d.kind, d.description, d.homepage, type, JSON.stringify(detail), a.used ?? [], a.best ?? null, a.key ?? null,
+      Boolean(a.contact), a.note ?? null, d.status, d.ended ?? null, d.successor ?? null, d.collected !== false,
+      d.in_abstract ?? null, d.outside_abstract ?? null, d.paths, d.notes ?? null, position];
+  }), 'slug');
+  await upsert('source_program_organizations', ['program', 'org', 'role'], programs.flatMap(d => d.organizations.map(o => [d.slug, o.org, o.role])));
 }
 
 /** Each economic series' program; returns the slugs that match none. */
 async function storeSeriesPrograms(client, programs) {
   const programOf = seriesMatcher(programs);
   const { rows } = await client.query('SELECT slug, source, source_id, route, frequency FROM economic_series');
+  // Only rows whose program changes are written (the loaders set it as they store), so a run stays quick as series grow.
   const pairs = rows.map(s => [s.slug, programOf(s)]);
   for (let i = 0; i < pairs.length; i += 1000) {
     const { sql, params } = valuesClause(pairs.slice(i, i + 1000));
-    await client.query(`UPDATE economic_series e SET program = v.program FROM (VALUES ${sql}) AS v(slug, program) WHERE e.slug = v.slug`, params);
+    await client.query(`UPDATE economic_series e SET program = v.program FROM (VALUES ${sql}) AS v(slug, program) WHERE e.slug = v.slug AND e.program IS DISTINCT FROM v.program`, params);
   }
   const missing = pairs.filter(([, d]) => !d).map(([slug]) => slug);
   console.log(`Linked ${pairs.length - missing.length} of ${pairs.length} economic series to their programs.`);

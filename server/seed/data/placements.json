@@ -91,7 +91,10 @@
       "income-expenditures-poverty-and-wealth/consumer-expenditures/consumer-units": {"category": "income-expenditures-poverty-and-wealth/consumer-expenditures", "basis": "table", "tables": [684, 686, 687, 688], "reason": "Tables 684 and 686–688 print the number of consumer units (thousands)."},
       "labor-force-employment-and-earnings/employment-benefits/employer-costs-per-hour": {"category": "labor-force-employment-and-earnings/employment-benefits", "basis": "table", "tables": [654], "reason": "Table 654 prints BLS’s Employer Costs for Employee Compensation: cost per hour worked by component, for civilian, private and state and local government workers (also printed by 463, state and local government)."},
       "labor-force-employment-and-earnings/compensation-wages-and-earnings/employment-cost-index": {"category": "labor-force-employment-and-earnings/compensation-wages-and-earnings", "basis": "table", "tables": [651], "reason": "Table 651 prints the Employment Cost Index for total compensation and its 12-month change, by occupation and industry."},
-      "labor-force-employment-and-earnings/employment-benefits/employee-benefits": {"category": "labor-force-employment-and-earnings/employment-benefits", "basis": "table", "tables": [655, 656], "reason": "Tables 655 and 656 print the shares of private industry workers with access to retirement, health care, leave and other benefits (participation and contributions are printed by 158 and 551)."}
+      "labor-force-employment-and-earnings/employment-benefits/employee-benefits": {"category": "labor-force-employment-and-earnings/employment-benefits", "basis": "table", "tables": [655, 656], "reason": "Tables 655 and 656 print the shares of private industry workers with access to retirement, health care, leave and other benefits (participation and contributions are printed by 158 and 551)."},
+      "labor-force-employment-and-earnings/employment-and-earnings-establishment-basis/payroll-employment": {"category": "labor-force-employment-and-earnings/employment-and-earnings-establishment-basis", "basis": "table", "tables": [630, 632, 633], "reason": "Tables 630, 632 and 633 print BLS’s payroll employment (Current Employment Statistics) by industry, women employees among them (also printed by 162, 631, 901, 1013, 1050, 1064)."},
+      "labor-force-employment-and-earnings/employment-and-earnings-establishment-basis/weekly-hours": {"category": "labor-force-employment-and-earnings/employment-and-earnings-establishment-basis", "basis": "table", "tables": [630], "reason": "Table 630 prints average weekly hours by industry (also 901, 1014 with overtime, and 1050)."},
+      "labor-force-employment-and-earnings/compensation-wages-and-earnings/average-earnings": {"category": "labor-force-employment-and-earnings/compensation-wages-and-earnings", "basis": "table", "tables": [644], "reason": "Table 644 prints average hourly and weekly earnings by industry in current and 1982–84 dollars (also 630, 632, 901, 1016, 1050)."}
     }
   },
   "comparative-agendas": {
@@ -185,7 +188,10 @@
       "income-expenditures-poverty-and-wealth/consumer-expenditures/consumer-units": {"category": "2013", "basis": "judgement", "reason": "Census & Statistics: a count of households, as for Census households."},
       "labor-force-employment-and-earnings/employment-benefits/employer-costs-per-hour": {"category": "503", "basis": "judgement", "reason": "Employee Benefits: what employers pay for wages and each benefit."},
       "labor-force-employment-and-earnings/compensation-wages-and-earnings/employment-cost-index": {"category": "500", "basis": "judgement", "reason": "Labor, General: the cost of labor as a whole."},
-      "labor-force-employment-and-earnings/employment-benefits/employee-benefits": {"category": "503", "basis": "judgement", "reason": "Employee Benefits: “employee benefits, pensions, and retirement accounts”."}
+      "labor-force-employment-and-earnings/employment-benefits/employee-benefits": {"category": "503", "basis": "judgement", "reason": "Employee Benefits: “employee benefits, pensions, and retirement accounts”."},
+      "labor-force-employment-and-earnings/employment-and-earnings-establishment-basis/payroll-employment": {"category": "500", "basis": "judgement", "reason": "Labor, General, as for employment."},
+      "labor-force-employment-and-earnings/employment-and-earnings-establishment-basis/weekly-hours": {"category": "500", "basis": "judgement", "reason": "Labor, General, as for employment."},
+      "labor-force-employment-and-earnings/compensation-wages-and-earnings/average-earnings": {"category": "500", "basis": "judgement", "reason": "Labor, General, as for employment."}
     }
   }
 }

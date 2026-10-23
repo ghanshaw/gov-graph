@@ -80,6 +80,7 @@ import { cpiSeries } from './cpi-series.js';
 import { cpsSeries } from './cps-series.js';
 import { cxSeries } from './cx-series.js';
 import { ncsSeries } from './ncs-series.js';
+import { cesSeries } from './ces-series.js';
 import { eiaSeries } from './eia-series.js';
 import { censusSeries, readCensusTable, censusTableTitle } from './census-tables.js';
 import { dhsSeries, readDhsYearbook, dhsYearbookTitle } from './dhs-yearbook.js';
@@ -792,9 +793,10 @@ const HAND_SERIES = [
 // and the Census printed tables of the Abstract's Section 1 (lib/census-tables.js), and DHS's immigration Yearbook (lib/dhs-yearbook.js),
 // and NCHS's vital statistics (lib/nchs-series.js), and CMS's National Health Expenditure Accounts (lib/nhe-series.js),
 // and the Consumer Expenditure Survey series printing the Abstract's household spending tables (lib/cx-series.js),
-// and the National Compensation Survey's employer costs, Employment Cost Index and benefits (lib/ncs-series.js).
+// and the National Compensation Survey's employer costs, Employment Cost Index and benefits (lib/ncs-series.js),
+// and the payroll survey's jobs, hours and earnings, national and by state (lib/ces-series.js).
 export const SERIES = [...HAND_SERIES, ...nameNipaSeries(nipaSeries(HAND_SERIES).series, new Set(HAND_SERIES.map(s => s.name))),
-  ...cpiSeries(HAND_SERIES), ...cpsSeries(HAND_SERIES), ...eiaSeries(HAND_SERIES), ...censusSeries(), ...dhsSeries(), ...nchsSeries(), ...nheSeries(), ...cxSeries(HAND_SERIES), ...ncsSeries(HAND_SERIES)];
+  ...cpiSeries(HAND_SERIES), ...cpsSeries(HAND_SERIES), ...eiaSeries(HAND_SERIES), ...censusSeries(), ...dhsSeries(), ...nchsSeries(), ...nheSeries(), ...cxSeries(HAND_SERIES), ...ncsSeries(HAND_SERIES), ...cesSeries(HAND_SERIES)];
 
 /**
  * Where a series' downloaded rows are kept, under the API's own path with the series as the file
