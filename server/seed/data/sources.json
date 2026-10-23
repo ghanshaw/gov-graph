@@ -1001,9 +1001,9 @@
       "description": "Employer costs and benefits: the Employment Cost Index (`ci`), Employer Costs for Employee Compensation (`cm`), employee benefits (`nb`), and Modeled Wage Estimates (with OEWS).",
       "homepage": "https://www.bls.gov/ncs/",
       "licence": { "type": "public-domain" },
-      "access": { "used": [], "best": "bulk", "contact": true, "note": "download.bls.gov/pub/time.series/ci/, cm/, nb/." }, "collected": false,
+      "access": { "used": ["bulk"], "best": "bulk", "contact": true, "note": "BLS’s ci, cm and nb survey files (download.bls.gov/pub/time.series/ci/, cm/, nb/): the Employment Cost Index and employer costs per hour quarterly, benefits yearly as of March. The NCS’s own wage estimates (table 645) are not in them; BLS now publishes wages through OEWS." },
       "status": "active",
-      "paths": []
+      "paths": ["download.bls.gov/pub/time.series/ci/", "download.bls.gov/pub/time.series/cm/", "download.bls.gov/pub/time.series/nb/"]
     },
     {
       "slug": "bls-quarterly-census-of-employment-and-wages", "name": "Quarterly Census of Employment and Wages (QCEW)",

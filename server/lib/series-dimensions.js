@@ -20,6 +20,7 @@ import { DHS_MEASURES, dhsDimensions } from './dhs-yearbook.js';
 import { NCHS_MEASURES, nchsDimensions } from './nchs-series.js';
 import { NHE_MEASURES, nheDimensions } from './nhe-series.js';
 import { CX_MEASURES, cxDimensions } from './cx-series.js';
+import { NCS_MEASURES, ncsDimensions } from './ncs-series.js';
 
 const V = (label, parent) => (parent ? { label, parent } : { label });
 export const DIMENSIONS = {
@@ -258,6 +259,13 @@ for (const [id, d] of Object.entries(cxDimensions())) {
   for (const [value, v] of Object.entries(d.values)) DIMENSIONS[id].values[value] ??= typeof v === 'string' ? V(v) : V(v.label, v.parent);
 }
 for (const [key, m] of Object.entries(CX_MEASURES)) MEASURES[key] = { label: m.label, dims: m.dims };
+// The National Compensation Survey (lib/ncs-series.js): employer, compensation component, benefit and BLS's worker groups;
+// regions gain the census divisions under them.
+for (const [id, d] of Object.entries(ncsDimensions())) {
+  DIMENSIONS[id] ??= { label: d.label, values: {} };
+  for (const [value, v] of Object.entries(d.values)) DIMENSIONS[id].values[value] ??= typeof v === 'string' ? V(v) : V(v.label, v.parent);
+}
+for (const [key, m] of Object.entries(NCS_MEASURES)) MEASURES[key] = { label: m.label, dims: m.dims };
 for (const [key, m] of Object.entries(CPS_MEASURES)) {
   if (MEASURES[key]) MEASURES[key].dims = [...new Set([...MEASURES[key].dims, ...m.dims])];
   else MEASURES[key] = { label: m.label, dims: m.dims };

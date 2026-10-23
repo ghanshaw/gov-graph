@@ -539,6 +539,28 @@ Book order. **Section 1, Population:**
   and the metropolitan-area tables (685, on disk). 688 `have`; 143, 684, 686, 687, 1148, 1232 `partly`. Loaded in nine
   transactions of up to 350 series (the remote session's three-minute limit). Program `bls-consumer-expenditure-survey`
   collected.
+- **National Compensation Survey (tables 158, 463, 551, 651, 654–656; 2026-10-22).** BLS's three NCS files, as the CPS
+  and CE: the rows each table prints, hand-kept as BLS codes in `server/seed/data/ncs-tables.json` (a row's codes say what
+  is counted; a cell is an owner, 1 civilian, 2 private industry, 3 state and local government, and a worker group);
+  `server/seed/build-ncs-series.js` finds them (`ncs-series.json`, none missing) and `server/lib/ncs-series.js` labels and
+  names them; slugs `ncs--<series id>`; coverage names a table's rows as `ncs:654`. 1,324 series: Employer Costs for
+  Employee Compensation (`cm`, quarterly from 2004, dollars per hour worked, every component of 654 for civilian, private
+  and state and local workers and the table's private groups; 463's state and local occupations and industries), the
+  Employment Cost Index (`ci`, quarterly from 2001, index December 2005 = 100 and 12-month change, seasonally adjusted
+  where BLS prints both, "(Unadjusted)" on the twin as the CPS does), and benefits (`nb`, yearly as of March from 2010,
+  private industry: access to retirement, health, leave and other benefits; participation; the shares who pay for single
+  and family medical coverage and their monthly premiums). 656's last columns, unlabelled in the file, are subsidized
+  commuting, nonproduction bonuses and cash profit-sharing and end-of-year bonuses (checked against BLS's 2010 values).
+  The 2010 tables' wage ranges in dollars are now BLS's wage percentile groups. Three measures: employer costs per hour
+  (Employment Benefits; breakdown `compensation_component` with BLS's nesting), the Employment Cost Index (Compensation,
+  Wages and Earnings) and employee benefits (Employment Benefits; `benefit`, `benefit_statistic`, `coverage`); CAP 503
+  and 500. Worker groups: `employer`, `ncs_occupation`, `ncs_industry`, `bargaining`, `work_status`,
+  `establishment_size`, `wage_level`, and `region` with the census divisions under the regions. Names: "Paid Sick Leave
+  Access, Private Union Workers", "Hourly Health Insurance Cost, State/Local Teachers". State and local governments'
+  federal unemployment tax is printed only as "-" and left out. 463, 654, 655, 656 `have`; 158, 551, 651 `partly`
+  (158's and 655's dollar wage ranges, 551's years before 2010 and older occupation groups, 651's few older groups).
+  553 (pension formulas: BLS's categories since 2014 do not match) and 645 (NCS wages: not in these files; OEWS since)
+  stay `wanted`, with notes. Program `bls-national-compensation-survey` collected.
 
 ## Open questions
 - **Economy tabs.** They cross-list (tariff revenue is under Trade and under Tax revenue; see
@@ -592,5 +614,5 @@ Book order. **Section 1, Population:**
 - [ ] Phase 5: population/ACS tables in hand (demographic loader)
 - [x] Phase 5a: the download list for the 279 programs still to collect, measured: 22.75 GB in 21,601 files; 87 with no file (2026-10-18)
 - [x] Phase 5b: download everything (throttled, logged): 21,245 files, 33 GB (2026-10-19)
-- [ ] Phase 5c: load section by section from disk (book order; Section 1: projections, estimates by age, sex, race, families and living arrangements, immigration done; the rest of Census paused 2026-10-19, see Phase 5c; Section 2: NCHS's final, provisional, life table, leading-cause and marriage tables built 2026-10-22, to load; Section 3: national health expenditures 2026-10-22, Medicare and Medicaid skipped for now, Consumer Expenditure Survey 2026-10-22)
+- [ ] Phase 5c: load section by section from disk (book order; Section 1: projections, estimates by age, sex, race, families and living arrangements, immigration done; the rest of Census paused 2026-10-19, see Phase 5c; Section 2: NCHS's final, provisional, life table, leading-cause and marriage tables built 2026-10-22, to load; Section 3: national health expenditures 2026-10-22, Medicare and Medicaid skipped for now, Consumer Expenditure Survey and National Compensation Survey 2026-10-22)
 - [ ] Phase 5: collect, section by section
