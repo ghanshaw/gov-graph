@@ -89,3 +89,36 @@ export function readXlsxIndents(file, sheetName = null) {
     return first ? indents[Number(/\bs="(\d+)"/.exec(first[1])?.[1] ?? 0)] ?? 0 : 0;
   });
 }
+
+/**
+ * The decimals each cell's number format shows (null for General or no format), in the rows and columns readXlsx
+ * gives: a workbook whose values carry more digits than it prints (NCES's Digest: a pupil/teacher ratio of
+ * 27.4331712597 shown as 27.4) is read at the precision it prints.
+ */
+export function readXlsxDecimals(file, sheetName = null) {
+  const styles = unzipPart(file, 'xl/styles.xml');
+  const custom = new Map([...(/<numFmts\b[^>]*>([\s\S]*?)<\/numFmts>/.exec(styles)?.[1] ?? '').matchAll(/<numFmt\b[^>]*numFmtId="(\d+)"[^>]*formatCode="([^"]*)"/g)]
+    .map(m => [Number(m[1]), unescape(m[2])]));
+  const BUILT_IN = { 1: 0, 2: 2, 3: 0, 4: 2, 9: 0, 10: 2, 37: 0, 38: 0, 39: 2, 40: 2 };
+  const decimalsOf = id => {
+    if (id in BUILT_IN) return BUILT_IN[id];
+    const code = custom.get(id);
+    if (!code || /^general$/i.test(code)) return null;
+    const first = code.split(';')[0].replace(/"[^"]*"|\[[^\]]*\]|\\./g, '');
+    if (!/[0#]/.test(first)) return null;
+    const m = /\.([0#]+)/.exec(first);
+    return m ? m[1].length : 0;
+  };
+  const xfs = /<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(styles)?.[1] ?? '';
+  const formats = [...xfs.matchAll(/<xf\b([^>]*?)(?:\/>|>)/g)].map(m => decimalsOf(Number(/\bnumFmtId="(\d+)"/.exec(m[1])?.[1] ?? 0)));
+  const sheet = unzipPart(file, sheetName ? sheetPart(file, sheetName) : 'xl/worksheets/sheet1.xml');
+  return [...sheet.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)].map(row => {
+    const cells = [];
+    for (const cell of row[1].matchAll(/<c\b([^>]*?)(?:\/>|>)/g)) {
+      const ref = /\br="([A-Z]+\d+)"/.exec(cell[1])?.[1];
+      const s = /\bs="(\d+)"/.exec(cell[1])?.[1];
+      cells[ref ? columnIndex(ref) : cells.length] = s === undefined ? null : formats[Number(s)] ?? null;
+    }
+    return Array.from(cells, c => c ?? null);
+  });
+}

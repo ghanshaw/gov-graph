@@ -61,6 +61,7 @@
 //   census-trade  Census Bureau, U.S. trade in goods and services on a balance of payments basis
 //   census-tables Census Bureau printed tables collected for the Statistical Abstract's Section 1 (lib/census-tables.js)
 //   nchs      NCHS's vital statistics tables on data.cdc.gov for the Abstract's Section 2 (lib/nchs-series.js)
+//   nces-digest  NCES's Digest of Education Statistics tables for the Abstract's Section 4 (lib/digest-series.js)
 //   dhs-yearbook  DHS's Yearbook of Immigration Statistics tables for the Abstract's Section 1 (lib/dhs-yearbook.js)
 //   nhe       CMS's National Health Expenditure Accounts for the Abstract's Section 3 (lib/nhe-series.js)
 //        (the FT-900 history), .xlsx: by year from 1960 (gands.xlsx) and by month, seasonally
@@ -81,6 +82,7 @@ import { cpsSeries } from './cps-series.js';
 import { cxSeries } from './cx-series.js';
 import { ncsSeries } from './ncs-series.js';
 import { cesSeries } from './ces-series.js';
+import { digestSeries, readDigestSeries, digestTitle } from './digest-series.js';
 import { eiaSeries } from './eia-series.js';
 import { censusSeries, readCensusTable, censusTableTitle } from './census-tables.js';
 import { dhsSeries, readDhsYearbook, dhsYearbookTitle } from './dhs-yearbook.js';
@@ -794,9 +796,10 @@ const HAND_SERIES = [
 // and NCHS's vital statistics (lib/nchs-series.js), and CMS's National Health Expenditure Accounts (lib/nhe-series.js),
 // and the Consumer Expenditure Survey series printing the Abstract's household spending tables (lib/cx-series.js),
 // and the National Compensation Survey's employer costs, Employment Cost Index and benefits (lib/ncs-series.js),
-// and the payroll survey's jobs, hours and earnings, national and by state (lib/ces-series.js).
+// and the payroll survey's jobs, hours and earnings, national and by state (lib/ces-series.js), and NCES's Digest of
+// Education Statistics tables (lib/digest-series.js).
 export const SERIES = [...HAND_SERIES, ...nameNipaSeries(nipaSeries(HAND_SERIES).series, new Set(HAND_SERIES.map(s => s.name))),
-  ...cpiSeries(HAND_SERIES), ...cpsSeries(HAND_SERIES), ...eiaSeries(HAND_SERIES), ...censusSeries(), ...dhsSeries(), ...nchsSeries(), ...nheSeries(), ...cxSeries(HAND_SERIES), ...ncsSeries(HAND_SERIES), ...cesSeries(HAND_SERIES)];
+  ...cpiSeries(HAND_SERIES), ...cpsSeries(HAND_SERIES), ...eiaSeries(HAND_SERIES), ...censusSeries(), ...dhsSeries(), ...nchsSeries(), ...nheSeries(), ...cxSeries(HAND_SERIES), ...ncsSeries(HAND_SERIES), ...cesSeries(HAND_SERIES), ...digestSeries()];
 
 /**
  * Where a series' downloaded rows are kept, under the API's own path with the series as the file
@@ -1341,6 +1344,7 @@ export function readObservations(s, file) {
   if (s.source === 'census-tables') return readCensusTable(s, file);
   if (s.source === 'dhs-yearbook') return readDhsYearbook(s, file);
   if (s.source === 'nchs') return readNchsSeries(s, file);
+  if (s.source === 'nces-digest') return readDigestSeries(s, file);
   if (s.source === 'nhe') return readNheSeries(s);
   if (s.source === 'treasury-mts') return readMts(s, file);
   if (s.source === 'treasury-mts-1') return readMts1(s, file);
@@ -1430,6 +1434,8 @@ export function publisherTitle(s, files) {
       return { title: censusTableTitle(s), from: 'Census table titles, and row labels or column headings' };
     case 'nchs':
       return { title: nchsTitle(s), from: 'NCHS table title (data.cdc.gov, Health, United States, or the life tables) and column' };
+    case 'nces-digest':
+      return { title: digestTitle(s), from: 'Digest table number, column heading path and row' };
     case 'nhe':
       return { title: nheTitle(s), from: 'CMS file or table title, and row label (block / row in NHE2024.csv)' };
     case 'dhs-yearbook':

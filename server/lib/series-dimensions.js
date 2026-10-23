@@ -19,6 +19,7 @@ import { CENSUS_TABLE_MEASURES, censusTableDimensions } from './census-tables.js
 import { DHS_MEASURES, dhsDimensions } from './dhs-yearbook.js';
 import { NCHS_MEASURES, nchsDimensions } from './nchs-series.js';
 import { NHE_MEASURES, nheDimensions } from './nhe-series.js';
+import { digestMeasures, digestDimensions } from './digest-series.js';
 import { CX_MEASURES, cxDimensions } from './cx-series.js';
 import { NCS_MEASURES, ncsDimensions } from './ncs-series.js';
 import { CES_MEASURES, cesDimensions } from './ces-series.js';
@@ -45,7 +46,7 @@ export const DIMENSIONS = {
   publisher: { label: 'Source', values: {
     eia: V('EIA'), bls: V('BLS'), bea: V('BEA'), treasury: V('Treasury'), omb: V('OMB'), cbo: V('CBO'), irs: V('IRS'), usitc: V('USITC'),
     census: V('Census'), umich: V('U. of Michigan'), freddiemac: V('Freddie Mac'), fhfa: V('FHFA'), atlantafed: V('Atlanta Fed'),
-    cdc: V('CDC'), fed: V('Federal Reserve'), dhs: V('DHS'), cms: V('CMS'),
+    cdc: V('CDC'), fed: V('Federal Reserve'), dhs: V('DHS'), cms: V('CMS'), nces: V('NCES'),
   } },
 
   // Breakdowns, each used by some measures.
@@ -253,6 +254,15 @@ for (const [id, d] of Object.entries(nheDimensions())) {
   for (const [value, v] of Object.entries(d.values)) DIMENSIONS[id].values[value] ??= V(v.label, v.parent);
 }
 for (const [key, m] of Object.entries(NHE_MEASURES)) MEASURES[key] = { label: m.label, dims: m.dims };
+// NCES's Digest of Education Statistics (lib/digest-series.js): breakdowns named by NCES's own headings.
+for (const [id, d] of Object.entries(digestDimensions())) {
+  DIMENSIONS[id] ??= { label: d.label, values: {} };
+  for (const [value, label] of Object.entries(d.values)) DIMENSIONS[id].values[value] ??= V(label);
+}
+for (const [key, m] of Object.entries(digestMeasures())) {
+  if (MEASURES[key]) MEASURES[key].dims = [...new Set([...MEASURES[key].dims, ...m.dims])];
+  else MEASURES[key] = { label: m.label, dims: m.dims };
+}
 // The Consumer Expenditure Survey (lib/cx-series.js): what households spend on, and BLS's household groups, which join
 // the breakdowns already in use (age, race, region, household size, income fifth, education) where they mean the same.
 for (const [id, d] of Object.entries(cxDimensions())) {
@@ -567,7 +577,7 @@ function readLabels(s) {
 const FREQUENCY = { daily: 'daily', weekly: 'weekly', 'four-week-average': 'four-week', monthly: 'monthly', quarterly: 'quarterly',
   annual: 'yearly', 'fiscal-year': 'yearly', irregular: 'irregular' };
 const PUBLISHER = { eia: 'eia', bls: 'bls', 'bls-bulk': 'bls', bea: 'bea', treasury: 'treasury', 'treasury-mts': 'treasury',
-  'treasury-mts-1': 'treasury', 'census-tables': 'census', 'dhs-yearbook': 'dhs', nchs: 'cdc', nhe: 'cms', 'treasury-mts-4': 'treasury', 'treasury-dts': 'treasury', 'treasury-dts-iv': 'treasury', omb: 'omb',
+  'treasury-mts-1': 'treasury', 'census-tables': 'census', 'dhs-yearbook': 'dhs', nchs: 'cdc', nhe: 'cms', 'nces-digest': 'nces', 'treasury-mts-4': 'treasury', 'treasury-dts': 'treasury', 'treasury-dts-iv': 'treasury', omb: 'omb',
   cbo: 'cbo', 'irs-soi': 'irs', usitc: 'usitc', census: 'census', 'census-nrs': 'census', 'census-trade': 'census', umich: 'umich',
   freddiemac: 'freddiemac', fhfa: 'fhfa', atlantafed: 'atlantafed', cdc: 'cdc', 'fed-h15': 'fed', 'fed-omo': 'fed' };
 const DOLLARS = /^\$/;

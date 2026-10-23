@@ -582,6 +582,35 @@ Book order. **Section 1, Population:**
   chunks, keeping only the wanted series' lines; `load-sources.js` writes each table in one multi-row statement and
   relinks only series whose program changed (a run went from over three minutes to under one).
 
+**Section 4, Education** (from 2026-10-22; Section 3 in another session at the same time):
+- **NCES's Digest of Education Statistics, first 16 tables (219, 227, 243, 244, 246, 254, 270, 276–278, 280, 293, 297, 299,
+  302, 303; 2026-10-22).** Most of the section's NCES surveys (CCD, IPEDS, NAEP, the teacher and school surveys) publish
+  their tables in the Digest, so the Digest is read first: the newest edition of each table on disk (764 workbooks
+  downloaded in 5b). `server/lib/digest-series.js` reads the Digest's one layout (`readDigest`: heading rows, a row of
+  column numbers marking each value's column; a number may sit over the flag column beside it, so the column with the
+  numbers is taken; unnumbered columns hold flags and standard errors, not read; a valueless body row heads the rows
+  under it; the symbols, footnotes, note and source end the body). `server/seed/data/digest-tables.json` (hand-kept)
+  says per table: the Abstract tables it answers, its measure, unit, whether years are rows, columns or in the title,
+  and either a `colMap` (each column's labels and name) or a breakdown per heading level with a name template.
+  `server/seed/build-digest-series.js` writes `digest-series.json`; load with `--source nces-digest`. 532 series (156 by
+  state), slugs `nces--<table>--<labels>`, publisher `nces`. Values at the decimals each cell's format prints (new
+  `readXlsxDecimals` in `lib/xlsx.js`: the workbooks carry 27.4331712597 for a printed 27.4). Years labelled with
+  NCES's "Projected" footnote are separate series ("Projected …", `estimate: projected`). Dates: school and academic
+  years at their first July 1, fall counts at October 1, a plain year at January 1 (or as the table says). States are
+  places of a national series; where one table prints the nation and another the states (203.10 and 203.20; 219.10 and
+  219.20; 303.10 and 304.10) the state table's US row is not read. 12 measures: school enrollment; public school
+  enrollment (`grade`); teachers and the pupil/teacher ratio; high school graduates and graduation rates (AFGR, ACGR);
+  recent high school graduates (and the share in college); college enrollment; colleges and universities; college
+  faculty; college charges (`college_charge`, constant and current dollars); degrees conferred (`degree_level`,
+  `field_of_study`). Breakdowns `school_level`, `control`, `attendance`, `institution_level`, `campuses`. New units
+  `degrees`, `institutions`, `pupils-per-teacher`. Placed by table, graduation rates by judgement; CAP 600–602.
+  Program `nces-digest-of-education-statistics` collected.
+- **Still to do for Section 4:** the other Digest tables (222 federal funds 401.x; 220 expenditures 106.20; 241, 263
+  schools by type and racial concentration 216.x; 245 largest districts 215.10; 247–251 crime and safety 228–233;
+  234, 238, 240, 252 NHES 206–207; 255, 257, 258, 266 teachers 209–210; 265 private schools 205.x; 267–269 SAT, ACT, NAEP
+  226.x, 221–222.x; 275 equivalency tests 219.60; 279, 285, 287–289, 296, 300, 301, 304, 305), mostly snapshots by
+  characteristic; the Census tables (223–226, 229, 230, 237, 271–273, 281) wait with the rest of Census; 274 is BLS's.
+
 ## Open questions
 - **Economy tabs.** They cross-list (tariff revenue is under Trade and under Tax revenue; see
   `features/series-dimensions`). Keep them as they are and use the Abstract's order only in the catalogue, or

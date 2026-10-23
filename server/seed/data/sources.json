@@ -1677,9 +1677,9 @@
       "description": "NCES’s yearly compilation of statistics on education from prekindergarten to graduate school, including enrollment, degrees, finances and the outlying areas.",
       "homepage": "https://nces.ed.gov/programs/digest/",
       "licence": { "type": "public-domain" },
-      "access": { "used": [], "best": "file" }, "collected": false,
+      "access": { "used": ["file"], "note": "One workbook per table, the newest edition of each (current_tables.asp). Read: the tables listed in seed/data/digest-tables.json (Section 4)." },
       "status": "active",
-      "paths": []
+      "paths": ["nces.ed.gov/programs/digest/"]
     },
     {
       "slug": "nces-projections-of-education-statistics", "name": "Projections of Education Statistics",

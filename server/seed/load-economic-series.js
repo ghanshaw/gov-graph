@@ -20,7 +20,7 @@
 
 import fs from 'fs';
 import { execFileSync } from 'child_process';
-import { readXlsx, readXlsxIndents } from '../lib/xlsx.js';
+import { readXlsx, readXlsxIndents, readXlsxDecimals } from '../lib/xlsx.js';
 import { extractPdfLines } from '../lib/pdf-lines.js';
 import { readXls } from '../lib/xls.js';
 import pg from 'pg';
@@ -109,6 +109,12 @@ function readSource(s) {
   // A Census table series may be read from several tables (one per decade), some by sheet.
   if (s.source === 'census-tables') return (url, sheet) => readFile(mirrorFile(url), false, sheet);
   // NCHS's tables are CSVs, and Health, United States's workbooks with indented rows; a series may be read from two.
+  // NCES's Digest tables: workbooks (indented rows, cell formats saying the decimals printed), a few old .xls.
+  if (s.source === 'nces-digest') return url => {
+    const file = mirrorFile(url);
+    if (!files.has(file)) files.set(file, file.endsWith('.xlsx') ? { rows: readXlsx(file), indents: readXlsxIndents(file), decimals: readXlsxDecimals(file) } : { rows: readXls(file) });
+    return files.get(file);
+  };
   if (s.source === 'nchs') return url => {
     const file = mirrorFile(url);
     if (!files.has(file)) files.set(file, file.endsWith('.xlsx') ? { rows: readXlsx(file), indents: readXlsxIndents(file) } : parseCsv(fs.readFileSync(file, 'utf8')));

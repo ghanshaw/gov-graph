@@ -1,0 +1,1172 @@
+{
+ "about": "Hand-kept: the NCES Digest of Education Statistics tables read for the Statistical Abstract's Section 4 (server/lib/digest-series.js), the newest edition of each on disk. Per table: `edition` (dNN), `abstract` (tables it answers), `measure` (its key: Abstract category and name), `unit`, `years` (rows, columns or title), `dates` (how a plain year is dated), and either `colMap` (each column read, by its heading path joined with ' > ', with its labels and name; columns not listed must be in `colSkip`) or `columns` (a breakdown per heading level) with a `name` template ({breakdown} words; a [bracket] is kept only when its breakdowns are set). `rows` gives a breakdown per row heading level ('place' for states: the nation and regions are not places). `national` names the series a state table's states belong to, where another table prints the nation.",
+ "tables": [
+  {
+   "table": "105.30",
+   "edition": "d22",
+   "abstract": [
+    219,
+    227
+   ],
+   "measure": "education/all-levels-of-education/school-enrollment",
+   "measureLabel": "School enrollment",
+   "unit": "thousands",
+   "years": "rows",
+   "colMap": {
+    "Total enrollment, all levels": {
+     "labels": {},
+     "name": "School and College Enrollment"
+    },
+    "Elementary and secondary, total": {
+     "labels": {
+      "school_level": "elementary-secondary"
+     },
+     "name": "Elementary and Secondary School Enrollment"
+    },
+    "Public elementary and secondary schools > Total": {
+     "labels": {
+      "school_level": "elementary-secondary",
+      "control": "public"
+     },
+     "name": "Public School Enrollment (All Levels)"
+    },
+    "Public elementary and secondary schools > Prekindergarten through grade 8": {
+     "labels": {
+      "school_level": "prek-8",
+      "control": "public"
+     },
+     "name": "Public School Enrollment, Pre-K Through Grade 8"
+    },
+    "Public elementary and secondary schools > Grades 9 through 12": {
+     "labels": {
+      "school_level": "9-12",
+      "control": "public"
+     },
+     "name": "Public High School Enrollment"
+    },
+    "Private elementary and secondary schools > Total": {
+     "labels": {
+      "school_level": "elementary-secondary",
+      "control": "private"
+     },
+     "name": "Private School Enrollment"
+    },
+    "Private elementary and secondary schools > Prekindergarten through grade 8": {
+     "labels": {
+      "school_level": "prek-8",
+      "control": "private"
+     },
+     "name": "Private School Enrollment, Pre-K Through Grade 8"
+    },
+    "Private elementary and secondary schools > Grades 9 through 12": {
+     "labels": {
+      "school_level": "9-12",
+      "control": "private"
+     },
+     "name": "Private High School Enrollment"
+    },
+    "Degree-granting postsecondary institutions > Total": {
+     "labels": {
+      "school_level": "postsecondary"
+     },
+     "name": "College Enrollment (All Levels Table)"
+    },
+    "Degree-granting postsecondary institutions > Public": {
+     "labels": {
+      "school_level": "postsecondary",
+      "control": "public"
+     },
+     "name": "Public College Enrollment (All Levels Table)"
+    },
+    "Degree-granting postsecondary institutions > Private": {
+     "labels": {
+      "school_level": "postsecondary",
+      "control": "private"
+     },
+     "name": "Private College Enrollment (All Levels Table)"
+    }
+   }
+  },
+  {
+   "table": "203.10",
+   "edition": "d24",
+   "abstract": [
+    243
+   ],
+   "measure": "education/elementary-and-secondary-education-schools-and-enrollment/public-school-enrollment",
+   "measureLabel": "Public school enrollment",
+   "unit": "thousands",
+   "years": "rows",
+   "dates": "fall",
+   "datesNote": "Enrollment is as of the fall of each year (dated October 1).",
+   "colMap": {
+    "All grades": {
+     "labels": {},
+     "name": "Public School Enrollment"
+    },
+    "Prekindergarten through grade 8 > Total": {
+     "labels": {
+      "grade": "prek-8"
+     },
+     "name": "Public School Enrollment, Pre-K Through Grade 8 (by Grade)"
+    },
+    "Prekindergarten through grade 8 > Prekindergarten": {
+     "labels": {
+      "grade": "prek"
+     },
+     "name": "Public Prekindergarten Enrollment"
+    },
+    "Prekindergarten through grade 8 > Kindergarten": {
+     "labels": {
+      "grade": "k"
+     },
+     "name": "Public Kindergarten Enrollment"
+    },
+    "Prekindergarten through grade 8 > 1st grade": {
+     "labels": {
+      "grade": "1"
+     },
+     "name": "Public School Enrollment, 1st Grade"
+    },
+    "Prekindergarten through grade 8 > 2nd grade": {
+     "labels": {
+      "grade": "2"
+     },
+     "name": "Public School Enrollment, 2nd Grade"
+    },
+    "Prekindergarten through grade 8 > 3rd grade": {
+     "labels": {
+      "grade": "3"
+     },
+     "name": "Public School Enrollment, 3rd Grade"
+    },
+    "Prekindergarten through grade 8 > 4th grade": {
+     "labels": {
+      "grade": "4"
+     },
+     "name": "Public School Enrollment, 4th Grade"
+    },
+    "Prekindergarten through grade 8 > 5th grade": {
+     "labels": {
+      "grade": "5"
+     },
+     "name": "Public School Enrollment, 5th Grade"
+    },
+    "Prekindergarten through grade 8 > 6th grade": {
+     "labels": {
+      "grade": "6"
+     },
+     "name": "Public School Enrollment, 6th Grade"
+    },
+    "Prekindergarten through grade 8 > 7th grade": {
+     "labels": {
+      "grade": "7"
+     },
+     "name": "Public School Enrollment, 7th Grade"
+    },
+    "Prekindergarten through grade 8 > 8th grade": {
+     "labels": {
+      "grade": "8"
+     },
+     "name": "Public School Enrollment, 8th Grade"
+    },
+    "Prekindergarten through grade 8 > Ungraded": {
+     "labels": {
+      "grade": "ungraded-elementary"
+     },
+     "name": "Public School Enrollment, Ungraded Elementary"
+    },
+    "Grades 9 through 12 > Total": {
+     "labels": {
+      "grade": "9-12"
+     },
+     "name": "Public High School Enrollment (by Grade)"
+    },
+    "Grades 9 through 12 > 9th grade": {
+     "labels": {
+      "grade": "9"
+     },
+     "name": "Public School Enrollment, 9th Grade"
+    },
+    "Grades 9 through 12 > 10th grade": {
+     "labels": {
+      "grade": "10"
+     },
+     "name": "Public School Enrollment, 10th Grade"
+    },
+    "Grades 9 through 12 > 11th grade": {
+     "labels": {
+      "grade": "11"
+     },
+     "name": "Public School Enrollment, 11th Grade"
+    },
+    "Grades 9 through 12 > 12th grade": {
+     "labels": {
+      "grade": "12"
+     },
+     "name": "Public School Enrollment, 12th Grade"
+    },
+    "Grades 9 through 12 > Ungraded": {
+     "labels": {
+      "grade": "ungraded-secondary"
+     },
+     "name": "Public School Enrollment, Ungraded Secondary"
+    }
+   }
+  },
+  {
+   "table": "203.20",
+   "edition": "d24",
+   "abstract": [
+    244,
+    246
+   ],
+   "measure": "education/elementary-and-secondary-education-schools-and-enrollment/public-school-enrollment",
+   "unit": "people",
+   "years": "columns",
+   "dates": "fall",
+   "rows": [
+    "place"
+   ],
+   "national": "nces--203-10",
+   "name": "Public School Enrollment",
+   "special": {
+    "Percent change in total enrollment": null,
+    "Projected enrollment": null
+   }
+  },
+  {
+   "table": "208.20",
+   "edition": "d22",
+   "abstract": [
+    254
+   ],
+   "measure": "education/elementary-and-secondary-education-staff-and-finances/teachers",
+   "measureLabel": "Teachers",
+   "unit": "thousands",
+   "years": "rows",
+   "dates": "fall",
+   "datesNote": "Teachers and enrollment are as of the fall (dated October 1).",
+   "colSkip": [
+    "Enrollment (in thousands)"
+   ],
+   "colMap": {
+    "Teachers (in thousands) > Total": {
+     "labels": {},
+     "name": "School Teachers"
+    },
+    "Teachers (in thousands) > Public": {
+     "labels": {
+      "control": "public"
+     },
+     "name": "Public School Teachers"
+    },
+    "Teachers (in thousands) > Private": {
+     "labels": {
+      "control": "private"
+     },
+     "name": "Private School Teachers"
+    },
+    "Pupil/teacher ratio > Total": {
+     "labels": {},
+     "name": "Pupils per Teacher",
+     "slug": "ratio",
+     "unit": "pupils-per-teacher",
+     "form": "average",
+     "measure": "education/elementary-and-secondary-education-staff-and-finances/pupil-teacher-ratio"
+    },
+    "Pupil/teacher ratio > Public": {
+     "labels": {
+      "control": "public"
+     },
+     "name": "Pupils per Teacher in Public Schools",
+     "slug": "ratio",
+     "unit": "pupils-per-teacher",
+     "form": "average",
+     "measure": "education/elementary-and-secondary-education-staff-and-finances/pupil-teacher-ratio"
+    },
+    "Pupil/teacher ratio > Private": {
+     "labels": {
+      "control": "private"
+     },
+     "name": "Pupils per Teacher in Private Schools",
+     "slug": "ratio",
+     "unit": "pupils-per-teacher",
+     "form": "average",
+     "measure": "education/elementary-and-secondary-education-staff-and-finances/pupil-teacher-ratio"
+    },
+    "Number of new teacher hires (in thousands) > Total": {
+     "labels": {
+      "teacher_status": "new-hires"
+     },
+     "name": "New Teacher Hires"
+    },
+    "Number of new teacher hires (in thousands) > Public": {
+     "labels": {
+      "teacher_status": "new-hires",
+      "control": "public"
+     },
+     "name": "New Public School Teacher Hires"
+    },
+    "Number of new teacher hires (in thousands) > Private": {
+     "labels": {
+      "teacher_status": "new-hires",
+      "control": "private"
+     },
+     "name": "New Private School Teacher Hires"
+    }
+   }
+  },
+  {
+   "table": "219.10",
+   "edition": "d24",
+   "abstract": [
+    270
+   ],
+   "measure": "education/elementary-and-secondary-education-completions-and-dropouts/high-school-graduates",
+   "measureLabel": "High school graduates",
+   "unit": "people",
+   "years": "rows",
+   "colSkip": [
+    "Population 17 years old"
+   ],
+   "colMap": {
+    "High school graduates > Total": {
+     "labels": {},
+     "name": "High School Graduates"
+    },
+    "High school graduates > Sex > Male": {
+     "labels": {
+      "sex": "men"
+     },
+     "name": "Male High School Graduates"
+    },
+    "High school graduates > Sex > Female": {
+     "labels": {
+      "sex": "women"
+     },
+     "name": "Female High School Graduates"
+    },
+    "High school graduates > Control > Public > Total": {
+     "labels": {
+      "control": "public"
+     },
+     "name": "Public High School Graduates"
+    },
+    "High school graduates > Control > Public > Male": {
+     "labels": {
+      "control": "public",
+      "sex": "men"
+     },
+     "name": "Male Public High School Graduates"
+    },
+    "High school graduates > Control > Public > Female": {
+     "labels": {
+      "control": "public",
+      "sex": "women"
+     },
+     "name": "Female Public High School Graduates"
+    },
+    "High school graduates > Control > Private, total": {
+     "labels": {
+      "control": "private"
+     },
+     "name": "Private High School Graduates"
+    },
+    "Public school AFGR": {
+     "labels": {
+      "control": "public",
+      "graduation_rate": "afgr"
+     },
+     "name": "Averaged Freshman Graduation Rate (AFGR)",
+     "slug": "rate",
+     "unit": "%",
+     "form": "rate",
+     "measure": "education/elementary-and-secondary-education-completions-and-dropouts/graduation-rates"
+    },
+    "Public school ACGR": {
+     "labels": {
+      "control": "public",
+      "graduation_rate": "acgr"
+     },
+     "name": "Adjusted Cohort Graduation Rate (ACGR)",
+     "slug": "rate",
+     "unit": "%",
+     "form": "rate",
+     "measure": "education/elementary-and-secondary-education-completions-and-dropouts/graduation-rates"
+    },
+    "Total graduates as a ratio of 17-year-old population": {
+     "labels": {
+      "graduation_rate": "ratio-to-17-year-olds"
+     },
+     "name": "High School Graduates as a Share of 17-Year-Olds",
+     "slug": "rate",
+     "unit": "%",
+     "form": "rate",
+     "measure": "education/elementary-and-secondary-education-completions-and-dropouts/graduation-rates"
+    }
+   }
+  },
+  {
+   "table": "219.20",
+   "edition": "d25",
+   "abstract": [
+    270
+   ],
+   "measure": "education/elementary-and-secondary-education-completions-and-dropouts/high-school-graduates",
+   "unit": "people",
+   "years": "columns",
+   "rows": [
+    "place"
+   ],
+   "national": "nces--219-10--public",
+   "name": "Public High School Graduates"
+  },
+  {
+   "table": "302.10",
+   "edition": "d24",
+   "abstract": [
+    276
+   ],
+   "measure": "education/higher-education-institutions-and-enrollment/recent-high-school-graduates",
+   "measureLabel": "Recent high school graduates",
+   "unit": "thousands",
+   "years": "rows",
+   "dates": "fall",
+   "datesNote": "College enrollment as of October of the year of high school completion (dated October 1).",
+   "colMap": {
+    "Number of recent high school completers (in thousands) > Total": {
+     "labels": {},
+     "name": "Recent High School Graduates"
+    },
+    "Number of recent high school completers (in thousands) > Male > Males": {
+     "labels": {
+      "sex": "men"
+     },
+     "name": "Recent Male High School Graduates"
+    },
+    "Number of recent high school completers (in thousands) > Female > Females": {
+     "labels": {
+      "sex": "women"
+     },
+     "name": "Recent Female High School Graduates"
+    },
+    "Percent of recent high school completers enrolled in college > Total": {
+     "labels": {
+      "college": "any"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Recent High School Graduates in College"
+    },
+    "Percent of recent high school completers enrolled in college > Total > 2-year college": {
+     "labels": {
+      "college": "2-year"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Recent High School Graduates in 2-Year Colleges"
+    },
+    "Percent of recent high school completers enrolled in college > Total > 4-year college or university": {
+     "labels": {
+      "college": "4-year"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Recent High School Graduates in 4-Year Colleges"
+    },
+    "Percent of recent high school completers enrolled in college > Male > Total": {
+     "labels": {
+      "college": "any",
+      "sex": "men"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Recent Male High School Graduates in College"
+    },
+    "Percent of recent high school completers enrolled in college > Males > 2-year college": {
+     "labels": {
+      "college": "2-year",
+      "sex": "men"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Recent Male High School Graduates in 2-Year Colleges"
+    },
+    "Percent of recent high school completers enrolled in college > Males > 4-year college or university": {
+     "labels": {
+      "college": "4-year",
+      "sex": "men"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Recent Male High School Graduates in 4-Year Colleges"
+    },
+    "Percent of recent high school completers enrolled in college > Female > Total": {
+     "labels": {
+      "college": "any",
+      "sex": "women"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Recent Female High School Graduates in College"
+    },
+    "Percent of recent high school completers enrolled in college > Females > 2-year college": {
+     "labels": {
+      "college": "2-year",
+      "sex": "women"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Recent Female High School Graduates in 2-Year Colleges"
+    },
+    "Percent of recent high school completers enrolled in college > Females > 4-year college or university": {
+     "labels": {
+      "college": "4-year",
+      "sex": "women"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Recent Female High School Graduates in 4-Year Colleges"
+    }
+   }
+  },
+  {
+   "table": "303.10",
+   "edition": "d24",
+   "abstract": [
+    277,
+    278
+   ],
+   "measure": "education/higher-education-institutions-and-enrollment/college-enrollment",
+   "measureLabel": "College enrollment",
+   "unit": "people",
+   "years": "rows",
+   "dates": "fall",
+   "datesNote": "Fall enrollment (dated October 1).",
+   "colMap": {
+    "Total enrollment": {
+     "labels": {},
+     "name": "College Enrollment"
+    },
+    "Attendance status > Full-time": {
+     "labels": {
+      "attendance": "full-time"
+     },
+     "name": "Full-Time College Enrollment"
+    },
+    "Attendance status > Part-time": {
+     "labels": {
+      "attendance": "part-time"
+     },
+     "name": "Part-Time College Enrollment"
+    },
+    "Attendance status > Percent part-time": {
+     "labels": {
+      "attendance": "part-time"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of College Students Attending Part-Time"
+    },
+    "Sex of student > Male": {
+     "labels": {
+      "sex": "men"
+     },
+     "name": "Male College Enrollment"
+    },
+    "Sex of student > Female": {
+     "labels": {
+      "sex": "women"
+     },
+     "name": "Female College Enrollment"
+    },
+    "Sex of student > Percent female": {
+     "labels": {
+      "sex": "women"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of College Students Who Are Women"
+    },
+    "Control of institution > Public": {
+     "labels": {
+      "control": "public"
+     },
+     "name": "Public College Enrollment"
+    },
+    "Control of institution > Private > Total": {
+     "labels": {
+      "control": "private"
+     },
+     "name": "Private College Enrollment"
+    },
+    "Control of institution > Private > Nonprofit": {
+     "labels": {
+      "control": "private-nonprofit"
+     },
+     "name": "Private Nonprofit College Enrollment"
+    },
+    "Control of institution > Private > For-profit": {
+     "labels": {
+      "control": "private-for-profit"
+     },
+     "name": "For-Profit College Enrollment"
+    }
+   }
+  },
+  {
+   "table": "304.10",
+   "edition": "d23",
+   "abstract": [
+    280
+   ],
+   "measure": "education/higher-education-institutions-and-enrollment/college-enrollment",
+   "unit": "people",
+   "years": "columns",
+   "dates": "fall",
+   "rows": [
+    "place"
+   ],
+   "national": "nces--303-10",
+   "name": "College Enrollment",
+   "special": {
+    "Percent change, 2017 to 2022": null
+   }
+  },
+  {
+   "table": "317.10",
+   "edition": "d23",
+   "abstract": [
+    278
+   ],
+   "measure": "education/higher-education-institutions-and-enrollment/colleges-and-universities",
+   "measureLabel": "Colleges and universities",
+   "unit": "institutions",
+   "years": "rows",
+   "rows": [
+    "campuses"
+   ],
+   "values": {
+    "Excluding branch campuses": "excluding-branches",
+    "Including branch campuses": "including-branches"
+   },
+   "words": {
+    "Excluding branch campuses": "Excluding Branch Campuses",
+    "Including branch campuses": "Including Branch Campuses"
+   },
+   "colMap": {
+    "All institutions > Total": {
+     "labels": {},
+     "name": "Colleges and Universities[ ({campuses})]"
+    },
+    "All institutions > 4-year": {
+     "labels": {
+      "institution_level": "4-year"
+     },
+     "name": "4-Year Colleges and Universities[ ({campuses})]"
+    },
+    "All institutions > 2-year": {
+     "labels": {
+      "institution_level": "2-year"
+     },
+     "name": "2-Year Colleges[ ({campuses})]"
+    },
+    "Public > Total": {
+     "labels": {
+      "control": "public"
+     },
+     "name": "Public Colleges and Universities[ ({campuses})]"
+    },
+    "Public > 4-year": {
+     "labels": {
+      "control": "public",
+      "institution_level": "4-year"
+     },
+     "name": "Public 4-Year Colleges and Universities[ ({campuses})]"
+    },
+    "Public > 2-year": {
+     "labels": {
+      "control": "public",
+      "institution_level": "2-year"
+     },
+     "name": "Public 2-Year Colleges[ ({campuses})]"
+    },
+    "Private > Total": {
+     "labels": {
+      "control": "private"
+     },
+     "name": "Private Colleges and Universities[ ({campuses})]"
+    },
+    "Private > 4-year, total": {
+     "labels": {
+      "control": "private",
+      "institution_level": "4-year"
+     },
+     "name": "Private 4-Year Colleges and Universities[ ({campuses})]"
+    },
+    "Private > 2-year, total": {
+     "labels": {
+      "control": "private",
+      "institution_level": "2-year"
+     },
+     "name": "Private 2-Year Colleges[ ({campuses})]"
+    },
+    "Private > Nonprofit > Total": {
+     "labels": {
+      "control": "private-nonprofit"
+     },
+     "name": "Private Nonprofit Colleges and Universities[ ({campuses})]"
+    },
+    "Private > Nonprofit > 4-year": {
+     "labels": {
+      "control": "private-nonprofit",
+      "institution_level": "4-year"
+     },
+     "name": "Private Nonprofit 4-Year Colleges[ ({campuses})]"
+    },
+    "Private > Nonprofit > 2-year": {
+     "labels": {
+      "control": "private-nonprofit",
+      "institution_level": "2-year"
+     },
+     "name": "Private Nonprofit 2-Year Colleges[ ({campuses})]"
+    },
+    "Private > For-profit > Total": {
+     "labels": {
+      "control": "private-for-profit"
+     },
+     "name": "For-Profit Colleges[ ({campuses})]"
+    },
+    "Private > For-profit > 4-year": {
+     "labels": {
+      "control": "private-for-profit",
+      "institution_level": "4-year"
+     },
+     "name": "For-Profit 4-Year Colleges[ ({campuses})]"
+    },
+    "Private > For-profit > 2-year": {
+     "labels": {
+      "control": "private-for-profit",
+      "institution_level": "2-year"
+     },
+     "name": "For-Profit 2-Year Colleges[ ({campuses})]"
+    }
+   }
+  },
+  {
+   "table": "315.10",
+   "edition": "d24",
+   "abstract": [
+    297
+   ],
+   "measure": "education/higher-education-finances-fees-and-staff/college-faculty",
+   "measureLabel": "College faculty",
+   "unit": "people",
+   "years": "rows",
+   "dates": "fall",
+   "datesNote": "Faculty as of the fall (dated October 1).",
+   "colMap": {
+    "Total": {
+     "labels": {},
+     "name": "College Faculty"
+    },
+    "Employment status > Full-time": {
+     "labels": {
+      "attendance": "full-time"
+     },
+     "name": "Full-Time College Faculty"
+    },
+    "Employment status > Part-time": {
+     "labels": {
+      "attendance": "part-time"
+     },
+     "name": "Part-Time College Faculty"
+    },
+    "Employment status > Percent full-time": {
+     "labels": {
+      "attendance": "full-time"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of College Faculty Who Are Full-Time"
+    },
+    "Sex > Male > Males": {
+     "labels": {
+      "sex": "men"
+     },
+     "name": "Male College Faculty"
+    },
+    "Sex > Female > Females": {
+     "labels": {
+      "sex": "women"
+     },
+     "name": "Female College Faculty"
+    },
+    "Sex > Percent female": {
+     "labels": {
+      "sex": "women"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of College Faculty Who Are Women"
+    },
+    "Control > Public": {
+     "labels": {
+      "control": "public"
+     },
+     "name": "Public College Faculty"
+    },
+    "Control > Private > Total": {
+     "labels": {
+      "control": "private"
+     },
+     "name": "Private College Faculty"
+    },
+    "Control > Private > Nonprofit": {
+     "labels": {
+      "control": "private-nonprofit"
+     },
+     "name": "Private Nonprofit College Faculty"
+    },
+    "Control > Private > For-profit": {
+     "labels": {
+      "control": "private-for-profit"
+     },
+     "name": "For-Profit College Faculty"
+    },
+    "Level > 4-year": {
+     "labels": {
+      "institution_level": "4-year"
+     },
+     "name": "4-Year College Faculty"
+    },
+    "Level > 2-year": {
+     "labels": {
+      "institution_level": "2-year"
+     },
+     "name": "2-Year College Faculty"
+    }
+   }
+  },
+  {
+   "table": "318.10",
+   "edition": "d23",
+   "abstract": [
+    299
+   ],
+   "measure": "education/higher-education-degrees/degrees-conferred",
+   "measureLabel": "Degrees conferred",
+   "unit": "degrees",
+   "years": "rows",
+   "datesNote": "Academic years are dated at their first July 1.",
+   "colMap": {
+    "Associate's degrees > Total": {
+     "labels": {
+      "degree_level": "associate"
+     },
+     "name": "Associate’s Degrees Conferred"
+    },
+    "Associate's degrees > Male": {
+     "labels": {
+      "degree_level": "associate",
+      "sex": "men"
+     },
+     "name": "Associate’s Degrees Earned by Men"
+    },
+    "Associate's degrees > Female": {
+     "labels": {
+      "degree_level": "associate",
+      "sex": "women"
+     },
+     "name": "Associate’s Degrees Earned by Women"
+    },
+    "Associate's degrees > Percent female": {
+     "labels": {
+      "degree_level": "associate",
+      "sex": "women"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Associate’s Degrees Earned by Women"
+    },
+    "Bachelor's degrees > Total": {
+     "labels": {
+      "degree_level": "bachelors"
+     },
+     "name": "Bachelor’s Degrees Conferred"
+    },
+    "Bachelor's degrees > Male": {
+     "labels": {
+      "degree_level": "bachelors",
+      "sex": "men"
+     },
+     "name": "Bachelor’s Degrees Earned by Men"
+    },
+    "Bachelor's degrees > Female": {
+     "labels": {
+      "degree_level": "bachelors",
+      "sex": "women"
+     },
+     "name": "Bachelor’s Degrees Earned by Women"
+    },
+    "Bachelor's degrees > Percent female": {
+     "labels": {
+      "degree_level": "bachelors",
+      "sex": "women"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Bachelor’s Degrees Earned by Women"
+    },
+    "Master's degrees > Total": {
+     "labels": {
+      "degree_level": "masters"
+     },
+     "name": "Master’s Degrees Conferred"
+    },
+    "Master's degrees > Male": {
+     "labels": {
+      "degree_level": "masters",
+      "sex": "men"
+     },
+     "name": "Master’s Degrees Earned by Men"
+    },
+    "Master's degrees > Female": {
+     "labels": {
+      "degree_level": "masters",
+      "sex": "women"
+     },
+     "name": "Master’s Degrees Earned by Women"
+    },
+    "Master's degrees > Percent female": {
+     "labels": {
+      "degree_level": "masters",
+      "sex": "women"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Master’s Degrees Earned by Women"
+    },
+    "Doctor's degrees > Total": {
+     "labels": {
+      "degree_level": "doctors"
+     },
+     "name": "Doctor’s Degrees Conferred"
+    },
+    "Doctor's degrees > Male": {
+     "labels": {
+      "degree_level": "doctors",
+      "sex": "men"
+     },
+     "name": "Doctor’s Degrees Earned by Men"
+    },
+    "Doctor's degrees > Female": {
+     "labels": {
+      "degree_level": "doctors",
+      "sex": "women"
+     },
+     "name": "Doctor’s Degrees Earned by Women"
+    },
+    "Doctor's degrees > Percent female": {
+     "labels": {
+      "degree_level": "doctors",
+      "sex": "women"
+     },
+     "slug": "pct",
+     "unit": "%",
+     "form": "share-of-total",
+     "name": "Share of Doctor’s Degrees Earned by Women"
+    }
+   }
+  },
+  {
+   "table": "322.10",
+   "edition": "d23",
+   "abstract": [
+    302
+   ],
+   "measure": "education/higher-education-degrees/degrees-conferred",
+   "unit": "degrees",
+   "years": "columns",
+   "rows": [
+    "field_of_study"
+   ],
+   "fixed": {
+    "degree_level": "bachelors"
+   },
+   "name": "Bachelor’s Degrees in {field_of_study}",
+   "skipRows": [
+    "Total"
+   ]
+  },
+  {
+   "table": "323.10",
+   "edition": "d23",
+   "abstract": [
+    303
+   ],
+   "measure": "education/higher-education-degrees/degrees-conferred",
+   "unit": "degrees",
+   "years": "columns",
+   "rows": [
+    "field_of_study"
+   ],
+   "fixed": {
+    "degree_level": "masters"
+   },
+   "name": "Master’s Degrees in {field_of_study}",
+   "skipRows": [
+    "Total"
+   ]
+  },
+  {
+   "table": "324.10",
+   "edition": "d23",
+   "abstract": [
+    303
+   ],
+   "measure": "education/higher-education-degrees/degrees-conferred",
+   "unit": "degrees",
+   "years": "columns",
+   "rows": [
+    "field_of_study"
+   ],
+   "fixed": {
+    "degree_level": "doctors"
+   },
+   "name": "Doctor’s Degrees in {field_of_study}",
+   "skipRows": [
+    "Total"
+   ]
+  },
+  {
+   "table": "330.10",
+   "edition": "d23",
+   "abstract": [
+    293
+   ],
+   "measure": "education/higher-education-finances-fees-and-staff/college-charges",
+   "measureLabel": "College charges",
+   "unit": "$",
+   "years": "rows",
+   "rows": [
+    "control",
+    "control"
+   ],
+   "columns": [
+    "adjustment",
+    "college_charge",
+    "institution_level"
+   ],
+   "values": {
+    "Current dollars": "nominal",
+    "Constant 2022-23 dollars": "real",
+    "Total tuition, fees, room, and board": "total",
+    "Tuition and required fees": "tuition-and-fees",
+    "Dormitory rooms": "room",
+    "Board": "board",
+    "Public institutions": "public",
+    "Private nonprofit and for-profit institutions": "private",
+    "Nonprofit": "private-nonprofit",
+    "For-profit": "private-for-profit"
+   },
+   "totals": [
+    "All insti- tutions",
+    "All institutions"
+   ],
+   "words": {
+    "Total tuition, fees, room, and board": "College Tuition, Fees, Room and Board",
+    "Tuition and required fees": "College Tuition and Fees",
+    "Dormitory rooms": "College Dorm Room Charges",
+    "Board": "College Board (Meal) Charges",
+    "Public institutions": "Public",
+    "Private nonprofit and for-profit institutions": "Private",
+    "Nonprofit": "Nonprofit",
+    "For-profit": "For-Profit",
+    "Constant 2022-23 dollars": "Inflation-Adjusted",
+    "Current dollars": "",
+    "4-year": "4-Year",
+    "2-year": "2-Year"
+   },
+   "name": "[{adjustment} ]{college_charge}[, {control}][, {institution_level}]"
+  }
+ ],
+ "valueText": {
+  "school_level": {
+   "elementary-secondary": "Elementary and secondary",
+   "prek-8": "Prekindergarten through grade 8",
+   "9-12": "Grades 9 through 12",
+   "postsecondary": "Degree-granting postsecondary"
+  },
+  "grade": {
+   "prek-8": "Prekindergarten through grade 8",
+   "prek": "Prekindergarten",
+   "k": "Kindergarten",
+   "1": "1st grade",
+   "2": "2nd grade",
+   "3": "3rd grade",
+   "4": "4th grade",
+   "5": "5th grade",
+   "6": "6th grade",
+   "7": "7th grade",
+   "8": "8th grade",
+   "ungraded-elementary": "Ungraded (elementary)",
+   "9-12": "Grades 9 through 12",
+   "9": "9th grade",
+   "10": "10th grade",
+   "11": "11th grade",
+   "12": "12th grade",
+   "ungraded-secondary": "Ungraded (secondary)"
+  },
+  "teacher_status": {
+   "new-hires": "New hires"
+  },
+  "graduation_rate": {
+   "afgr": "Averaged freshman graduation rate (AFGR)",
+   "acgr": "Adjusted cohort graduation rate (ACGR)",
+   "ratio-to-17-year-olds": "Graduates as a ratio of the 17-year-old population"
+  },
+  "college": {
+   "any": "Any college",
+   "2-year": "2-year college",
+   "4-year": "4-year college or university"
+  },
+  "institution_level": {
+   "4-year": "4-year",
+   "2-year": "2-year"
+  },
+  "campuses": {
+   "excluding-branches": "Excluding branch campuses",
+   "including-branches": "Including branch campuses"
+  },
+  "degree_level": {
+   "associate": "Associate’s",
+   "bachelors": "Bachelor’s",
+   "masters": "Master’s",
+   "doctors": "Doctor’s"
+  },
+  "college_charge": {
+   "total": "Tuition, fees, room, and board",
+   "tuition-and-fees": "Tuition and required fees",
+   "room": "Dormitory rooms",
+   "board": "Board"
+  }
+ }
+}
