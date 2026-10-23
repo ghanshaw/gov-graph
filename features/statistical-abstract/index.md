@@ -581,6 +581,16 @@ Book order. **Section 1, Population:**
   Two loader changes came with it: `load-economic-series.js` reads a BLS file too big for one string (sm's 546 MB) in
   chunks, keeping only the wanted series' lines; `load-sources.js` writes each table in one multi-row statement and
   relinks only series whose program changed (a run went from over three minutes to under one).
+- **Local Area Unemployment Statistics (tables 594, 629; 2026-10-22).** BLS's `la` file, statewide (area type A):
+  every state's, DC's and Puerto Rico's unemployment rate, unemployed, employed, labor force, employment-population
+  ratio, participation rate and civilian population, monthly from 1976, seasonally adjusted and not (population
+  unadjusted only): 671 series (`build-laus-series.js` → `laus-series.json`, `server/lib/laus-series.js`). LAUS has no
+  national row, so each state series is a place of the national CPS series already loaded (`unemployment-rate--ca`,
+  `cps--lnu02000000--tx`) and carries its labels; counts are persons as LAUS prints them (the national CPS counts
+  thousands). Both tables `partly`: 594's female and male figures are BLS's Geographic Profile (yearly CPS tables, not in
+  the file); 629's insured unemployment is ETA's. Metro areas (595), counties and cities are on disk, not loaded.
+  `load-economic-series.js --no-schema` skips the schema step, whose ALTERs otherwise wait (and hold readers) behind
+  another session's open load.
 
 **Section 4, Education** (from 2026-10-22; Section 3 in another session at the same time):
 - **NCES's Digest of Education Statistics, first 16 tables (219, 227, 243, 244, 246, 254, 270, 276–278, 280, 293, 297, 299,

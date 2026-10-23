@@ -931,9 +931,9 @@
       "description": "Labor force and unemployment for states, metro areas, counties and cities, monthly (BLS survey code `la`); also the Geographic Profile of Employment and Unemployment, state annual averages by characteristics from the CPS.",
       "homepage": "https://www.bls.gov/lau/",
       "licence": { "type": "public-domain" },
-      "access": { "used": [], "best": "bulk", "contact": true, "note": "download.bls.gov/pub/time.series/la/; the Geographic Profile as yearly tables." }, "collected": false,
+      "access": { "used": ["bulk"], "best": "bulk", "contact": true, "note": "download.bls.gov/pub/time.series/la/ (statewide series loaded; metro areas, counties and cities on disk). The Geographic Profile’s yearly tables by sex, race and occupation are not in the file." },
       "status": "active",
-      "paths": []
+      "paths": ["download.bls.gov/pub/time.series/la/"]
     },
     {
       "slug": "bls-employment-projections", "name": "Employment Projections",

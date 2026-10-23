@@ -13,6 +13,7 @@
  * Usage:
  *   node --env-file=server/.env server/seed/load-economic-series.js [--series wti-spot] [--source bea] [--dry-run]
  *   node --env-file=server/.env server/seed/load-economic-series.js --names-only [--dry-run]
+ *   --no-schema skips the schema step (its ALTERs wait behind another session's open load)
  *
  * Env:
  *   DATABASE_URL — Supabase Postgres connection URI
@@ -35,6 +36,9 @@ const arg = name => {
   return i === -1 ? null : process.argv[i + 1];
 };
 const DRY_RUN = process.argv.includes('--dry-run');
+// The schema's ALTERs take an exclusive lock: behind another session's open load they wait, and every reader queues
+// behind them. --no-schema skips them when the columns are known to exist.
+const NO_SCHEMA = process.argv.includes('--no-schema');
 const NAMES_ONLY = process.argv.includes('--names-only');
 const only = arg('--series')?.split(',');
 const onlySource = arg('--source'); // every series read from one source ('bea': the national accounts)
@@ -203,7 +207,7 @@ async function run() {
   try {
     // The schema first, on its own: ALTER TABLE locks the table against every reader until its transaction ends,
     // so inside the load's transaction it would hold the site's economic pages for the whole load.
-    await client.query(SCHEMA);
+    if (!NO_SCHEMA) await client.query(SCHEMA);
     await client.query('BEGIN');
     for (const { s, observations, title } of parsed) await storeSeries(client, s, observations, title);
     await client.query('COMMIT');
