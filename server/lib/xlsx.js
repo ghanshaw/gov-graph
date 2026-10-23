@@ -122,3 +122,19 @@ export function readXlsxDecimals(file, sheetName = null) {
     return Array.from(cells, c => c ?? null);
   });
 }
+
+/**
+ * Whether each row's first cell is bold, in the order readXlsx gives the rows: tables that show a row's depth by
+ * setting its parents in bold, with no indent (NCES's Digest: "All institutions" in bold over its occupations).
+ */
+export function readXlsxBold(file, sheetName = null) {
+  const styles = unzipPart(file, 'xl/styles.xml');
+  const fonts = [...(/<fonts\b[^>]*>([\s\S]*?)<\/fonts>/.exec(styles)?.[1] ?? '').matchAll(/<font\b[^>]*?(?:\/>|>([\s\S]*?)<\/font>)/g)].map(m => /<b\s*\/>|<b\s+val="(1|true)"/.test(m[1] ?? ''));
+  const xfs = /<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(styles)?.[1] ?? '';
+  const bold = [...xfs.matchAll(/<xf\b([^>]*?)(?:\/>|>)/g)].map(m => fonts[Number(/\bfontId="(\d+)"/.exec(m[1])?.[1] ?? 0)] ?? false);
+  const sheet = unzipPart(file, sheetName ? sheetPart(file, sheetName) : 'xl/worksheets/sheet1.xml');
+  return [...sheet.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)].map(row => {
+    const first = [...row[1].matchAll(/<c\b([^>]*?)(?:\/>|>)/g)].find(c => columnIndex(/\br="([A-Z]+\d+)"/.exec(c[1])?.[1] ?? 'A1') === 0);
+    return first ? bold[Number(/\bs="(\d+)"/.exec(first[1])?.[1] ?? 0)] ?? false : false;
+  });
+}

@@ -615,10 +615,18 @@ Book order. **Section 1, Population:**
   with leader dots ("1966-67 ....."), `rowMap`, `require` (skip a cell another table prints) and `dates: "fiscal"`.
   918 series in all (362 by state); four more measures (education spending, federal education funds, SAT scores, NAEP
   scores), placed by table; CAP 600 and 602.
+- **Digest, third batch (265, 268, 287, 296; 2026-10-22).** Private schools, enrollment and tuition by orientation, level
+  and tuition range (205.50: the years are headings over their rows; the parent rows are named in `parentLabels`, as the
+  workbook marks only "Total" in bold); ACT test takers and composite scores by sex and race (226.50, `rowMap`);
+  residence and migration of first-time undergraduates by state, fall 2022 (309.10, a one-year table: `years: "title"`);
+  employees in higher education by occupation and group (314.20: parents in bold, `boldParents`; `labelMap` reads "Public
+  4-year" as control and level). A column's number printed twice (205.50's two "3"s) takes the first; the column left of a
+  number is read only when the numbered one holds fewer than half its numbers (a flag column, 208.20). 1,581 series in
+  all (778 by state); four more measures (college employees, private schools, college student migration, ACT scores).
 - **Still to do for Section 4:** the other Digest tables (241, 263
   schools by type and racial concentration 216.x; 245 largest districts 215.10; 247–251 crime and safety 228–233;
-  234, 238, 240, 252 NHES 206–207; 255, 257, 258, 266 teachers 209–210; 265 private schools 205.x; 268 ACT 226.50; 275
-  equivalency tests 219.60; 279, 285, 287–289, 296, 301, 305), mostly snapshots by
+  234, 238, 240, 252 NHES 206–207; 255, 257, 258, 266 teachers 209–210; 275 equivalency tests 219.60 (test-and-year
+  headings); 279 (306.10: three-level rows with no marks); 285, 288, 289, 301, 305 (701.40, 60 rows)), mostly snapshots by
   characteristic; the Census tables (223–226, 229, 230, 237, 271–273, 281) wait with the rest of Census; 274 is BLS's.
 
 ## Open questions

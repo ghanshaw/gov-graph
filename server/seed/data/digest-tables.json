@@ -1699,6 +1699,457 @@
      "name": "Law Degrees Earned by Women"
     }
    }
+  },
+  {
+   "table": "314.20",
+   "edition": "d23",
+   "abstract": [
+    296
+   ],
+   "measure": "education/higher-education-finances-fees-and-staff/college-employees",
+   "measureLabel": "College employees",
+   "unit": "people",
+   "years": "columns",
+   "dates": "fall",
+   "datesNote": "Employees as of the fall (dated October 1).",
+   "boldParents": true,
+   "rows": [
+    "skip",
+    "occupation"
+   ],
+   "special": {
+    "Percent change, 2011 to 2022": null
+   },
+   "labelMap": {
+    "Male": {
+     "labels": {
+      "sex": "men"
+     },
+     "words": "Men"
+    },
+    "Female": {
+     "labels": {
+      "sex": "women"
+     },
+     "words": "Women"
+    },
+    "Full-time": {
+     "labels": {
+      "attendance": "full-time"
+     },
+     "words": "Full-Time"
+    },
+    "Part-time": {
+     "labels": {
+      "attendance": "part-time"
+     },
+     "words": "Part-Time"
+    },
+    "Public 4-year": {
+     "labels": {
+      "control": "public",
+      "institution_level": "4-year"
+     },
+     "words": "Public 4-Year"
+    },
+    "Private 4-year": {
+     "labels": {
+      "control": "private",
+      "institution_level": "4-year"
+     },
+     "words": "Private 4-Year"
+    },
+    "Public 2-year": {
+     "labels": {
+      "control": "public",
+      "institution_level": "2-year"
+     },
+     "words": "Public 2-Year"
+    },
+    "Private 2-year": {
+     "labels": {
+      "control": "private",
+      "institution_level": "2-year"
+     },
+     "words": "Private 2-Year"
+    }
+   },
+   "totals": [
+    "All institutions"
+   ],
+   "values": {
+    "Faculty (instruction/research/public service)": "faculty",
+    "Graduate assistants": "graduate-assistants",
+    "Other": "other"
+   },
+   "words": {
+    "Faculty (instruction/research/public service)": "Faculty",
+    "Graduate assistants": "Graduate Assistants",
+    "Other": "Other Staff"
+   },
+   "name": "College Employees[, {occupation}][ ({group})]"
+  },
+  {
+   "table": "205.50",
+   "edition": "d23",
+   "abstract": [
+    265
+   ],
+   "measure": "education/elementary-and-secondary-education-summary/private-schools",
+   "measureLabel": "Private schools",
+   "unit": "people",
+   "years": "rows",
+   "rows": [
+    "skip",
+    "tuition_range"
+   ],
+   "labelMap": {
+    "Catholic": {
+     "labels": {
+      "orientation": "catholic"
+     },
+     "words": "Catholic"
+    },
+    "Other religious": {
+     "labels": {
+      "orientation": "other-religious"
+     },
+     "words": "Other Religious"
+    },
+    "Nonsectarian": {
+     "labels": {
+      "orientation": "nonsectarian"
+     },
+     "words": "Nonsectarian"
+    }
+   },
+   "words": {
+    "Less than $3,500": "Under $3,500",
+    "$3,500 to $5,999": "$3,500–$5,999",
+    "$6,000 to $9,999": "$6,000–$9,999",
+    "$10,000 to $14,999": "$10,000–$14,999",
+    "$15,000 or more": "$15,000+"
+   },
+   "colMap": {
+    "Kindergarten through 12th-grade enrollment > Total": {
+     "labels": {
+      "counted": "students"
+     },
+     "name": "Private School Enrollment, K–12[, {group}][, {tuition_range}]",
+     "measure": "education/elementary-and-secondary-education-summary/private-schools",
+     "slug": "enrollment"
+    },
+    "Kindergarten through 12th-grade enrollment > Elementary/middle": {
+     "labels": {
+      "school_level": "elementary-middle",
+      "counted": "students"
+     },
+     "name": "Private Elementary/Middle School Students[, {group}][, {tuition_range}]",
+     "slug": "enrollment",
+     "measure": "education/elementary-and-secondary-education-summary/private-schools"
+    },
+    "Kindergarten through 12th-grade enrollment > Secondary/high": {
+     "labels": {
+      "school_level": "secondary-high",
+      "counted": "students"
+     },
+     "name": "Private High School Students[, {group}][, {tuition_range}]",
+     "slug": "enrollment",
+     "measure": "education/elementary-and-secondary-education-summary/private-schools"
+    },
+    "Kindergarten through 12th-grade enrollment > Combined/other": {
+     "labels": {
+      "school_level": "combined-other",
+      "counted": "students"
+     },
+     "name": "Private Combined-Level School Students[, {group}][, {tuition_range}]",
+     "slug": "enrollment",
+     "measure": "education/elementary-and-secondary-education-summary/private-schools"
+    },
+    "Total schools": {
+     "labels": {
+      "counted": "schools"
+     },
+     "name": "Private Schools[, {group}][, {tuition_range}]",
+     "slug": "schools",
+     "unit": "institutions",
+     "measure": "education/elementary-and-secondary-education-summary/private-schools"
+    },
+    "Average tuition charged (in current dollars) > Total": {
+     "labels": {
+      "adjustment": "nominal"
+     },
+     "name": "Private School Tuition[, {group}][, {tuition_range}]",
+     "slug": "tuition",
+     "unit": "$",
+     "form": "average",
+     "measure": "education/elementary-and-secondary-education-summary/private-schools"
+    },
+    "Average tuition charged (in current dollars) > Elementary/ middle": {
+     "labels": {
+      "adjustment": "nominal",
+      "school_level": "elementary-middle"
+     },
+     "name": "Private Elementary/Middle School Tuition[, {group}][, {tuition_range}]",
+     "slug": "tuition",
+     "unit": "$",
+     "form": "average",
+     "measure": "education/elementary-and-secondary-education-summary/private-schools"
+    },
+    "Average tuition charged (in current dollars) > Secondary/high": {
+     "labels": {
+      "adjustment": "nominal",
+      "school_level": "secondary-high"
+     },
+     "name": "Private High School Tuition[, {group}][, {tuition_range}]",
+     "slug": "tuition",
+     "unit": "$",
+     "form": "average",
+     "measure": "education/elementary-and-secondary-education-summary/private-schools"
+    },
+    "Average tuition charged (in current dollars) > Combined/other": {
+     "labels": {
+      "adjustment": "nominal",
+      "school_level": "combined-other"
+     },
+     "name": "Private Combined-Level School Tuition[, {group}][, {tuition_range}]",
+     "slug": "tuition",
+     "unit": "$",
+     "form": "average",
+     "measure": "education/elementary-and-secondary-education-summary/private-schools"
+    },
+    "Average tuition charged (in constant 2022-23 dollars), total": {
+     "labels": {
+      "adjustment": "real"
+     },
+     "name": "Private School Tuition in Constant Dollars[, {group}][, {tuition_range}]",
+     "slug": "tuition",
+     "unit": "$",
+     "form": "average",
+     "measure": "education/elementary-and-secondary-education-summary/private-schools"
+    }
+   },
+   "parentLabels": [
+    "Total",
+    "Catholic",
+    "Other religious",
+    "Nonsectarian"
+   ]
+  },
+  {
+   "table": "309.10",
+   "edition": "d23",
+   "abstract": [
+    287
+   ],
+   "measure": "education/higher-education-institutions-and-enrollment/college-student-migration",
+   "measureLabel": "College student migration",
+   "unit": "people",
+   "years": "title",
+   "dates": "fall",
+   "rows": [
+    "place"
+   ],
+   "colMap": {
+    "Total first-time enrollment in institutions located in the state": {
+     "labels": {
+      "migration": "enrolled-in-state"
+     },
+     "name": "First-Time College Students Enrolled in the State"
+    },
+    "State residents enrolled in institutions > In any state": {
+     "labels": {
+      "migration": "residents-anywhere"
+     },
+     "name": "First-Time College Students from the State, Any State"
+    },
+    "State residents enrolled in institutions > In their home state": {
+     "labels": {
+      "migration": "residents-at-home"
+     },
+     "name": "First-Time College Students from the State, Home State"
+    },
+    "Ratio of in-state students > To first-time enrollment in their home state": {
+     "labels": {
+      "migration": "in-state-share-of-enrollment"
+     },
+     "name": "In-State Share of First-Time College Students",
+     "slug": "ratio",
+     "unit": "x",
+     "form": "ratio"
+    },
+    "Ratio of in-state students > To residents enrolled in any state": {
+     "labels": {
+      "migration": "in-state-share-of-residents"
+     },
+     "name": "Share of First-Time College Students Staying in Their Home State",
+     "slug": "ratio",
+     "unit": "x",
+     "form": "ratio"
+    },
+    "Migration of students > Out of state": {
+     "labels": {
+      "migration": "out"
+     },
+     "name": "First-Time College Students Leaving the State"
+    },
+    "Migration of students > Into state": {
+     "labels": {
+      "migration": "in"
+     },
+     "name": "First-Time College Students Moving Into the State"
+    },
+    "Migration of students > Net": {
+     "labels": {
+      "migration": "net"
+     },
+     "name": "Net Migration of First-Time College Students"
+    }
+   }
+  },
+  {
+   "table": "226.50",
+   "edition": "d23",
+   "abstract": [
+    268
+   ],
+   "measure": "education/elementary-and-secondary-education-technology-courses-and-test-scores/act-scores",
+   "measureLabel": "ACT scores",
+   "unit": "score",
+   "years": "columns",
+   "rowMap": {
+    "Total test takers > Number (in thousands)": {
+     "labels": {
+      "act": "test-takers"
+     },
+     "name": "ACT Test Takers",
+     "unit": "thousands"
+    },
+    "Total test takers > Percent of all graduates": {
+     "labels": {
+      "act": "share-of-graduates"
+     },
+     "name": "Share of High School Graduates Taking the ACT",
+     "unit": "%",
+     "form": "share-of-total",
+     "slug": "pct"
+    },
+    "Average test score > Composite score, total": {
+     "labels": {
+      "act": "composite"
+     },
+     "name": "Average ACT Composite Score",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    },
+    "Sex > Male": {
+     "labels": {
+      "act": "composite",
+      "sex": "men"
+     },
+     "name": "Average ACT Composite Score of Men",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    },
+    "Sex > Female": {
+     "labels": {
+      "act": "composite",
+      "sex": "women"
+     },
+     "name": "Average ACT Composite Score of Women",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    },
+    "Race/ethnicity > American Indian/Alaska Native": {
+     "labels": {
+      "act": "composite",
+      "race": "american-indian"
+     },
+     "name": "Average ACT Composite Score of Native American Students",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    },
+    "Race/ethnicity > Asian/Pacific Islander": {
+     "labels": {
+      "act": "composite",
+      "race": "asian-pacific-islander"
+     },
+     "name": "Average ACT Composite Score of Asian/Pacific Islander Students",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    },
+    "Race/ethnicity > Asian": {
+     "labels": {
+      "act": "composite",
+      "race": "asian"
+     },
+     "name": "Average ACT Composite Score of Asian Students",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    },
+    "Race/ethnicity > Pacific Islander": {
+     "labels": {
+      "act": "composite",
+      "race": "pacific-islander"
+     },
+     "name": "Average ACT Composite Score of Pacific Islander Students",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    },
+    "Race/ethnicity > Black": {
+     "labels": {
+      "act": "composite",
+      "race": "black"
+     },
+     "name": "Average ACT Composite Score of Black Students",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    },
+    "Race/ethnicity > Hispanic": {
+     "labels": {
+      "act": "composite",
+      "race": "hispanic"
+     },
+     "name": "Average ACT Composite Score of Hispanic Students",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    },
+    "Race/ethnicity > White": {
+     "labels": {
+      "act": "composite",
+      "race": "white"
+     },
+     "name": "Average ACT Composite Score of White Students",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    },
+    "Race/ethnicity > Two or more races": {
+     "labels": {
+      "act": "composite",
+      "race": "two-or-more"
+     },
+     "name": "Average ACT Composite Score of Multiracial Students",
+     "unit": "score",
+     "form": "average",
+     "slug": "score"
+    }
+   },
+   "rowSkip": [
+    "Subject-area scores",
+    "Composite score",
+    "Planned major field of study",
+    "Standard deviation"
+   ]
   }
  ],
  "valueText": {
@@ -1708,7 +2159,10 @@
    "9-12": "Grades 9 through 12",
    "postsecondary": "Degree-granting postsecondary",
    "other": "Other education",
-   "research": "Research at educational institutions"
+   "research": "Research at educational institutions",
+   "elementary-middle": "Elementary/middle",
+   "secondary-high": "Secondary/high",
+   "combined-other": "Combined/other"
   },
   "grade": {
    "prek-8": "Prekindergarten through grade 8",
@@ -1793,6 +2247,35 @@
    "dentistry": "Dentistry (D.D.S. or D.M.D.)",
    "medicine": "Medicine (M.D.)",
    "law": "Law (LL.B. or J.D.)"
+  },
+  "occupation": {
+   "faculty": "Faculty (instruction/research/public service)",
+   "graduate-assistants": "Graduate assistants",
+   "other": "Other staff"
+  },
+  "orientation": {
+   "catholic": "Catholic",
+   "other-religious": "Other religious",
+   "nonsectarian": "Nonsectarian"
+  },
+  "migration": {
+   "enrolled-in-state": "Enrolled in the state's institutions",
+   "residents-anywhere": "State residents enrolled in any state",
+   "residents-at-home": "State residents enrolled in their home state",
+   "in-state-share-of-enrollment": "Ratio of in-state students to first-time enrollment",
+   "in-state-share-of-residents": "Ratio of in-state students to residents enrolled anywhere",
+   "out": "Out of state",
+   "in": "Into state",
+   "net": "Net"
+  },
+  "act": {
+   "test-takers": "Test takers",
+   "share-of-graduates": "Percent of graduates",
+   "composite": "Composite score"
+  },
+  "counted": {
+   "students": "Students",
+   "schools": "Schools"
   }
  }
 }

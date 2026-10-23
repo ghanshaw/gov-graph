@@ -9,14 +9,14 @@
 
 import fs from 'fs';
 import { mirrorFile } from '../lib/data-dir.js';
-import { readXlsx, readXlsxIndents, readXlsxDecimals } from '../lib/xlsx.js';
+import { readXlsx, readXlsxIndents, readXlsxDecimals, readXlsxBold } from '../lib/xlsx.js';
 import { readXls } from '../lib/xls.js';
 import { buildDigestSeries, DIGEST_SERIES_FILE } from '../lib/digest-series.js';
 
 const rowsOf = url => {
   const file = mirrorFile(url);
   if (!fs.existsSync(file)) throw new Error(`no file at ${file}; run fetch-downloads.js first`);
-  return file.endsWith('.xlsx') ? { rows: readXlsx(file), indents: readXlsxIndents(file), decimals: readXlsxDecimals(file) } : { rows: readXls(file) };
+  return file.endsWith('.xlsx') ? { rows: readXlsx(file), indents: readXlsxIndents(file), decimals: readXlsxDecimals(file), bold: readXlsxBold(file) } : { rows: readXls(file) };
 };
 
 const series = buildDigestSeries(rowsOf);

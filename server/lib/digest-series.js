@@ -67,7 +67,7 @@ const ENDS = /^(\\\d|---\s*not available|†\s*not applicable|‡\s*reporting|#\
  * depth, path, values: Map(number → value) }], footnotes: Map(mark → text) }. `path` of a column is its heading
  * words from top to bottom (repeats dropped); of a row, the heading rows and parents above it, then its own label.
  */
-export function readDigest({ rows, indents = [], decimals = [] }) {
+export function readDigest({ rows, indents = [], decimals = [], bold = [] }, { boldParents = false, parentLabels = null } = {}) {
   const numberRow = rows.findIndex(isNumberRow);
   if (numberRow < 0) throw new Error('digest: no row of column numbers');
   const title = text(rows[0][0]).replace(/^Table [\d.]+\.\s*/, '');
@@ -90,16 +90,25 @@ export function readDigest({ rows, indents = [], decimals = [] }) {
   for (const number of [...new Set(numbers.slice(1).filter(n => /^\d+$/.test(n)))]) {
     const own = numbers.map((n, j) => (j > 0 && n === number ? j : -1)).filter(j => j >= 0);
     const left = own[0] - 1;
-    const candidates = [...own, ...(left > 0 && !numbers[left] ? [left] : [])];
-    const j = candidates.reduce((best, k) => (numeric(k) > numeric(best) ? k : best), own[0]);
+    // The numbered column itself unless it holds few numbers (flags) beside a fuller one just left of it; of two
+    // columns numbered alike (a misprint), the first.
+    const j = left > 0 && !numbers[left] && numeric(own[0]) < numeric(left) / 2 ? left : own[0];
     const path = filled.map(r => r[own[0]] || r[j]).filter(Boolean).filter((h, k, a) => a[k - 1] !== h);
     columns.push({ j, number, path });
   }
   const footnotes = new Map();
   const body = [];
   const stack = []; // heading rows and parents: [{ depth, label }]
-  const anyIndent = rows.slice(numberRow + 1).some((_, k) => indents[numberRow + 1 + k] > 0);
+  // A row's depth: its indent where the workbook sets one; else, in a table marked `boldParents` (its parents set in
+  // bold, with no indent), a bold row is a parent (depth 0) of the plain rows under it (depth 1).
+  const bodyRows = rows.map((r, i) => i).filter(i => i > numberRow && text(rows[i][0]));
+  const valued = i => columns.some(c => digestValue(rows[i][c.j]) !== null);
+  const useBold = boldParents && !bodyRows.some(i => indents[i] > 0) && bodyRows.some(i => bold[i] && valued(i)) && bodyRows.some(i => !bold[i] && valued(i));
+  // Or the table names its parent rows (`parentLabels`: "Catholic" over its tuition ranges), the rest under the last.
+  const depthOf = i => (parentLabels ? (parentLabels.includes(marked(rows[i][0]).label) ? 0 : 1) : useBold ? (bold[i] ? 0 : 1) : indents[i] ?? 0);
+  const anyIndent = Boolean(parentLabels) || useBold || bodyRows.some(i => indents[i] > 0);
   let ended = false;
+  let yearHeading = null;
   for (let i = numberRow + 1; i < rows.length; i++) {
     const r = rows[i];
     const raw = text(r[0]);
@@ -114,17 +123,19 @@ export function readDigest({ rows, indents = [], decimals = [] }) {
     const values = new Map();
     for (const c of columns) { const v = digestValue(r[c.j], decimals[i]?.[c.j]); if (v !== null) values.set(c.number, v); }
     const symbols = columns.some(c => /^(---|†|‡|#)$/.test(text(r[c.j])));
-    const depth = anyIndent ? indents[i] ?? 0 : 0;
+    const depth = anyIndent ? depthOf(i) : 0;
     if (!values.size && !symbols) {
       // A heading row: it heads the rows below it, at its depth. Some tables print it in a later column ("Current
       // dollars" across the body).
       if (!label) label = marked(r.find(c => text(c)) ?? '').label;
+      // A year heading ("2020-21" over the rows of that year) stands over every row until the next, whatever its depth.
+      if (digestYear(label)) { yearHeading = label; stack.length = 0; continue; }
       while (stack.length && stack.at(-1).depth >= depth && (anyIndent || stack.at(-1).heading)) stack.pop();
       stack.push({ depth, label, heading: true });
       continue;
     }
     if (anyIndent) while (stack.length && stack.at(-1).depth >= depth) stack.pop();
-    body.push({ i, label, notes, depth, path: [...stack.map(s => s.label), label], values });
+    body.push({ i, label, notes, depth, path: [...(yearHeading ? [yearHeading] : []), ...stack.map(s => s.label), label], values });
     if (anyIndent) stack.push({ depth, label, heading: false });
   }
   return { title, note, columns, body, footnotes };
@@ -200,7 +211,7 @@ const VALUE_TEXT = () => JSON.parse(fs.readFileSync(DIGEST_TABLES_FILE, 'utf8'))
 
 /** The cells of one table: Map(slug → { labels, words, place, column, row, date values }) given its workbook. */
 function tableCells(t, sheet) {
-  const d = readDigest(sheet);
+  const d = readDigest(sheet, { boldParents: t.boldParents, parentLabels: t.parentLabels });
   const projected = new Set([...d.footnotes].filter(([, f]) => /^projected/i.test(f)).map(([n]) => n));
   const titleYear = t.years === 'title' ? digestYear(/:\s*(?:.*?\b)?((?:Fall |Spring )?(?:18|19|20)\d{2}(?:[-–]\d{2,4})?)\s*$/.exec(d.title)?.[1] ?? '', t.dates) : null;
   if (t.years === 'title' && !titleYear) throw new Error(`digest ${t.table}: no year in the title "${d.title}"`);
@@ -220,6 +231,10 @@ function tableCells(t, sheet) {
         place = abbr ?? false; // a region or other place: not read
         return;
       }
+      // `labelMap` reads a label as breakdowns of its own ("Public 4-year" → control and institution level), its words
+      // standing for it in the name as {group}.
+      const mapped = (t.labelMap ?? {})[p];
+      if (mapped) { Object.assign(labels, mapped.labels); words.group = mapped.words ?? titleWords(p); return; }
       if (dim === 'skip') return;
       const v = valueOf(dim, p, t);
       if (v) { labels[v.dim] = v.value; words[v.dim] = v.words; vlabels[v.dim] = v.label; }
@@ -249,11 +264,12 @@ function tableCells(t, sheet) {
       let date = null;
       let isProjected = false;
       if (t.years === 'rows') {
-        const y = digestYear(r.label, t.dates);
-        if (!y) continue;
-        date = y.date;
-        isProjected = r.notes.some(n => projected.has(n));
-        rowPath = r.path.slice(0, -1).filter(p => !(t.skipHeadings ?? []).includes(p));
+        // The year is the row's label, or a heading over it ("1999-2000" over "Total", "Catholic", …).
+        const k = r.path.map(p => digestYear(p, t.dates)).findLastIndex(Boolean);
+        if (k < 0) continue;
+        date = digestYear(r.path[k], t.dates).date;
+        isProjected = k === r.path.length - 1 && r.notes.some(n => projected.has(n));
+        rowPath = r.path.filter((_, j) => j !== k).filter(p => !(t.skipHeadings ?? []).includes(p));
       } else if (t.years === 'columns') {
         date = colYear.date;
         isProjected = c.path.some(p => /projected/i.test(p));
@@ -308,7 +324,8 @@ export function buildDigestSeries(rowsOf) {
       const projected = c.labels.estimate === 'projected';
       const national = `${projected ? 'Projected ' : ''}${fill(c.kind.name ?? t.name, c.words)}`;
       const state = c.place && [...stateByName.values()].find(s => s.abbr === c.place);
-      const name = state ? `${national}, ${state.name}` : national;
+      // A name that would pass the limit with “District of Columbia” says “DC”, as NCHS’s do.
+      const name = !state ? national : `${national}, ${state.name}`.length > MAX_NAME && state.abbr.toUpperCase() === 'DC' ? `${national}, DC` : `${national}, ${state.name}`;
       for (const p of nameProblems(name)) bad.push(`${key}: “${name}” ${p}`);
       const unit = c.kind.unit ?? t.unit;
       const where = [c.column, t.years === 'rows' ? c.row : c.row].filter(Boolean).join('; ');

@@ -31,7 +31,7 @@ export const DIMENSIONS = {
     level: V('Amount'), rate: V('Rate'), index: V('Index'), 'growth-rate': V('Growth rate'),
     'share-of-gdp': V('Share of GDP'), 'share-of-total': V('Share of the total'), 'share-of-income': V('Share of income'),
     'share-of-expected': V('Share of expected'), 'share-of-national-income': V('Share of national income'),
-    'per-person': V('Per person'), 'per-population': V('Per 1,000 or 100,000'), 'per-employee': V('Per full-time employee'), 'purchasing-power': V('Value of a dollar'), average: V('Average'),
+    'per-person': V('Per person'), 'per-population': V('Per 1,000 or 100,000'), 'per-employee': V('Per full-time employee'), 'purchasing-power': V('Value of a dollar'), average: V('Average'), ratio: V('Ratio'),
   } },
   adjustment: { label: 'Dollars', values: { nominal: V('Dollars of the day'), real: V('Adjusted for inflation') } },
   seasonal: { label: 'Seasonal adjustment', values: {
