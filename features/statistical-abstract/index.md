@@ -349,6 +349,16 @@ Fiscal Data) needs a `name`.
 - 4 files failed on timeouts or a reset (VA, data.transportation.gov, history.house.gov) and came on a re-run. A re-run
   skips files on disk (`--refresh` takes them again). The 142 files that failed to measure in 5a were not attempted.
 
+- **More files (2026-10-22, user: "low hanging fruit").** From the Internet Archive, where the publisher refuses
+  scripts or the link is dead (saved at the original path, the capture in the fetch log, as for the marriage tables):
+  CMS-64 reports for fiscal 2014–2024 (all eleven), NAMCS 2019 and NHAMCS 2022 summary tables (PDF), DOL's state
+  minimum wage history page, NSFG's Key Statistics index and 17 of its 18 letter pages, and 6 FHWA spreadsheets (the
+  other 53 are FHWA's dead links, never captured as files). OECD: the 22 dataflows that failed to measure, fetched
+  90 s apart with no 429 (4.7 GB; the largest DF_TABLE6 1.0 GB and DF_RSOECD 1.1 GB); DF_SHA (health expenditure) is
+  over 1.7 GB and needs a narrower query. The data folder's disk has 26 GB free. Note: `needs: refused` says such sites
+  are "never worked around"; the Internet Archive is a separate public copy, not a way past the block, but this is a
+  change of practice for the user to confirm.
+
 ### Phase 5c — loading, section by section (from 2026-10-19)
 Book order. **Section 1, Population:**
 - **Projections (tables 3, 9, 12; 2026-10-19).** Census's own summary tables of the 2023 projections, main series

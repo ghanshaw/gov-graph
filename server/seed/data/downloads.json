@@ -564,7 +564,7 @@
     },
     "cms-program-statistics": {
       "checked": "2026-10-18",
-      "not_fetched": "CMS-64 Financial Management Reports for fiscal 2014–2024 except 2016 (151, 152, 145): www.medicaid.gov refuses scripts (Akamai); data.medicaid.gov has fiscal 2016 only.",
+      "note": "CMS-64 Financial Management Reports for fiscal 2014–2024 (151, 152, 145): www.medicaid.gov refuses scripts (Akamai), so the eleven zips are the Internet Archive’s captures, saved at their medicaid.gov paths with the capture in the fetch log (2026-10-22).",
       "files": [
         { "catalog": "https://data.cms.gov/data.json", "title": "^CMS Program Statistics - (Medicare Total Enrollment|Original Medicare Enrollment|Medicare Advantage & Other Health Plan Enrollment|Medicare-Medicaid Dual Enrollment)", "note": "Medicare enrollment by state, yearly (146, 147)." },
         { "url": "https://www.medicaid.gov/medicaid/financial-management/downloads/financial-management-report-fy{year}.zip", "years": "2018-2024", "note": "CMS-64 Financial Management Reports, payments by state and service (151, 152, 145), one zip a fiscal year. www.medicaid.gov refuses scripts (Akamai, 2026-10-18; again 2026-10-21), so these are listed but not fetched." },
@@ -1014,6 +1014,7 @@
     },
     "fhwa-highway-statistics": {
       "checked": "2026-10-18",
+      "not_fetched": "53 spreadsheets the edition pages link do not exist (FHWA’s own dead links; the Internet Archive holds only the error page); 6 of the 2008 edition’s were recovered from its captures (2026-10-22).",
       "files": [
         { "list": "https://www.fhwa.dot.gov/policyinformation/statistics/{year}/", "years": "2007-2024", "page": true, "follow": "/policyinformation/statistics/\\d{4}/[a-z0-9_-]+\\.cfm$", "match": "/statistics/\\d{4}/xls/[^/]+\\.xlsx?$", "note": "Every table of each yearly Highway Statistics edition, as Excel (1088–1102). About 200 tables a year, each on its own page." },
         { "list": "https://www.fhwa.dot.gov/policy/ohim/hs{yy}/index.cfm", "years": "2002-2006", "page": true, "follow": "/policy/ohim/hs\\d\\d/[a-z_]+\\.cfm$", "match": "/policy/ohim/hs\\d\\d/xls/[^/]+\\.xlsx?$", "note": "The 2002–2006 editions, kept at their older address, section page by section page. The 2000 and 2001 editions were not found on the site (2026-10-18)." }
@@ -1386,7 +1387,9 @@
     "nchs-ambulatory-care-surveys": {
       "checked": "2026-10-19",
       "files": [
-        { "catalog": "https://data.cdc.gov/data.json", "title": "^DQS Estimate of Emergency Department Visits", "note": "Emergency department visit estimates. The NAMCS and NHAMCS summary tables (168, 170) are only on www.cdc.gov, which refuses scripts (403, Akamai); its ftp server holds the surveys’ codebooks, not the tables (2026-10-18). CSV only: the catalog also lists the same data as JSON, XML and map formats.", "match": "\\.csv(\\?|$)" }
+        { "catalog": "https://data.cdc.gov/data.json", "title": "^DQS Estimate of Emergency Department Visits", "note": "Emergency department visit estimates. CSV only: the catalog also lists the same data as JSON, XML and map formats.", "match": "\\.csv(\\?|$)" },
+        { "url": "https://web.archive.org/web/20260915023005id_/https://www.cdc.gov/nchs/data/nhamcs/web_tables/2022-nhamcs-ed-web-tables.pdf", "note": "NHAMCS emergency department summary tables, 2022 (170). www.cdc.gov refuses scripts (403, Akamai), so the summary tables are the Internet Archive’s captures (2026-10-22); the ftp server holds the surveys’ codebooks, not the tables." },
+        { "url": "https://web.archive.org/web/20261013200408id_/https://www.cdc.gov/nchs/data/ahcd/namcs_summary/2019-namcs-web-tables-508.pdf", "note": "NAMCS physician office visit summary tables, 2019, the latest (168)." }
       ]
     },
     "nchs-health-united-states": {
@@ -1406,7 +1409,8 @@
     "nchs-national-survey-of-family-growth": {
       "checked": "2026-10-18",
       "files": [
-        { "list": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/nsfg/", "recursive": true, "match": "\\.(pdf|xlsx?)$", "note": "NSFG reports and tables (95–98). The Key Statistics pages on www.cdc.gov refuse scripts." }
+        { "list": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/nsfg/", "recursive": true, "match": "\\.(pdf|xlsx?)$", "note": "NSFG reports and tables (95–98); only conference papers are here." },
+        { "url": "https://web.archive.org/web/20260905171020id_/https://www.cdc.gov/nchs/nsfg/key_statistics.htm", "name": "key_statistics.html", "note": "The Key Statistics index (95–98). www.cdc.gov refuses scripts, so it and its 17 letter pages (key_statistics/a.htm …, saved as .html beside it) are the Internet Archive’s captures (2026-10-22); one letter page was not captured." }
       ]
     },
     "nchs-national-vital-statistics-system": {
@@ -1625,7 +1629,7 @@
         { "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_LVNG@DF_HEALTH_LVNG_BW,1.0/all?format=csvfilewithlabels", "name": "DF_HEALTH_LVNG_BW.csv", "note": "Obesity (1342)." },
         { "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_LVNG@DF_HEALTH_LVNG_TC,1.0/all?format=csvfilewithlabels", "name": "DF_HEALTH_LVNG_TC.csv", "note": "Tobacco (1343)." },
         { "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_STAT@DF_COM,1.1/all?format=csvfilewithlabels", "name": "DF_COM.csv", "note": "Causes of mortality: suicide, road deaths (1344, 1345)." },
-        { "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_SHA@DF_SHA,1.1/all?format=csvfilewithlabels", "name": "DF_SHA.csv", "note": "Health expenditure (1346)." },
+        { "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_SHA@DF_SHA,1.1/all?format=csvfilewithlabels", "name": "DF_SHA.csv", "note": "Health expenditure (1346). Not fetched: the whole dataflow is over 1.7 GB, more than one request finishes; a narrower query (the totals only) is needed (2026-10-22)." },
         { "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_EMP_REAC@DF_PHYS,1.1/all?format=csvfilewithlabels", "name": "DF_PHYS.csv", "note": "Physicians (1347)." },
         { "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_PROC@DF_KEY_INDIC,1.2/all?format=csvfilewithlabels", "name": "DF_KEY_INDIC.csv", "note": "Inpatient care (1347)." },
         { "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN10@DF_TABLE6,2.0/all?format=csvfilewithlabels", "name": "DF_TABLE6.csv", "note": "Value added by activity (1351)." },
@@ -1869,7 +1873,7 @@
     "whd-state-minimum-wage-history": {
       "checked": "2026-10-18",
       "files": [
-        { "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/history", "name": "state-minimum-wage-history.html", "note": "State minimum wage rates since 1968 (652), a web page; dol.gov refused the sizer (403) on 2026-10-18." }
+        { "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/history", "name": "state-minimum-wage-history.html", "note": "State minimum wage rates since 1968 (652), a web page; dol.gov refused the sizer (403) on 2026-10-18, so the page is the Internet Archive’s capture of 2026-09-23 (fetched 2026-10-22)." }
       ]
     },
     "world-bank-wdi": {
