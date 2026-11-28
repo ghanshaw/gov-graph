@@ -12,6 +12,9 @@ import { cpsTable } from './lib/cps-series.js';
 import { cxTable } from './lib/cx-series.js';
 import { ncsTable } from './lib/ncs-series.js';
 import { cesTable } from './lib/ces-series.js';
+import { joltsTable } from './lib/jolts-series.js';
+import { bedTable } from './lib/bed-series.js';
+import { productivityTable } from './lib/productivity-series.js';
 import { eiaTable } from './lib/eia-series.js';
 import { dhsTable } from './lib/dhs-yearbook.js';
 import { coverageReport, COVERAGE, SHAPES } from './lib/abstract-coverage.js';
@@ -209,6 +212,9 @@ const TABLE_SERIES = {
   cx: { ids: cxTable, source: 'bls-bulk', name: 'Consumer Expenditure Survey' },
   ncs: { ids: ncsTable, source: 'bls-bulk', name: 'National Compensation Survey' },
   ces: { ids: cesTable, source: 'bls-bulk', name: 'Current Employment Statistics' },
+  jolts: { ids: joltsTable, source: 'bls-bulk', name: 'Job Openings and Labor Turnover Survey' },
+  bed: { ids: bedTable, source: 'bls-bulk', name: 'Business Employment Dynamics' },
+  lpc: { ids: productivityTable, source: 'bls-bulk', name: 'Labor Productivity and Costs' },
   eia: { ids: eiaTable, source: 'eia', name: 'EIA petroleum data' },
   // dhs:3 is DHS's own table number, not the Abstract's.
   dhs: { ids: dhsTable, source: 'dhs-yearbook', name: 'DHS Yearbook', title: table => `DHS Yearbook of Immigration Statistics, Table ${table}` },

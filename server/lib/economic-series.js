@@ -83,6 +83,9 @@ import { cxSeries } from './cx-series.js';
 import { ncsSeries } from './ncs-series.js';
 import { cesSeries } from './ces-series.js';
 import { lausSeries } from './laus-series.js';
+import { joltsSeries } from './jolts-series.js';
+import { bedSeries } from './bed-series.js';
+import { productivitySeries } from './productivity-series.js';
 import { digestSeries, readDigestSeries, digestTitle } from './digest-series.js';
 import { eiaSeries } from './eia-series.js';
 import { censusSeries, readCensusTable, censusTableTitle } from './census-tables.js';
@@ -799,9 +802,12 @@ const HAND_SERIES = [
 // and the National Compensation Survey's employer costs, Employment Cost Index and benefits (lib/ncs-series.js),
 // and the payroll survey's jobs, hours and earnings, national and by state (lib/ces-series.js), and NCES's Digest of
 // Education Statistics tables (lib/digest-series.js).
-// And each state's labor force and unemployment from LAUS, as places of the national CPS series (lib/laus-series.js).
+// And each state's labor force and unemployment from LAUS, as places of the national CPS series (lib/laus-series.js),
+// and JOLTS's hires and separations by industry and region (lib/jolts-series.js), and Business Employment Dynamics'
+// gross job gains and losses, national by supersector and by state (lib/bed-series.js), and Productivity and Costs'
+// indexes for the major sectors and the Abstract's detailed industries (lib/productivity-series.js).
 export const SERIES = [...HAND_SERIES, ...nameNipaSeries(nipaSeries(HAND_SERIES).series, new Set(HAND_SERIES.map(s => s.name))),
-  ...cpiSeries(HAND_SERIES), ...cpsSeries(HAND_SERIES), ...eiaSeries(HAND_SERIES), ...censusSeries(), ...dhsSeries(), ...nchsSeries(), ...nheSeries(), ...cxSeries(HAND_SERIES), ...ncsSeries(HAND_SERIES), ...cesSeries(HAND_SERIES), ...digestSeries(), ...lausSeries()];
+  ...cpiSeries(HAND_SERIES), ...cpsSeries(HAND_SERIES), ...eiaSeries(HAND_SERIES), ...censusSeries(), ...dhsSeries(), ...nchsSeries(), ...nheSeries(), ...cxSeries(HAND_SERIES), ...ncsSeries(HAND_SERIES), ...cesSeries(HAND_SERIES), ...digestSeries(), ...lausSeries(), ...joltsSeries(HAND_SERIES), ...bedSeries(HAND_SERIES), ...productivitySeries(HAND_SERIES)];
 
 /**
  * Where a series' downloaded rows are kept, under the API's own path with the series as the file
@@ -893,8 +899,8 @@ function readBlsBulk(s, text) {
   for (const line of blsBulkSeriesLines(s, text)) {
     const [, year, period, raw] = line.split('\t').map(x => x.trim());
     // Monthly series are M01–M12 (M13, the year's average, is left out); quarterly Q01–Q04 (Q05 the year's
-    // average); yearly A01.
-    const date = s.frequency === 'annual' ? (period === 'A01' ? `${year}-01-01` : null)
+    // average); yearly A01, or Q05 for a quarterly survey's yearly series (Productivity and Costs' annual averages).
+    const date = s.frequency === 'annual' ? (period === 'A01' || period === 'Q05' ? `${year}-01-01` : null)
       : s.frequency === 'quarterly' ? (/^Q0[1-4]$/.test(period) ? `${year}-${QUARTER_START[period[2]]}-01` : null)
         : /^M(0[1-9]|1[0-2])$/.test(period) ? `${year}-${period.slice(1)}-01` : null;
     if (!date) continue;

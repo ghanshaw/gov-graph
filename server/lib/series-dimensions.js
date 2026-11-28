@@ -23,6 +23,9 @@ import { digestMeasures, digestDimensions } from './digest-series.js';
 import { CX_MEASURES, cxDimensions } from './cx-series.js';
 import { NCS_MEASURES, ncsDimensions } from './ncs-series.js';
 import { CES_MEASURES, cesDimensions } from './ces-series.js';
+import { JOLTS_MEASURES, joltsDimensions } from './jolts-series.js';
+import { BED_MEASURES, bedDimensions } from './bed-series.js';
+import { PRODUCTIVITY_MEASURES, productivityDimensions } from './productivity-series.js';
 
 const V = (label, parent) => (parent ? { label, parent } : { label });
 export const DIMENSIONS = {
@@ -283,6 +286,24 @@ for (const [id, d] of Object.entries(cesDimensions())) {
   for (const [value, v] of Object.entries(d.values)) DIMENSIONS[id].values[value] ??= typeof v === 'string' ? V(v) : V(v.label, v.parent);
 }
 for (const [key, m] of Object.entries(CES_MEASURES)) MEASURES[key] = { label: m.label, dims: m.dims };
+// JOLTS (lib/jolts-series.js): the flows, separations nesting quits, layoffs and other separations, and JOLTS's industries.
+for (const [id, d] of Object.entries(joltsDimensions())) {
+  DIMENSIONS[id] ??= { label: d.label, values: {} };
+  for (const [value, v] of Object.entries(d.values)) DIMENSIONS[id].values[value] ??= typeof v === 'string' ? V(v) : V(v.label, v.parent);
+}
+for (const [key, m] of Object.entries(JOLTS_MEASURES)) MEASURES[key] = { label: m.label, dims: m.dims };
+// Business Employment Dynamics (lib/bed-series.js): gains nest expansions and openings, losses contractions and closings.
+for (const [id, d] of Object.entries(bedDimensions())) {
+  DIMENSIONS[id] ??= { label: d.label, values: {} };
+  for (const [value, v] of Object.entries(d.values)) DIMENSIONS[id].values[value] ??= typeof v === 'string' ? V(v) : V(v.label, v.parent);
+}
+for (const [key, m] of Object.entries(BED_MEASURES)) MEASURES[key] = { label: m.label, dims: m.dims };
+// Productivity and Costs (lib/productivity-series.js): BLS's measures, the major sectors and the detailed industries by NAICS code.
+for (const [id, d] of Object.entries(productivityDimensions())) {
+  DIMENSIONS[id] ??= { label: d.label, values: {} };
+  for (const [value, v] of Object.entries(d.values)) DIMENSIONS[id].values[value] ??= typeof v === 'string' ? V(v) : V(v.label, v.parent);
+}
+for (const [key, m] of Object.entries(PRODUCTIVITY_MEASURES)) MEASURES[key] = { label: m.label, dims: m.dims };
 for (const [key, m] of Object.entries(CPS_MEASURES)) {
   if (MEASURES[key]) MEASURES[key].dims = [...new Set([...MEASURES[key].dims, ...m.dims])];
   else MEASURES[key] = { label: m.label, dims: m.dims };

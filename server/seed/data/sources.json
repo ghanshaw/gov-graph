@@ -951,9 +951,9 @@
       "description": "Job openings, hires and separations (quits, layoffs and discharges, other), monthly from December 2000. BLS survey code `jt`.",
       "homepage": "https://www.bls.gov/jlt/",
       "licence": { "type": "public-domain" },
-      "access": { "used": [], "best": "bulk", "contact": true, "note": "download.bls.gov/pub/time.series/jt/." }, "collected": false,
+      "access": { "used": ["bulk"], "best": "bulk", "contact": true, "note": "download.bls.gov/pub/time.series/jt/ (hires and separations by industry and region loaded; job openings, states and size classes on disk)." },
       "status": "active",
-      "paths": []
+      "paths": ["download.bls.gov/pub/time.series/jt/"]
     },
     {
       "slug": "bls-business-employment-dynamics", "name": "Business Employment Dynamics",
@@ -961,9 +961,9 @@
       "description": "Gross job gains and losses from opening, expanding, contracting and closing establishments, quarterly from 1992, nationally and by state; built from the QCEW. BLS survey code `bd`.",
       "homepage": "https://www.bls.gov/bdm/",
       "licence": { "type": "public-domain" },
-      "access": { "used": [], "best": "bulk", "contact": true, "note": "download.bls.gov/pub/time.series/bd/." }, "collected": false,
+      "access": { "used": ["bulk"], "best": "bulk", "contact": true, "note": "download.bls.gov/pub/time.series/bd/ (quarterly gross job gains and losses, national by supersector and by state, loaded; annual series, detailed industries, size classes, establishment counts and counties on disk)." },
       "status": "active",
-      "paths": []
+      "paths": ["download.bls.gov/pub/time.series/bd/"]
     },
     {
       "slug": "bls-mass-layoff-statistics", "name": "Mass Layoff Statistics",
@@ -991,9 +991,9 @@
       "description": "Labor productivity, unit labor costs and related measures for the major sectors, quarterly from 1947 (`pr`), and for detailed industries, yearly (`ip`).",
       "homepage": "https://www.bls.gov/productivity/",
       "licence": { "type": "public-domain" },
-      "access": { "used": [], "best": "bulk", "contact": true, "note": "download.bls.gov/pub/time.series/pr/ and ip/." }, "collected": false,
+      "access": { "used": ["bulk"], "best": "bulk", "contact": true, "note": "download.bls.gov/pub/time.series/pr/ and ip/ (the major sectors’ indexes, and the Abstract’s detailed industries, loaded; percent changes, levels, state industries and the other ip industries on disk)." },
       "status": "active",
-      "paths": []
+      "paths": ["download.bls.gov/pub/time.series/pr/", "download.bls.gov/pub/time.series/ip/"]
     },
     {
       "slug": "bls-national-compensation-survey", "name": "National Compensation Survey (NCS)",

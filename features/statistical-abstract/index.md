@@ -591,6 +591,26 @@ Book order. **Section 1, Population:**
   the file); 629's insured unemployment is ETA's. Metro areas (595), counties and cities are on disk, not loaded.
   `load-economic-series.js --no-schema` skips the schema step, whose ALTERs otherwise wait (and hold readers) behind
   another session's open load.
+- **Job Openings and Labor Turnover Survey (tables 637, 638; 2026-11-28).** BLS's `jt` file, all size classes: hires,
+  total separations, quits, layoffs and discharges and other separations, levels and rates, monthly from December 2000,
+  seasonally adjusted and not, for the nation by the tables' industries and for the four census regions: 600 series
+  (`build-jolts-series.js` → `jolts-series.json`, `server/lib/jolts-series.js`; coverage `jolts:637`). Both `have`; the
+  tables' yearly figures are BLS's annual totals of these. Job openings, printed by neither table, and the state and
+  size-class series are on disk, not loaded.
+- **Business Employment Dynamics (tables 635, 636; 2026-11-28).** BLS's `bd` file: private-sector gross job gains
+  (expanding, opening establishments) and losses (contracting, closing), levels and rates, quarterly from 1992 —
+  national by supersector, seasonally adjusted and not, and each state's and Puerto Rico's all-industry series,
+  seasonally adjusted, as places of the national ones (state levels in jobs, national in thousands): 1,008 series
+  (`build-bed-series.js` → `bed-series.json`, `server/lib/bed-series.js`; `bed:635`). Both `partly`: the tables print
+  BLS's annual (year to March) figures, on disk and not loaded.
+- **Productivity and Costs (tables 641, 642, 1015; 2026-11-28).** BLS's `pr` file, every index (2017 = 100) for
+  business, nonfarm business, nonfinancial corporations and manufacturing, quarterly (seasonally adjusted) and yearly
+  (BLS's annual averages, period Q05, which `readBlsBulk` now reads for yearly series); and the `ip` file's yearly
+  indexes for the industries 641 and 1015 print, matched by NAICS code from the tables themselves — productivity, real
+  output, hours and unit labor costs (641), employment and hours (1015): 928 series (`build-productivity-series.js` →
+  `productivity-series.json`, `server/lib/productivity-series.js`; `lpc:642`). 642 `have`; 641 and 1015 `partly`: BLS
+  no longer publishes 8 and 71 of their rows (listed in the JSON's `unpublished`), and the tables' percent changes and
+  2002/2005 bases follow from the current indexes.
 
 **Section 4, Education** (from 2026-10-22; Section 3 in another session at the same time):
 - **NCES's Digest of Education Statistics, first 16 tables (219, 227, 243, 244, 246, 254, 270, 276–278, 280, 293, 297, 299,
