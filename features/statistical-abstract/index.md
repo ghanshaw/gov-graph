@@ -499,6 +499,19 @@ Book order. **Section 1, Population:**
   (90–94) and abortions (101–103) are Census and Guttmacher; 127 is NSC (licence unchecked).
 - **Load:** the database is reachable only from the user's computer (the cloud and Cowork shells cannot open a
   Postgres connection): `node --env-file=server/.env server/seed/load-economic-series.js --source nchs`.
+- **Loaded 2026-11-28 (user approved the write): all 8,610 NCHS series.** The first three batches (2,962 series) were in the
+  database since 2026-10-19; the 2026-10-22 batches (5,648 series: the 5,032 provisional quarterly, and 616 annual: life
+  tables, leading causes of death, marriages and divorces) had never been loaded. Database 73,654 → 79,302 series; NCHS
+  observations 55,278 → 112,248 (53,664 of them quarterly); `nchs-health-united-states` 1,116 series and
+  `nchs-national-vital-statistics-system` 7,494 after `load-sources.js`. Two things came out of it. (1) The first
+  attempt failed on the unique key `(source, source_id, frequency)`: a column that gives two series (marriages and
+  divorces and their rates share the national workbook's columns; the age-adjusted and the crude provisional death rate
+  share one column of `489q-934x`) had the same `source_id` for both, 4,540 series in 2,270 pairs. `buildNchsSeries` now
+  adds ` => <slug>` to the `source_id` of such series only (the rest are as before), and the JSON was rebuilt (it also
+  dropped table 88 from the provisional births series' `abstract` list, which the code had already done). (2) One
+  transaction over 8,610 series with five million observations outlasts a terminal call and was killed and rolled back
+  with nothing written; loaded instead in 17 transactions of up to 350 series by `--series`, only the series not yet in
+  the database (the 2,962 loaded ones were left as they were).
 
 **Section 3, Health and Nutrition** (begun 2026-10-22; Section 2's remaining items were read the same day, above):
 - **National health expenditures (tables 134–141; 2026-10-22).** CMS's National Health Expenditure Accounts, historical
@@ -711,5 +724,5 @@ Book order. **Section 1, Population:**
 - [ ] Phase 5: population/ACS tables in hand (demographic loader)
 - [x] Phase 5a: the download list for the 279 programs still to collect, measured: 22.75 GB in 21,601 files; 87 with no file (2026-10-18)
 - [x] Phase 5b: download everything (throttled, logged): 21,245 files, 33 GB (2026-10-19)
-- [ ] Phase 5c: load section by section from disk (book order; Section 1: projections, estimates by age, sex, race, families and living arrangements, immigration done; the rest of Census paused 2026-10-19, see Phase 5c; Section 2: NCHS's final, provisional, life table, leading-cause and marriage tables built 2026-10-22, to load; Section 3: national health expenditures 2026-10-22, Medicare and Medicaid skipped for now, Consumer Expenditure Survey, National Compensation Survey and Current Employment Statistics 2026-10-22)
+- [ ] Phase 5c: load section by section from disk (book order; Section 1: projections, estimates by age, sex, race, families and living arrangements, immigration done; the rest of Census paused 2026-10-19, see Phase 5c; Section 2: NCHS's final, provisional, life table, leading-cause and marriage tables built 2026-10-22, loaded 2026-11-28; Section 3: national health expenditures 2026-10-22, Medicare and Medicaid skipped for now, Consumer Expenditure Survey, National Compensation Survey and Current Employment Statistics 2026-10-22, LAUS 2026-10-22, JOLTS, Business Employment Dynamics and Productivity and Costs 2026-11-28; Section 4: NCES Digest, first 38 tables 2026-10-22)
 - [ ] Phase 5: collect, section by section
