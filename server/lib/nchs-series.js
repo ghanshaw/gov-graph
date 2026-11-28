@@ -827,7 +827,7 @@ export function buildNchsSeries(rowsOf) {
     }
   }
   if (bad.length) throw new Error(`nchs: names that break the rules:\n${bad.join('\n')}`);
-  return [...bySlug.values()].map(({ years, parts, what, ...s }) => {
+  const built = [...bySlug.values()].map(({ years, parts, what, ...s }) => {
     const spans = [];
     for (const [y, id] of [...years].sort(([a], [b]) => a.localeCompare(b))) {
       if (spans.at(-1)?.id === id) spans.at(-1).to = y;
@@ -842,6 +842,12 @@ export function buildNchsSeries(rowsOf) {
       description: `${what}, ${periodWords(TABLES.find(t => t.id === used[0]), kept[0].labels)}, as NCHS prints it (National Vital Statistics System): ${used.map(id => `“${TABLES.find(t => t.id === id).title.replace(/^NCHS - /, '')}”${whereFrom(TABLES.find(t => t.id === id))}`).join(', ')}.${from}${TABLES.find(t => t.id === used[0]).note ?? ''}${TABLES.find(t => t.id === used[0]).layout === 'vsrr' ? ' Provisional: NCHS revises these estimates each quarter until its final data, which are loaded as separate series.' : ''}`,
     };
   });
+  // (source, source_id, frequency) is unique in the database. One column can give two series (a count and a rate in
+  // the marriage workbook; the age-adjusted and the crude rate in the provisional mortality table), so those say
+  // which series they are, by their own slug; every other source_id stays as it was.
+  const taken = Object.groupBy(built, s => `${s.source_id}|${s.frequency}`);
+  for (const group of Object.values(taken)) if (group.length > 1) for (const s of group) s.source_id = `${s.source_id} => ${s.slug}`;
+  return built;
 }
 
 /** Where a table was read from, after its title. */

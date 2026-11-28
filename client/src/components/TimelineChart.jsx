@@ -19,6 +19,8 @@ function EventLink({ event, children }) {
 }
 
 // 100% fits the selected years to the visible width; zooming in makes the chart scroll.
+// Zoom is switched off (user, 2026-10-21): no buttons, and the wheel scrolls the page. The year range narrows instead.
+const ZOOMABLE = false;
 const ZOOM_MIN = 1;
 const ZOOM_MAX = 30;
 // Years between labels on the axis, the smallest that leaves this much room for each label.
@@ -202,7 +204,7 @@ export default function TimelineChart({ events, rangeStart, rangeEnd, terms = nu
   // does not zoom the chart; it is left to the browser.
   useEffect(() => {
     const el = scrollEl;
-    if (!el) return;
+    if (!el || !ZOOMABLE) return;
     const onWheel = (e) => {
       if (e.ctrlKey) return;
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -282,10 +284,13 @@ export default function TimelineChart({ events, rangeStart, rangeEnd, terms = nu
   const laneData = shownLanes.map((lane, i) => {
     const top = laneTop(i) + LANE_HEAD;
     const lines = lane.lines.map(l => {
-      // A stepped series keeps the value in force when the years shown begin.
+      // A stepped series keeps the value in force when the years shown begin; every series keeps the first
+      // value after they end, so its line runs on to the edge (the lanes' clip cuts it there).
       const firstIn = l.observations.findIndex(o => o.date >= startIso);
       const from = STEPPED.has(l.frequency) && firstIn > 0 ? firstIn - 1 : Math.max(0, firstIn);
-      const obs = firstIn < 0 ? (STEPPED.has(l.frequency) ? l.observations.slice(-1) : []) : l.observations.slice(from).filter(o => o.date <= endIso);
+      const firstAfter = l.observations.findIndex(o => o.date > endIso);
+      const obs = firstIn < 0 ? (STEPPED.has(l.frequency) ? l.observations.slice(-1) : [])
+        : l.observations.slice(from, firstAfter < 0 ? undefined : firstAfter + 1);
       const band = l.band && obs.length ? stepBand(l.band.lower, l.band.upper, startIso, obs.at(-1).date) : [];
       return { ...l, obs, bandSteps: band };
     });
@@ -433,6 +438,13 @@ export default function TimelineChart({ events, rangeStart, rangeEnd, terms = nu
     return d;
   };
 
+  // The fill under a line: each unbroken run closed down to the floor on its own, so a gap leaves no
+  // diagonal from one run back to the first.
+  const areaOf = (l, toY, floor) => pathOf(l, toY).split('M').filter(Boolean).map(run => {
+    const startX = run.slice(0, run.indexOf(','));
+    return `M${run}V${floor}H${startX}Z`;
+  }).join('');
+
   // A lane: its title and legend at the visible left edge, gridlines with the scale either side,
   // the band behind, the lines, and the markers at the cursor.
   const renderLane = (lane, i) => {
@@ -511,7 +523,7 @@ export default function TimelineChart({ events, rangeStart, rangeEnd, terms = nu
                   const x0 = toX(b.date), x1 = toX(band[k + 1].date), y0 = sc.toY(b.upper), y1 = sc.toY(b.lower);
                   return `M${x0.toFixed(1)},${y0.toFixed(1)}H${x1.toFixed(1)}V${y1.toFixed(1)}H${x0.toFixed(1)}Z`;
                 }).join('')} />}
-                {single && l.obs.length > 1 && <path className="area" d={`${pathOf(l, sc.toY)}V${(top + LANE_H).toFixed(1)}H${xOf(l, l.obs[0]).toFixed(1)}Z`} />}
+                {single && l.obs.length > 1 && <path className="area" d={areaOf(l, sc.toY, (top + LANE_H).toFixed(1))} />}
                 <path className="line" d={pathOf(l, sc.toY)} />
               </g>
             );
@@ -540,13 +552,13 @@ export default function TimelineChart({ events, rangeStart, rangeEnd, terms = nu
             </button>
           ))}
         </div>
-        <div>
+        {ZOOMABLE && <div>
           <button type="button" data-testid="timeline-zoom-out" className="btn small" aria-label="Zoom out" disabled={zoom <= ZOOM_MIN} onClick={() => zoomBy(1 / 1.5)}>−</button>
           <span data-testid="timeline-zoom-level" className="tl-zoom">{Math.round(zoom * 100)}%</span>
           <button type="button" data-testid="timeline-zoom-in" className="btn small" aria-label="Zoom in" disabled={zoom >= ZOOM_MAX} onClick={() => zoomBy(1.5)}>+</button>
           <button type="button" data-testid="timeline-zoom-reset" className="btn small" disabled={zoom === 1}
             onClick={() => { anchorAt(null); setZoom(1); }}>Reset</button>
-        </div>
+        </div>}
       </div>
 
       <div ref={attachScroll} data-testid="timeline-scroll-container" className="tl-scroll">

@@ -271,7 +271,7 @@ export default function Timeline() {
                 lanes={chartLanes} loading={seriesLoading} />
             )}
           </div>
-          <p className="note">Scroll up or down over the timeline to zoom in, then sideways to explore. Quarterly and yearly values are drawn as a level across the period they stand for.</p>
+          <p className="note">Quarterly and yearly values are drawn as a level across the period they stand for.</p>
           <AboutData items={aboutItems} />
         </div>
 
