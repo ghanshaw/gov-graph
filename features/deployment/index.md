@@ -11,12 +11,16 @@ Put govgraph on a public URL (Railway) that invited friends can open, with one s
 - [x] Serve `client/dist` with an `index.html` fallback, only when `client/dist/index.html` exists; `/graphql`, `/pdf` and `/health` are not swallowed by the fallback
 - [x] Start script `--env-file-if-exists=.env`, `engines` node >=22 (`server/package.json`; `dev` keeps `--env-file`)
 - [x] Client build works (`cd client && npm run build`)
+- [x] `railway.json` at the repo root holds the build command, start command and `/health` healthcheck; root `package.json` has `engines` node >=22 (Railpack reads the Node version from the root, not `server/`)
+- [x] Build and start commands checked from a clean copy with no `node_modules` and no `.env`
+- [x] Stopped tracking `.DS_Store` and the `.claude-memory` symlink; `.gitignore` covers `.env`, `.env.*` (except `.env.example`), `.DS_Store`, `.claude-memory`
+- [x] `release` branch created and pushed; Railway deploys from it, not from `main` or a feature branch
 - [x] `server/auth.js` (`basicAuth`) and `app.use(basicAuth)` before `cors()`
 - [x] Tests for `basicAuth` (`server/lib/auth.test.js`, 13 pass)
 
 ## Todo
 ### Phase 1: make it deployable
-- [ ] Railway settings: build, start, healthcheck, domain
+- [ ] Railway: source branch `release`, root directory the repo root, generate a domain (build and start settings now come from `railway.json`)
 - [ ] Railway variables: `DATABASE_URL` (pooler), `NODE_ENV=production`
 - [ ] Deploy without a password; confirm the page loads and `/graphql` answers
 ### Phase 2: shared login
@@ -49,6 +53,8 @@ Put govgraph on a public URL (Railway) that invited friends can open, with one s
 - (user, 2026-11-28) Tags and favorites stay on.
 - Hiding economy by feature name alone is not enough: demographic series share the `economic_series` table and the `economicSeries*` GraphQL fields. The server filters by `source`. The four demographic sources are `census-popest`, `census-decennial`, `census-apportionment`, `census-acs` (`lib/population/series.js`, `lib/sources.test.js`); every other source is economic.
 - Basic Auth sends the password with every request; HTTPS only (Railway provides it).
+- (user, 2026-11-28) Deploys come from a `release` branch, neither `main` nor the feature branch, so a push to either does not redeploy the live site. To ship: `git checkout release && git merge --ff-only <branch> && git push`.
+- Railway's first deploy failed with "No start command detected": Railpack reads the root `package.json`, which has only a `dashboard` script. `railway.json` fixes it. Railway marks config-as-code deprecated in favour of Infrastructure as Code; existing files work until 2027-01-01, so revisit before then.
 - Known risks with tags and favorites kept on:
   - One shared favorites list: every visitor acts as `CURRENT_USER_ID` (`server/users.js`). Accepted for the first demo.
   - Anyone with the password can alter tags: `createTag`, `applyTag`, `removeTag` take no user; `mergeTag`, `describeTag`, `deleteTag` are destructive. Phase 3 limits this.
