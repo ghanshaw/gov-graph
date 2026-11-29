@@ -412,7 +412,12 @@ export default function TimelineChart({ events, rangeStart, rangeEnd, terms = nu
     const x0 = toX(p.start < startIso ? startIso : p.start);
     const x1 = toX(!p.end || p.end > endIso ? endIso : p.end);
     const seen = visibleMid(x0, x1);
-    const label = seen.room > 7 * p.name.length ? p.name : seen.room > 8 * (p.lastName ?? '').length + 12 ? p.lastName : '';
+    // The longest form that fits: the name, the last name, then the initials ("DT") for a band too narrow
+    // for a name (a short term, or zoomed out). Which term of a man with two is clear from where it stands.
+    const initials = `${p.name?.[0] ?? ''}${p.lastName?.[0] ?? ''}`.toUpperCase();
+    const label = seen.room > 7 * p.name.length ? p.name
+      : seen.room > 8 * (p.lastName ?? '').length + 12 ? p.lastName
+      : initials.length === 2 && seen.room > 8 * 2 + 12 ? initials : '';
     return (
       <g key={p.start} className={`tl-term ${partyClass(p.party)}${presidentAt === p ? ' on' : ''}`}
         data-testid="timeline-presidency" onClick={() => navigate(p.href)}>
