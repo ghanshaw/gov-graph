@@ -27,7 +27,7 @@ export default function Header() {
     <header className="top">
       <div className="top-inner">
         <Link className="brand" to="/">
-          <svg className="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <svg className="brand-mark" viewBox="-3 0 64 64" fill="none" aria-hidden="true">
             <path
               d="M10 3 L39 3 L53 17 L53 57 Q53 60 50 60 L10 60 Q7 60 7 57 L7 6 Q7 3 10 3 Z"
               fill="#e6f4f2"
