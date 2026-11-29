@@ -81,7 +81,7 @@ progress, action history and printed text.
 - [ ] Bill text for Congresses 115, 116 and 118 (status is loaded; 117 has text too). `load-bill-text-bulk.js --congress N`
 - [ ] Refreshing the current Congress on a schedule: `fetch-govinfo-bulk.js --collection BILLSTATUS|BILLS --congress 119 --refresh`, then both loaders (status skips unchanged bills; text skips stored versions, so a re-issued version needs `--force`). Done by hand 2026-10-12; a bill introduced since then has no text until the next run
 - [ ] Raw bill XML (`legislative_documents.source_xml`, about 0.9 GB now) duplicates the zips in the data directory; could be dropped if space is needed
-- [ ] The bill page still asks Congress.gov for title, sponsor, policy area and the list of versions; these are now in `legislation.details` and could be served from the database
+- [x] The bill page no longer asks Congress.gov for anything (2026-11-29, `features/database-only-serving`): `bill`, `bills` and `enactedLaws` read `legislation`/`legislation.details`/`bill_actions` only; a Congress or bill not loaded returns an honest empty result instead of a live fallback
 - [ ] Public Law print (PLAW-…, USLM format) is not converted; the enrolled bill is the latest text shown
 - [ ] Search within a bill (see also `features/search`; the browser's find only sees sections that have loaded)
 - [ ] A "clean text" view of reported versions that hides struck-out text

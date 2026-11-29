@@ -381,29 +381,6 @@ export const GET_ENACTED_LAWS = gql`
   }
 `;
 
-export const GET_LAWS = gql`
-  query GetLaws($congress: Int!, $lawType: String, $page: Int, $perPage: Int) {
-    laws(congress: $congress, lawType: $lawType, page: $page, perPage: $perPage) {
-      bills {
-        id
-        number
-        type
-        congress
-        title
-        introducedDate
-        latestActionDate
-        latestActionText
-        sponsor { fullName party state personId }
-        policyArea
-        url
-        year
-      }
-      totalCount
-      currentPage
-      totalPages
-    }
-  }
-`;
 
 export const GET_CASE_GRAPH = gql`
   query GetCaseGraph($caseId: Int!) {

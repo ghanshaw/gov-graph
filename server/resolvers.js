@@ -1,5 +1,3 @@
-import axios from 'axios';
-import NodeCache from 'node-cache';
 import { GraphQLScalarType } from 'graphql';
 import { NATURAL_COURTS, naturalCourtOn } from './naturalCourts.js';
 import { CONGRESSES } from './congresses.js';
@@ -18,8 +16,6 @@ import { searchQueries } from './search.js';
 import { populationQueries } from './population.js';
 import { withUscReferences } from './lib/usc-references.js';
 import { parseBillQuery, KIND_WEIGHT } from './lib/bill-search.js';
-
-const cache = new NodeCache({ stdTTL: 600 });
 
 // ---------------------------------------------------------------------------
 // Court decisions (court_decisions; lib/decision-storage.js). Nothing here asks CourtListener:
@@ -97,11 +93,6 @@ async function naturalCourtDecisions({ court, page = 1, perPage = 20, search, or
   return { cases: rows.map(decisionListItem), totalCount: n, currentPage: page, totalPages: Math.ceil(n / perPage) || 1, loaded: true };
 }
 
-const CONGRESS_BASE = 'https://api.congress.gov/v3';
-
-function congressParams(extra = {}) {
-  return { api_key: process.env.CONGRESS_API_KEY, format: 'json', ...extra };
-}
 
 // A bill as stored in `legislation` (seed/load-bill-status-bulk.js) → the API's Bill.
 const STORED_BILL_COLUMNS = `l.congress_number, l.bill_type, l.bill_number, l.title, l.introduced_date::text AS introduced, l.details`;
@@ -115,17 +106,26 @@ const storedBill = row => mapBill({
   sponsors: row.details?.sponsors,
   policyArea: row.details?.policyArea ? { name: row.details.policyArea } : null,
   url: row.details?.url,
+  // Stored by load-bill-status-bulk.js (parse-bill-status.js); the PDF url is govinfo's own
+  // package path, built from the packageId it already extracted — no live call to look it up.
+  textVersions: (row.details?.textVersions ?? []).map(v => ({
+    type: v.label,
+    date: v.date,
+    formats: v.packageId ? [{ type: 'PDF', url: `https://www.govinfo.gov/content/pkg/${v.packageId}/pdf/${v.packageId}.pdf` }] : [],
+  })),
 });
 
 /**
- * A page of a Congress's bills from the database, by introduction date (bills introduced the
- * same day by number). Null when the Congress's bill history has not been loaded.
+ * A page of a Congress's bills from the database. Null when the Congress's bill history has not
+ * been loaded. Sort is by introduction date (bills introduced the same day by number) unless
+ * byLatestAction, which sorts by each bill's own latest action date instead (closest match to
+ * Congress.gov's old "updateDate" live sort — see features/database-only-serving).
  *
  * Where the Congress's proposals are built (lib/proposals.js), a page lists proposals: an
  * identical House and Senate bill share a row, led by the earlier one, with the other in
  * `companions`. A proposal is listed when any of its bills matches the filters.
  */
-async function storedBills({ congress, billType, page, perPage, search, year, oldest }) {
+async function storedBills({ congress, billType, page, perPage, search, year, oldest, byLatestAction }) {
   const loaded = await pool.query(
     'SELECT 1 FROM legislation WHERE congress_number = $1 AND introduced_date IS NOT NULL LIMIT 1',
     [congress]
@@ -140,7 +140,9 @@ async function storedBills({ congress, billType, page, perPage, search, year, ol
   const dir = oldest ? 'ASC' : 'DESC';
   const filter = where.join(' AND ');
   const limit = `LIMIT ${Number(perPage)} OFFSET ${(Number(page) - 1) * Number(perPage)}`;
-  const order = oldest ? 'introduced-oldest' : 'introduced';
+  const order = byLatestAction ? (oldest ? 'oldest' : 'newest') : (oldest ? 'introduced-oldest' : 'introduced');
+  const sortExpr = byLatestAction ? `(l.details->'latestAction'->>'date')::date` : 'l.introduced_date';
+  const proposalSortExpr = byLatestAction ? `(l.details->'latestAction'->>'date')::date` : 'p.introduced_date';
 
   const grouped = await pool.query('SELECT 1 FROM proposals WHERE congress = $1 LIMIT 1', [congress])
     .then(res => res.rows.length > 0, () => false);
@@ -149,7 +151,7 @@ async function storedBills({ congress, billType, page, perPage, search, year, ol
     const [{ rows }, count] = await Promise.all([
       pool.query(
         `SELECT ${STORED_BILL_COLUMNS} FROM legislation l WHERE ${filter}
-          ORDER BY l.introduced_date ${dir}, l.bill_number::int ${dir} ${limit}`,
+          ORDER BY ${sortExpr} ${dir} NULLS LAST, l.bill_number::int ${dir} ${limit}`,
         params
       ),
       pool.query(`SELECT count(*)::int AS n FROM legislation l WHERE ${filter}`, params),
@@ -168,7 +170,7 @@ async function storedBills({ congress, billType, page, perPage, search, year, ol
          FROM proposals p
          JOIN (${matched}) m ON m.proposal_id = p.id
          JOIN legislation l ON l.id = p.lead_legislation_id
-        ORDER BY p.introduced_date ${dir} NULLS LAST, l.bill_number::int ${dir} ${limit}`,
+        ORDER BY ${proposalSortExpr} ${dir} NULLS LAST, l.bill_number::int ${dir} ${limit}`,
       params
     ),
     pool.query(
@@ -337,56 +339,35 @@ function mapBill(doc) {
     policyArea: doc.policyArea?.name || null,
     url: doc.url || null,
     year: date ? parseInt(date.split('-')[0]) : null,
+    textVersions: doc.textVersions || [],
   };
 }
 
-const BASE_URL = 'https://www.federalregister.gov/api/v1/documents';
+// An executive order or memorandum as stored in `executive_documents`
+// (seed/load-executive-order-structure.js, backfilled by seed/backfill-executive-document-fields.js)
+// → the API's ExecutiveOrder. No live call: every field here is a column on that row.
+const EXECUTIVE_DOCUMENT_COLUMNS = `
+  d.number, d.source_id AS "documentNumber", d.citation, d.title, d.signed_date::text AS "dateSigned",
+  d.abstract, d.source_url AS url, d.full_text_xml_url, d.raw_text_url, d.body_html_url AS "bodyHtmlUrl",
+  d.pdf_url AS "pdfUrl", d.topics, d.president_slug AS president, d.body, d.structure
+`;
 
-const PRESIDENT_API_SLUG = {
-  'barack-obama': 'barack-obama',
-  'donald-trump':    'donald-trump',
-  'donald-trump-47': 'donald-trump',
-  'joseph-biden': 'joe-biden',
-};
-
-// The Federal Register has one identifier for both Trump terms; a term is told apart by signing date.
-const TERM_SIGNING_DATES = {
-  'donald-trump':    { lte: '2021-01-20' },
-  'donald-trump-47': { gte: '2025-01-20' },
-};
-
-// Federal Register search conditions shared by the order list and its year counts.
-function orderConditions({ president, documentType, search, year }) {
-  const params = { 'conditions[presidential_document_type]': documentType };
-  if (president) params['conditions[president]'] = PRESIDENT_API_SLUG[president] || president;
-  if (search) params['conditions[term]'] = search;
-  if (year) {
-    params['conditions[signing_date][gte]'] = `${year}-01-01`;
-    params['conditions[signing_date][lte]'] = `${year}-12-31`;
-  } else {
-    const term = TERM_SIGNING_DATES[president] || {};
-    if (term.gte) params['conditions[signing_date][gte]'] = term.gte;
-    if (term.lte) params['conditions[signing_date][lte]'] = term.lte;
-  }
-  return params;
-}
-
-function mapOrder(doc) {
-  const date = doc.signing_date || doc.publication_date || null;
+function mapExecutiveDocument(row) {
+  const date = row.dateSigned;
   return {
-    number: doc.executive_order_number ? String(doc.executive_order_number) : null,
-    documentNumber: doc.document_number || null,
-    citation: doc.citation || null,
-    title: doc.title || null,
+    number: row.number,
+    documentNumber: row.documentNumber,
+    citation: row.citation,
+    title: row.title,
     dateSigned: date,
-    abstract: doc.abstract || null,
-    url: doc.html_url || null,
-    fullTextUrl: doc.full_text_xml_url || doc.raw_text_url || null,
-    bodyHtmlUrl: doc.body_html_url || null,
-    pdfUrl: doc.pdf_url || null,
-    topics: doc.topics || [],
-    year: date ? parseInt(date.split('-')[0]) : null,
-    president: doc.president?.identifier || (typeof doc.president === 'string' ? doc.president : null),
+    abstract: row.abstract,
+    url: row.url,
+    fullTextUrl: row.full_text_xml_url || row.raw_text_url || null,
+    bodyHtmlUrl: row.bodyHtmlUrl,
+    pdfUrl: row.pdfUrl,
+    topics: row.topics || [],
+    year: date ? parseInt(date.split('-')[0], 10) : null,
+    president: row.president,
   };
 }
 
@@ -408,139 +389,84 @@ export const resolvers = {
     ...favoriteQueries,
     ...searchQueries,
     ...populationQueries,
+    // A president slug is matched exactly: seed/backfill-executive-document-fields.js stores our
+    // own already-disambiguated slug per row (e.g. "donald-trump-47"), taken from the Federal
+    // Register fetch files, so the two Trump terms need no signing-date arithmetic here.
     executiveOrders: async (_, { president, documentType = 'executive_order', page = 1, perPage = 20, search, year, order }) => {
-      // Federal Register sort orders; anything else falls back to oldest first.
-      const sortOrder = ['newest', 'oldest', 'relevance'].includes(order) ? order : 'oldest';
-      const cacheKey = `eos:${president || 'all'}:${documentType}:${page}:${perPage}:${search || ''}:${year || ''}:${sortOrder}`;
-      const cached = cache.get(cacheKey);
-      if (cached) return cached;
+      const where = [`d.doc_type = $1`, `d.source_id !~ '^[CR][0-9]-'`];
+      const params = [documentType];
+      if (president) { params.push(president); where.push(`d.president_slug = $${params.length}`); }
+      if (year) { params.push(year); where.push(`extract(year FROM d.signed_date) = $${params.length}`); }
+      if (search) { params.push(search); where.push(`d.title_search @@ websearch_to_tsquery('english', $${params.length})`); }
 
-      const params = {
-        ...orderConditions({ president, documentType, search, year }),
-        'fields[]': [
-          'document_number',
-          'citation',
-          'executive_order_number',
-          'title',
-          'signing_date',
-          'publication_date',
-          'abstract',
-          'html_url',
-          'full_text_xml_url',
-          'raw_text_url',
-          'topics',
-          'president',
-        ],
-        per_page: perPage,
-        page,
-        order: sortOrder,
-      };
+      const orderBy = order === 'newest' ? 'd.signed_date DESC NULLS LAST' : 'd.signed_date ASC NULLS LAST';
+      params.push(perPage, (page - 1) * perPage);
+      const { rows } = await pool.query(
+        `SELECT ${EXECUTIVE_DOCUMENT_COLUMNS}, count(*) OVER() AS "totalCount"
+           FROM executive_documents d WHERE ${where.join(' AND ')}
+          ORDER BY ${orderBy} LIMIT $${params.length - 1} OFFSET $${params.length}`,
+        params
+      );
 
-      const response = await axios.get(BASE_URL, { params });
-      const { results, count, total_pages } = response.data;
-
-      const result = {
-        orders: (results || []).map(mapOrder),
-        totalCount: count || 0,
+      const totalCount = rows[0]?.totalCount ? Number(rows[0].totalCount) : 0;
+      return {
+        orders: rows.map(mapExecutiveDocument),
+        totalCount,
         currentPage: page,
-        totalPages: total_pages || 1,
+        totalPages: Math.max(1, Math.ceil(totalCount / perPage)),
       };
-
-      cache.set(cacheKey, result);
-      return result;
     },
 
-    // One count request per year, with the list's own conditions, so each number matches
-    // what choosing that year shows. (The Federal Register's yearly facets count by
-    // publication date, not signing date.)
+    // One count per year, with the list's own conditions, so each number matches what choosing
+    // that year shows.
     executiveOrderYearCounts: async (_, { president, documentType = 'executive_order', search, years }) => {
-      const cacheKey = `eo-years:${president || 'all'}:${documentType}:${search || ''}:${years.join(',')}`;
-      const cached = cache.get(cacheKey);
-      if (cached) return cached;
+      const where = [`d.doc_type = $1`, `d.source_id !~ '^[CR][0-9]-'`, `extract(year FROM d.signed_date) = ANY($2)`];
+      const params = [documentType, years];
+      if (president) { params.push(president); where.push(`d.president_slug = $${params.length}`); }
+      if (search) { params.push(search); where.push(`d.title_search @@ websearch_to_tsquery('english', $${params.length})`); }
 
-      const result = await Promise.all(years.map(async year => {
-        const params = {
-          ...orderConditions({ president, documentType, search, year }),
-          'fields[]': ['document_number'],
-          per_page: 1,
-        };
-        const response = await axios.get(BASE_URL, { params });
-        return { year, count: response.data.count || 0 };
-      }));
-
-      cache.set(cacheKey, result);
-      return result;
+      const { rows } = await pool.query(
+        `SELECT extract(year FROM d.signed_date)::int AS year, count(*)::int AS count
+           FROM executive_documents d WHERE ${where.join(' AND ')} GROUP BY 1`,
+        params
+      );
+      const counts = new Map(rows.map(r => [r.year, r.count]));
+      return years.map(year => ({ year, count: counts.get(year) || 0 }));
     },
 
     executiveOrder: async (_, { number }) => {
-      const cacheKey = `eo:${number}`;
-      const cached = cache.get(cacheKey);
-      if (cached) return cached;
-
-      const params = {
-        'conditions[presidential_document_type]': 'executive_order',
-        'conditions[executive_order_numbers][]': parseInt(number, 10),
-        'fields[]': [
-          'document_number', 'executive_order_number', 'title', 'signing_date', 'publication_date',
-          'abstract', 'html_url', 'full_text_xml_url', 'raw_text_url', 'body_html_url', 'pdf_url', 'topics', 'president',
-        ],
-        per_page: 5,
-      };
-
-      const response = await axios.get(BASE_URL, { params });
-      const results = response.data.results || [];
-      if (!results.length) return null;
-
-      // Correction / republication notices (C1-…, R1-…) share the order's number.
-      const order = mapOrder(results.find(r => !/^[CRZ]\d-/.test(r.document_number ?? '')) ?? results[0]);
-      cache.set(cacheKey, order);
-      return order;
+      // Correction / republication notices (C1-…, R1-…, Z1-…) share the order's number; excluded
+      // the same way the ExecutiveOrder.structure field resolver already does.
+      const { rows } = await pool.query(
+        `SELECT ${EXECUTIVE_DOCUMENT_COLUMNS} FROM executive_documents d
+          WHERE d.doc_type = 'executive_order' AND d.number = $1 AND d.source_id !~ '^[CRZ][0-9]-'
+          ORDER BY d.signed_date LIMIT 1`,
+        [number]
+      );
+      return rows[0] ? mapExecutiveDocument(rows[0]) : null;
     },
 
     presidentialDocument: async (_, { documentNumber }) => {
       if (!/^[A-Za-z0-9-]+$/.test(documentNumber)) return null;
-      const cacheKey = `doc:${documentNumber}`;
-      const cached = cache.get(cacheKey);
-      if (cached) return cached;
-
-      try {
-        const response = await axios.get(`${BASE_URL}/${documentNumber}.json`, {
-          params: {
-            'fields[]': [
-              'document_number', 'executive_order_number', 'title', 'signing_date', 'publication_date',
-              'abstract', 'html_url', 'full_text_xml_url', 'raw_text_url', 'body_html_url', 'pdf_url', 'topics', 'president',
-            ],
-          },
-        });
-        const document = mapOrder(response.data);
-        cache.set(cacheKey, document);
-        return document;
-      } catch (err) {
-        if (err.response?.status === 404) return null;
-        throw err;
-      }
+      const { rows } = await pool.query(
+        `SELECT ${EXECUTIVE_DOCUMENT_COLUMNS} FROM executive_documents d WHERE d.source_id = $1`,
+        [documentNumber]
+      );
+      return rows[0] ? mapExecutiveDocument(rows[0]) : null;
     },
 
+    // The raw Federal Register HTML, stored once by seed/load-executive-order-structure.js
+    // (source_html) alongside the parsed structure. Null for an order not loaded yet, rather than
+    // a live fallback — see features/database-only-serving.
     executiveOrderText: async (_, { number }) => {
-      const cacheKey = `eo-text:${number}`;
-      const cached = cache.get(cacheKey);
-      if (cached) return cached;
-
-      const params = {
-        'conditions[presidential_document_type]': 'executive_order',
-        'conditions[executive_order_numbers][]': parseInt(number, 10),
-        'fields[]': ['body_html_url'],
-        per_page: 1,
-      };
-
-      const metaResponse = await axios.get(BASE_URL, { params });
-      const results = metaResponse.data.results || [];
-      if (!results.length || !results[0].body_html_url) return null;
-
-      const textResponse = await axios.get(results[0].body_html_url);
-      const html = textResponse.data;
-      cache.set(cacheKey, html);
-      return html;
+      const { rows } = await pool.query(
+        `SELECT source_html FROM executive_documents
+          WHERE doc_type = 'executive_order' AND number = $1 AND source_html IS NOT NULL
+            AND source_id !~ '^[CRZ][0-9]-'
+          LIMIT 1`,
+        [number]
+      );
+      return rows[0]?.source_html ?? null;
     },
 
     naturalCourts: () => NATURAL_COURTS,
@@ -562,150 +488,49 @@ export const resolvers = {
 
     congresses: () => CONGRESSES,
 
+    // Always from the database (seed/load-bill-status-bulk.js); a Congress not loaded yet returns
+    // an empty page rather than falling back to a live call — see features/database-only-serving.
+    // 'introduced'/'introduced-oldest' sort by introduction date; anything else sorts by each bill's
+    // latest action date (closest match to Congress.gov's old "updateDate" live sort).
     bills: async (_, { congress, billType, page = 1, perPage = 20, search, year, order }) => {
-      // By introduction date: from the database (seed/load-bill-status-bulk.js), for a Congress
-      // whose bill history is loaded. Congress.gov cannot sort that way.
-      if (order === 'introduced' || order === 'introduced-oldest') {
-        const stored = await storedBills({ congress, billType, page, perPage, search, year, oldest: order === 'introduced-oldest' });
-        if (stored) return stored;
-        order = 'newest'; // not loaded for this Congress: fall back to Congress.gov's order
-      }
-      // Congress.gov can only sort bills by when their record was last updated.
-      // The direction must be separated by a space; "updateDate+desc" is ignored.
-      const sort = order === 'oldest' ? 'updateDate asc' : 'updateDate desc';
-      const cacheKey = `bills:${congress}:${billType || ''}:${page}:${perPage}:${search || ''}:${year || ''}:${sort}`;
-      const cached = cache.get(cacheKey);
-      if (cached) return cached;
-
-      const offset = (page - 1) * perPage;
-      const endpoint = billType
-        ? `${CONGRESS_BASE}/bill/${congress}/${billType.toLowerCase()}`
-        : `${CONGRESS_BASE}/bill/${congress}`;
-
-      const params = congressParams({ limit: perPage, offset, sort });
-      if (year) {
-        params.fromDateTime = `${year}-01-01T00:00:00Z`;
-        params.toDateTime = `${year}-12-31T23:59:59Z`;
-      }
-      if (search) params.q = search;
-
-      const response = await axios.get(endpoint, { params });
-      const data = response.data;
-      const bills = (data.bills || []).map(mapBill);
-      const totalCount = data.pagination?.count || bills.length;
-
-      const result = {
-        bills,
-        totalCount,
-        currentPage: page,
-        totalPages: Math.ceil(totalCount / perPage) || 1,
-        order: order === 'oldest' ? 'oldest' : 'newest',
-      };
-
-      cache.set(cacheKey, result);
-      return result;
+      const oldest = order === 'introduced-oldest' || order === 'oldest';
+      const byLatestAction = order !== 'introduced' && order !== 'introduced-oldest';
+      const stored = await storedBills({ congress, billType, page, perPage, search, year, oldest, byLatestAction });
+      return stored || { bills: [], totalCount: 0, billCount: 0, currentPage: page, totalPages: 1, order: null };
     },
 
     billSearch: (_, args) => billSearch(args),
 
-    laws: async (_, { congress, lawType = 'pub', page = 1, perPage = 20 }) => {
-      const cacheKey = `laws:${congress}:${lawType}:${page}:${perPage}`;
-      const cached = cache.get(cacheKey);
-      if (cached) return cached;
-
-      const offset = (page - 1) * perPage;
-      const endpoint = `${CONGRESS_BASE}/law/${congress}/${lawType}`;
-      const params = congressParams({ limit: perPage, offset });
-
-      const response = await axios.get(endpoint, { params });
-      const data = response.data;
-      const bills = (data.bills || []).map(mapBill);
-      const totalCount = data.pagination?.count || bills.length;
-
-      const result = {
-        bills,
-        totalCount,
-        currentPage: page,
-        totalPages: Math.ceil(totalCount / perPage) || 1,
-      };
-
-      cache.set(cacheKey, result);
-      return result;
-    },
-
+    // Every law a Congress enacted, from `legislation`/`bill_actions` (both loaded by
+    // seed/load-bill-status-bulk.js) plus the two columns seed/load-enacted-laws.js fills once per
+    // Congress (statute_citation, slip_law_url) — no live call here.
     enactedLaws: async (_, { congress, lawType = 'pub' }) => {
       const type = lawType === 'priv' ? 'priv' : 'pub';
-      const cacheKey = `enacted-laws:${congress}:${type}`;
-      const cached = cache.get(cacheKey);
-      if (cached) return cached;
-      // For a bill whose latest action is no longer its enactment, the stored history has it.
-      const becameLawDate = async sourceId => {
-        const { rows } = await pool.query(
-          `SELECT a.action_date::text AS date FROM bill_actions a JOIN legislation l ON l.id = a.legislation_id
-            WHERE l.source_id = $1 AND a.description ILIKE 'Became % Law%' ORDER BY a.action_date LIMIT 1`,
-          [sourceId]
-        ).catch(() => ({ rows: [] }));
-        return rows[0]?.date ?? null;
-      };
-      const laws = await enactedLaws(congress, type, becameLawDate);
+      const laws = await enactedLaws(congress, type);
       laws.sort((a, b) => Number(b.number.split('-')[1]) - Number(a.number.split('-')[1]));
-      cache.set(cacheKey, laws);
       return laws;
     },
 
+    // Always from the database (seed/load-bill-status-bulk.js); a bill not loaded for that Congress
+    // returns null honestly, rather than a live call masking it as "not found" when it may simply not
+    // be loaded yet — see features/database-only-serving.
     bill: async (_, { congress, billType, billNumber }) => {
-      const cacheKey = `bill:${congress}:${billType}:${billNumber}`;
-      const cached = cache.get(cacheKey);
-      if (cached) return cached;
+      const sourceId = `${congress}-${billType.toUpperCase()}-${billNumber}`;
+      const { rows } = await pool.query(
+        `SELECT ${STORED_BILL_COLUMNS} FROM legislation l WHERE l.source_id = $1`,
+        [sourceId]
+      );
+      if (!rows.length) return null;
 
-      const base = `${CONGRESS_BASE}/bill/${congress}/${billType.toLowerCase()}/${billNumber}`;
+      const result = storedBill(rows[0]);
 
-      // The bill's history comes from the database where it has been loaded
-      // (seed/load-bill-status-bulk.js); otherwise it is asked of Congress.gov.
-      const storedActions = await pool.query(
+      const { rows: actions } = await pool.query(
         `SELECT a.action_date::text AS "actionDate", a.description AS text, a.action_type AS type, a.action_code AS "actionCode"
-           FROM bill_actions a
-           JOIN legislation l ON l.id = a.legislation_id
-          WHERE l.source_id = $1
-          ORDER BY a.position`,
-        [`${congress}-${billType.toUpperCase()}-${billNumber}`]
-      ).then(res => (res.rows.length ? res.rows : null)).catch(() => null);
-
-      const [billRes, actionsRes, textRes] = await Promise.allSettled([
-        axios.get(base, { params: congressParams() }),
-        storedActions ? null : axios.get(`${base}/actions`, { params: congressParams({ limit: 250 }) }),
-        axios.get(`${base}/text`, { params: congressParams() }),
-      ]);
-
-      const doc = billRes.status === 'fulfilled' ? billRes.value.data?.bill : null;
-      if (!doc) return null;
-
-      const result = mapBill(doc);
-
-      if (storedActions) {
-        result.actions = storedActions;
-      } else if (actionsRes.status === 'fulfilled') {
-        result.actions = (actionsRes.value.data?.actions || []).map(a => ({
-          actionDate: a.actionDate || null,
-          text: a.text || null,
-          type: a.type || null,
-          actionCode: a.actionCode || null,
-        }));
-      } else {
-        result.actions = [];
-      }
-
-      if (textRes.status === 'fulfilled') {
-        result.textVersions = (textRes.value.data?.textVersions || []).map(v => ({
-          type: v.type || null,
-          date: v.date || null,
-          formats: (v.formats || []).map(f => ({ type: f.type || null, url: f.url || null })),
-        }));
-      } else {
-        result.textVersions = [];
-      }
-
-      cache.set(cacheKey, result);
+           FROM bill_actions a JOIN legislation l ON l.id = a.legislation_id
+          WHERE l.source_id = $1 ORDER BY a.position`,
+        [sourceId]
+      );
+      result.actions = actions;
       return result;
     },
 
@@ -950,8 +775,6 @@ export const resolvers = {
         );
         return rows[0]?.body ?? null;
       } catch (err) {
-        // The rest of the order comes from the Federal Register, so a database
-        // outage should not take the whole page down.
         console.error(`executive order ${order.number} body lookup failed:`, err.message);
         return null;
       }

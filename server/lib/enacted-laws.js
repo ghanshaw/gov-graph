@@ -1,102 +1,54 @@
-// The laws a Congress enacted, listed as Congress.gov lists them under "Statutes at Large and
-// Public Laws": statute citation, law number, bill and title, and the date it became law.
+// The laws a Congress enacted, read entirely from the database: `legislation` (its
+// `details.laws` jsonb, stored by seed/load-bill-status-bulk.js from each bill's BILLSTATUS file)
+// and `bill_actions`. The Statutes-at-Large citation and whether a slip law has been published on
+// govinfo are themselves stored columns (legislation.statute_citation, legislation.slip_law_url,
+// legislation.law_details_url), filled once per Congress by seed/load-enacted-laws.js.
 //
-// A bill appears once the National Archives assigns it a law number (Congress.gov's law list).
-// Its slip law text, and with it the Statutes at Large citation, exist only once the Government
-// Publishing Office has published it on govinfo (collection PLAW, e.g. PLAW-119publ117). Until
-// then the citation is blank and the law number has no link. Public and private laws are
-// separate lists.
+// This file makes no live calls of its own \u2014 see features/database-only-serving. It used to ask
+// Congress.gov for the law list, govinfo for which packages are published, and scrape a live HTML
+// page per law for its citation; all three are now downloads, not something a page view triggers.
 
-import fs from 'fs';
-import path from 'path';
-import axios from 'axios';
-import { mirrorFile, recordFetch } from './data-dir.js';
-
-const CONGRESS = 'https://api.congress.gov/v3';
-const GOVINFO_API = 'https://api.govinfo.gov';
-const GOVINFO = 'https://www.govinfo.gov';
-
-const packageId = (congress, lawType, number) => `PLAW-${congress}${lawType === 'priv' ? 'pvtl' : 'publ'}${number}`;
-
-/** Every law of a Congress from Congress.gov's law list (it pages at 250). */
-async function lawList(congress, lawType) {
-  const bills = [];
-  for (let offset = 0; ; offset += 250) {
-    const { data } = await axios.get(`${CONGRESS}/law/${congress}/${lawType}`, {
-      params: { api_key: process.env.CONGRESS_API_KEY, format: 'json', limit: 250, offset },
-    });
-    bills.push(...(data.bills ?? []));
-    if (bills.length >= (data.pagination?.count ?? 0) || !(data.bills ?? []).length) return bills;
-  }
-}
-
-/** The packages govinfo has published for a Congress's laws. */
-async function publishedPackages(congress) {
-  const start = `${2 * congress + 1787}-01-01T00:00:00Z`; // the Congress's first year
-  const ids = new Set();
-  let offsetMark = '*';
-  while (offsetMark) {
-    const { data } = await axios.get(`${GOVINFO_API}/collections/PLAW/${start}`, {
-      params: { congress, offsetMark, pageSize: 1000, api_key: process.env.GOV_INFO_KEY },
-    });
-    for (const p of data.packages ?? []) ids.add(p.packageId);
-    offsetMark = data.nextPage ? new URL(data.nextPage).searchParams.get('offsetMark') : null;
-  }
-  return ids;
-}
+import { pool } from '../db.js';
 
 /**
- * A published law's own Statutes at Large citation, from the page marker at the head of its
- * text ("[[Page 140 STAT. 1061]]"). The package's metadata lists the statutes the law cites or
- * amends alongside its own, without saying which is which. Published text does not change, so
- * it is kept in the data directory.
- */
-async function statuteCitation(id) {
-  const url = `${GOVINFO}/content/pkg/${id}/html/${id}.htm`;
-  const file = mirrorFile(url);
-  if (!fs.existsSync(file)) {
-    const { data } = await axios.get(url, { responseType: 'text', headers: { 'User-Agent': 'Mozilla/5.0 (govgraph)' } });
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, data);
-    recordFetch(file, url);
-  }
-  const m = /\[\[Page (\d+) STAT\. (\d+)\]\]/.exec(fs.readFileSync(file, 'utf8'));
-  return m ? `${m[1]} Stat. ${m[2]}` : null;
-}
-
-/** Run `fn` over `items`, `limit` at a time. */
-async function inBatches(items, limit, fn) {
-  const out = [];
-  for (let i = 0; i < items.length; i += limit) out.push(...await Promise.all(items.slice(i, i + limit).map(fn)));
-  return out;
-}
-
-/**
+ * @param congress
  * @param lawType 'pub' | 'priv'
- * @param becameLawDate (billId) => date, for a bill whose latest action is no longer its enactment
  */
-export async function enactedLaws(congress, lawType, becameLawDate) {
-  const [bills, published] = await Promise.all([lawList(congress, lawType), publishedPackages(congress)]);
-  const laws = bills.flatMap(bill => (bill.laws ?? [])
-    .filter(law => (lawType === 'priv' ? /private/i : /public/i).test(law.type))
-    .map(law => ({ bill, law })));
+export async function enactedLaws(congress, lawType) {
+  const typeWord = lawType === 'priv' ? 'private' : 'public';
+  const { rows } = await pool.query(
+    `SELECT l.congress_number AS congress, l.bill_type AS type, l.bill_number AS number, l.title,
+            l.details, l.source_id, l.statute_citation, l.slip_law_url, l.law_details_url,
+            law ->> 'number' AS law_number
+       FROM legislation l, jsonb_array_elements(l.details -> 'laws') law
+      WHERE l.congress_number = $1 AND law ->> 'type' ILIKE $2`,
+    [congress, `%${typeWord}%`]
+  );
+  if (!rows.length) return [];
 
-  return inBatches(laws, 8, async ({ bill, law }) => {
-    const number = law.number.split('-')[1];
-    const id = packageId(congress, lawType, number);
-    const isPublished = published.has(id);
-    const latest = bill.latestAction ?? {};
+  // A bill whose latest action is no longer its enactment: the stored actions have the date.
+  const becameLawDate = async sourceId => {
+    const { rows } = await pool.query(
+      `SELECT a.action_date::text AS date FROM bill_actions a JOIN legislation l ON l.id = a.legislation_id
+        WHERE l.source_id = $1 AND a.description ILIKE 'Became % Law%' ORDER BY a.action_date LIMIT 1`,
+      [sourceId]
+    );
+    return rows[0]?.date ?? null;
+  };
+
+  return Promise.all(rows.map(async row => {
+    const latest = row.details?.latestAction ?? {};
     const date = /Became (Public|Private) Law/i.test(latest.text ?? '')
       ? latest.actionDate
-      : await becameLawDate(`${congress}-${bill.type}-${bill.number}`);
+      : await becameLawDate(row.source_id);
     return {
-      number: law.number,
+      number: row.law_number,
       lawType,
-      statuteCitation: isPublished ? await statuteCitation(id).catch(() => null) : null,
-      slipLawUrl: isPublished ? `${GOVINFO}/content/pkg/${id}/pdf/${id}.pdf` : null,
-      detailsUrl: isPublished ? `${GOVINFO}/app/details/${id}` : null,
+      statuteCitation: row.statute_citation ?? null,
+      slipLawUrl: row.slip_law_url ?? null,
+      detailsUrl: row.law_details_url ?? null,
       date: date ?? null,
-      bill: { congress, type: bill.type, number: String(bill.number), title: bill.title ?? null },
+      bill: { congress: row.congress, type: row.type, number: String(row.number), title: row.title ?? null },
     };
-  });
+  }));
 }

@@ -9,9 +9,18 @@ Federal Register API. Each president has a profile page; documents are browsable
 search and year filtering. Individual orders have detail and full-text views.
 
 ## Done
-- [x] Federal Register API integration (no key required, 10-min node-cache TTL)
+- [x] Federal Register API integration (no key required, 10-min node-cache TTL) — superseded
+      2026-11-29, see below
 - [x] GraphQL: `executiveOrders(president, documentType, page, perPage, search, year)` query
 - [x] GraphQL: `executiveOrder(number)` and `executiveOrderText(number)` queries
+- [x] Database-only serving (2026-11-29, `features/database-only-serving`): `executiveOrder`,
+      `presidentialDocument`, `executiveOrders`, `executiveOrderYearCounts` and `executiveOrderText`
+      no longer call the Federal Register API at request time; every field (including `citation`,
+      `abstract`, `topics`, `pdf_url`, and our own already-disambiguated `president_slug` for the two
+      Trump terms) is a stored column on `executive_documents`, backfilled from the fetch JSON already
+      on disk (`backfill-executive-document-fields.js`). PDFs served through `/pdf/eo/:number` and
+      `/pdf/doc/:documentNumber` are now stored on first view (`server/pdf.js`, `mirrorFile`/
+      `recordFetch`) instead of re-fetched on every view
 - [x] Presidents list page (`/`)
 - [x] President profile page (`/:slug`) with document type nav
 - [x] Paginated list page with search + year filter (`/:slug/:docType`)

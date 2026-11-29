@@ -958,13 +958,6 @@ export const typeDefs = `#graphql
     # best match first; every Congress loaded unless one is given.
     billSearch(query: String!, congress: Int, billType: String, year: Int, page: Int, perPage: Int): BillSearchPage!
 
-    laws(
-      congress: Int!
-      lawType: String
-      page: Int
-      perPage: Int
-    ): BillPage!
-
     # Every law a Congress enacted, as Congress.gov lists them under "Statutes at Large and
     # Public Laws". \`lawType\`: "pub" (default) or "priv". Newest law first.
     enactedLaws(congress: Int!, lawType: String): [EnactedLaw!]!

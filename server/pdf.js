@@ -1,43 +1,35 @@
+import fs from 'fs';
+import path from 'path';
 import express from 'express';
 import axios from 'axios';
-import NodeCache from 'node-cache';
+import { pool } from './db.js';
+import { mirrorFile, recordFetch } from './lib/data-dir.js';
 
 // govinfo serves its PDFs with X-Frame-Options: SAMEORIGIN, so the client cannot embed
 // them directly. This passes the PDF through from our own origin instead.
-
-const BASE_URL = 'https://www.federalregister.gov/api/v1/documents';
-const cache = new NodeCache({ stdTTL: 3600 });
+//
+// The bytes themselves are stored, not just cached: the first request for a given PDF saves it
+// under gov-graph-data (mirrorFile, recordFetch — the same rule every other downloaded file
+// follows), and every request after that is served from disk, never fetched again. The PDF's
+// *location* is a stored column too (executive_documents.pdf_url, filled by
+// seed/backfill-executive-document-fields.js), not a live Federal Register lookup — see
+// features/database-only-serving.
 
 async function executiveOrderPdfUrl(number) {
-  const cached = cache.get(number);
-  if (cached) return cached;
-
-  const response = await axios.get(BASE_URL, {
-    params: {
-      'conditions[presidential_document_type]': 'executive_order',
-      'conditions[executive_order_numbers][]': number,
-      'fields[]': ['document_number', 'pdf_url'],
-      per_page: 5,
-    },
-  });
-  // Correction / republication notices (C1-…, R1-…) share the order's number.
-  const order = (response.data.results || []).find(r => !/^[CR]\d-/.test(r.document_number));
-  if (!order?.pdf_url) return null;
-
-  cache.set(number, order.pdf_url);
-  return order.pdf_url;
+  // Correction / republication notices (C1-…, R1-…) share the order's number; excluded the same
+  // way the GraphQL executiveOrder resolver is.
+  const { rows } = await pool.query(
+    `SELECT pdf_url FROM executive_documents
+      WHERE doc_type = 'executive_order' AND number = $1 AND source_id !~ '^[CR][0-9]-'
+      ORDER BY signed_date LIMIT 1`,
+    [String(number)]
+  );
+  return rows[0]?.pdf_url ?? null;
 }
 
 async function documentPdfUrl(documentNumber) {
-  const cached = cache.get(`doc:${documentNumber}`);
-  if (cached) return cached;
-
-  const response = await axios.get(`${BASE_URL}/${documentNumber}.json`, { params: { 'fields[]': ['pdf_url'] } });
-  const url = response.data?.pdf_url;
-  if (!url) return null;
-
-  cache.set(`doc:${documentNumber}`, url);
-  return url;
+  const { rows } = await pool.query('SELECT pdf_url FROM executive_documents WHERE source_id = $1', [documentNumber]);
+  return rows[0]?.pdf_url ?? null;
 }
 
 // Only ever fetch from govinfo (or congress.gov for bills), whatever the upstream API returns.
@@ -46,19 +38,24 @@ const PDF_HOSTS = ['www.govinfo.gov', 'www.congress.gov'];
 async function sendPdf(res, url, filename) {
   if (!url || !PDF_HOSTS.includes(new URL(url).hostname)) return res.status(404).send('No PDF for this document');
 
-  const upstream = await axios.get(url, { responseType: 'stream' });
-  // A missing file can come back as an HTML page with status 200.
-  if (!/pdf/i.test(upstream.headers['content-type'] ?? '')) {
-    upstream.data.destroy();
-    return res.status(404).send('No PDF for this document');
+  const file = mirrorFile(url);
+  if (!fs.existsSync(file)) {
+    const upstream = await axios.get(url, { responseType: 'arraybuffer' });
+    const data = Buffer.from(upstream.data);
+    // A missing file can come back as an HTML page with status 200.
+    if (data.subarray(0, 5).toString() !== '%PDF-') return res.status(404).send('No PDF for this document');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, data);
+    recordFetch(file, url);
   }
+
   res.set({
     'Content-Type': 'application/pdf',
     'Content-Disposition': `inline; filename="${filename}.pdf"`,
     'Cache-Control': 'public, max-age=86400',
   });
-  if (upstream.headers['content-length']) res.set('Content-Length', upstream.headers['content-length']);
-  upstream.data.pipe(res);
+  res.set('Content-Length', String(fs.statSync(file).size));
+  fs.createReadStream(file).pipe(res);
 }
 
 export const pdfRouter = express.Router();

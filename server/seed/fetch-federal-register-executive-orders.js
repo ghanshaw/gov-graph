@@ -57,6 +57,7 @@ const OUT_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data',
 const FIELDS = [
   'document_number', 'executive_order_number', 'title', 'signing_date', 'publication_date',
   'citation', 'volume', 'start_page', 'end_page', 'html_url', 'body_html_url', 'pdf_url',
+  'abstract', 'full_text_xml_url', 'raw_text_url', 'topics',
 ];
 
 async function get(url, config) {
