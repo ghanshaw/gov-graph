@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search — Alternative B: Command (mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Alternative B, Command: the page is the search. A compact title, a large field, and the
+     results already open underneath as the user types (shown here for "citizenship"). The
+     formats the box understands sit in a quiet column on the right, so the page teaches by
+     example without a paragraph. Dark teal tokens. */
+  :root {
+    --bg: #ffffff; --panel: #f7f8fa; --text: #14181f; --muted: #667085; --rule: #e4e7ec;
+    --accent: #0f766e; --accent-soft: #e6f4f2;
+    --executive: #b45309; --executive-soft: #fdf3e3;
+    --judicial: #6d28d9; --judicial-soft: #f1ebfd;
+    --legislative: #1d4ed8; --legislative-soft: #e8effd;
+    --report: #475467; --report-soft: #eaecf0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; font-size: 14.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  .top { border-bottom: 1px solid var(--rule); }
+  .top-inner { max-width: 1240px; margin: 0 auto; padding: 12px 28px; display: flex; align-items: flex-start; gap: 32px; min-height: 54px; }
+  .brand { font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; line-height: 30px; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; line-height: 30px; color: var(--muted); white-space: nowrap; }
+  .top nav a.on { color: var(--text); font-weight: 600; }
+  .top nav a:hover { color: var(--text); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 44px 28px 80px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; }
+
+  .label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+
+  /* The field: big, borderless underline feel, teal caret and focus rule */
+  .field { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid var(--accent); padding: 4px 0 12px; }
+  .field .glass { font-size: 24px; color: var(--accent); }
+  .field input { flex: 1; border: 0; outline: none; background: none; font: inherit; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); min-width: 0; caret-color: var(--accent); }
+  .field input::placeholder { color: #c3c9d3; font-weight: 500; }
+  .field kbd { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; color: var(--muted); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; }
+
+  .status { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 6px; font-size: 13px; color: var(--muted); }
+  .status b { color: var(--text); font-weight: 600; }
+  .filters { display: flex; gap: 4px; }
+  .filters a { padding: 2px 10px; border-radius: 999px; font-size: 12.5px; }
+  .filters a:hover { background: var(--panel); color: var(--text); }
+  .filters a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .filters .c { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; margin-left: 3px; opacity: .8; }
+
+  /* Results: a keyboard-style list, the first row is selected */
+  .res { border-top: 1px solid var(--text); }
+  .r { display: grid; grid-template-columns: 112px 1fr auto; gap: 14px; align-items: baseline; padding: 12px 12px 12px 10px; border-bottom: 1px solid var(--rule); border-left: 2px solid transparent; }
+  .r.sel { border-left-color: var(--accent); background: var(--panel); }
+  .r:hover { background: var(--panel); }
+  .r .no { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; font-weight: 500; color: var(--accent); white-space: nowrap; }
+  .r .t { font-weight: 500; line-height: 1.4; }
+  .r .t mark { background: #fff1a8; color: inherit; border-radius: 2px; padding: 0 1px; }
+  .r .s { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .r .d { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .r .go { display: none; }
+  .r.sel .d::after { content: "  ↵"; color: var(--accent); }
+
+  /* Right column: what the box understands */
+  aside { padding-top: 4px; }
+  .fmt { margin-bottom: 26px; }
+  .fmt dl { margin: 0; }
+  .fmt dt { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; font-weight: 500; color: var(--accent); margin-top: 11px; }
+  .fmt dd { margin: 0; font-size: 13px; color: var(--muted); }
+  .fmt dt a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  aside p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  @media (max-width: 920px) {
+    main { grid-template-columns: 1fr; gap: 28px; }
+    .field input { font-size: 24px; }
+    .r { grid-template-columns: 1fr auto; }
+    .r .no { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="top-inner">
+      <a class="brand" href="#">GovGraph <span>Public Records</span></a>
+      <nav>
+        <a class="on" href="#">Search</a><a href="#">Presidents</a><a href="#">Executive Orders</a><a href="#">Supreme Court</a>
+        <a href="#">Congress</a><a href="#">U.S. Code</a><a href="#">Reports</a><a href="#">People</a>
+        <a href="#">Demographics</a><a href="#">Timeline</a><a href="#">Economic Data</a><a href="#">Corpus</a>
+        <a href="#">Case Graph</a><a href="#">Taxonomies</a><a href="#">Sources</a><a href="#">Tags</a><a href="#">Favorites</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section>
+      <p class="label">Search</p>
+      <div class="field">
+        <span class="glass">⌕</span>
+        <input type="text" value="citizenship" placeholder="Search by title or number">
+        <kbd>/</kbd>
+      </div>
+
+      <div class="status">
+        <span><b>412</b> results for “citizenship”</span>
+        <span class="filters">
+          <a class="on" href="#">All<span class="c">412</span></a>
+          <a href="#">Orders<span class="c">9</span></a>
+          <a href="#">Bills<span class="c">187</span></a>
+          <a href="#">Court<span class="c">64</span></a>
+          <a href="#">Code<span class="c">148</span></a>
+          <a href="#">Reports<span class="c">4</span></a>
+        </span>
+      </div>
+
+      <div class="res">
+        <a class="r sel" href="#">
+          <span class="no">EO 14160</span>
+          <span class="t">Protecting the Meaning and Value of American <mark>Citizenship</mark><span class="s">Executive order</span></span>
+          <span class="d">Jan 20, 2025</span>
+        </a>
+        <a class="r" href="#">
+          <span class="no">8 U.S.C. § 1401</span>
+          <span class="t">Nationals and <mark>citizens</mark> of United States at birth<span class="s">U.S. Code</span></span>
+          <span class="d">—</span>
+        </a>
+        <a class="r" href="#">
+          <span class="no">25-365</span>
+          <span class="t">Trump v. Barbara — birthright <mark>citizenship</mark><span class="s">Supreme Court</span></span>
+          <span class="d">Sep 26, 2025</span>
+        </a>
+        <a class="r" href="#">
+          <span class="no">H.R. 1589</span>
+          <span class="t">Birthright <mark>Citizenship</mark> Act of 2025<span class="s">Bill · 119th Congress</span></span>
+          <span class="d">Feb 24, 2025</span>
+        </a>
+        <a class="r" href="#">
+          <span class="no">EO 13780</span>
+          <span class="t">Protecting the Nation From Foreign Terrorist Entry Into the United States<span class="s">Executive order · matched “citizenship”</span></span>
+          <span class="d">Mar 9, 2017</span>
+        </a>
+        <a class="r" href="#">
+          <span class="no">8 U.S.C. § 1423</span>
+          <span class="t">Requirements as to understanding the English language, history, principles and form of government of the United States<span class="s">U.S. Code</span></span>
+          <span class="d">—</span>
+        </a>
+      </div>
+    </section>
+
+    <aside>
+      <div class="fmt">
+        <p class="label">The box understands</p>
+        <dl>
+          <dt><a href="#">EO 14160</a></dt><dd>An executive order by number</dd>
+          <dt><a href="#">H.R. 1</a></dt><dd>A bill, or <span class="mono">P.L. 119-21</span> for a law</dd>
+          <dt><a href="#">25-332</a></dt><dd>A Supreme Court docket</dd>
+          <dt><a href="#">42 U.S.C. 1983</a></dt><dd>A section of the U.S. Code</dd>
+          <dt><a href="#">2025-02007</a></dt><dd>A Federal Register number</dd>
+          <dt><a href="#">birthright citizenship</a></dt><dd>Or just words from a title</dd>
+        </dl>
+      </div>
+      <p>Titles and numbers only. Typos are forgiven when nothing matches exactly.</p>
+    </aside>
+  </main>
+</body>
+</html>

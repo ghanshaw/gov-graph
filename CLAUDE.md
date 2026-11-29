@@ -328,8 +328,12 @@ detail response has no public URL, so the Congress.gov link is built from congre
 
 ## Search
 
-The home page (`/`, `client/src/pages/Explore.jsx`; the presidents list is at `/presidents`) searches every
-kind of document at once: executive orders (`eo`), memoranda (`memo`), bills (`bill`), Supreme Court
+The home page (`/`, `client/src/pages/Explore.jsx`; the presidents list is at `/presidents`) before a search
+follows `server/references/search-design/c-atlas.html`: a square search box, a square tile for each kind of
+document (real count, how to search, two real examples; GraphQL `exploreOverview`, cached ten minutes and
+looked up as the server starts) and a strip of orders, memoranda and decisions by year. Square corners and
+the one accent colour only (`.atlas-*` in `index.css`, scoped so other pages' `.search` boxes are unchanged).
+It searches every kind of document at once: executive orders (`eo`), memoranda (`memo`), bills (`bill`), Supreme Court
 decisions (`decision`), U.S. Code sections (`code`) and reports (`report`). GraphQL `search(query, kinds,
 page, perPage)`; tracked in `features/search/index.md`. In house only: it reads our own tables and never
 calls another site. Code: `server/search.js` (`SCHEMA`, one branch per kind, the merge),

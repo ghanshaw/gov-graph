@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search — Alternative C: Atlas (mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Alternative C, Atlas: a home page more than a search page. A centred title and box, then the
+     six kinds of document as tiles, each with a couple of real recent examples that are links
+     (so there is something to click without typing), and a thin strip showing where on the
+     timeline the documents fall. Each kind keeps its branch colour from the app's tokens. */
+  :root {
+    --bg: #ffffff; --panel: #f7f8fa; --text: #14181f; --muted: #667085; --rule: #e4e7ec;
+    --accent: #0f766e; --accent-soft: #e6f4f2;
+    --executive: #b45309; --executive-soft: #fdf3e3;
+    --legislative: #1d4ed8; --legislative-soft: #e8effd;
+    --judicial: #6d28d9; --judicial-soft: #f1ebfd;
+    --economic: #0e7490; --economic-soft: #e4f3f7;
+    --report: #475467; --report-soft: #eaecf0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; font-size: 14.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  .top { border-bottom: 1px solid var(--rule); }
+  .top-inner { max-width: 1240px; margin: 0 auto; padding: 12px 28px; display: flex; align-items: flex-start; gap: 32px; min-height: 54px; }
+  .brand { font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; line-height: 30px; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; line-height: 30px; color: var(--muted); white-space: nowrap; }
+  .top nav a.on { color: var(--text); font-weight: 600; }
+  .top nav a:hover { color: var(--text); }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 72px 28px 90px; }
+
+  .hero { text-align: center; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font-size: 46px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin: 0 auto; max-width: 760px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { font-size: 16px; color: var(--muted); max-width: 560px; margin: 16px auto 0; }
+
+  .search { display: flex; align-items: center; gap: 12px; max-width: 680px; margin: 32px auto 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 8px 6px 22px; }
+  .search:focus-within { background: var(--bg); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .search .glass { color: var(--muted); font-size: 17px; }
+  .search input { flex: 1; border: 0; outline: none; background: none; font: inherit; font-size: 16.5px; padding: 10px 0; color: var(--text); min-width: 0; }
+  .search input::placeholder { color: #98a2b3; }
+  .search button { border: 0; width: 42px; height: 42px; border-radius: 50%; background: var(--text); color: #fff; font-size: 17px; cursor: pointer; }
+  .search:focus-within button { background: var(--accent); }
+
+  .try { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 11px; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Tiles: three across, two rows */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; }
+  .tile { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 12px; padding: 18px 18px 8px; border-top: 3px solid var(--k); background: var(--bg); }
+  .tile:hover { border-color: var(--k); }
+  .tile .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .tile h2 { font-size: 15px; font-weight: 650; margin: 0; letter-spacing: -0.005em; }
+  .tile .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--k); background: var(--ks); border-radius: 999px; padding: 1px 9px; }
+  .tile .how { font-size: 13px; color: var(--muted); margin: 4px 0 12px; }
+  .tile ul { list-style: none; margin: 0; padding: 0; margin-top: auto; }
+  .tile li a { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.35; }
+  .tile li a:hover .t { text-decoration: underline; text-underline-offset: 3px; }
+  .tile li .no { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; font-weight: 500; color: var(--k); white-space: nowrap; }
+  .tile li .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500; }
+  .k-eo { --k: var(--executive); --ks: var(--executive-soft); }
+  .k-memo { --k: #92400e; --ks: #fbeedd; }
+  .k-bill { --k: var(--legislative); --ks: var(--legislative-soft); }
+  .k-dec { --k: var(--judicial); --ks: var(--judicial-soft); }
+  .k-code { --k: var(--economic); --ks: var(--economic-soft); }
+  .k-rep { --k: var(--report); --ks: var(--report-soft); }
+
+  /* Timeline strip: when the documents are from */
+  .span { margin-top: 56px; }
+  .span h3 { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; display: flex; justify-content: space-between; }
+  .span h3 a { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; color: var(--accent); }
+  .bars { display: grid; grid-template-columns: repeat(26, 1fr); gap: 3px; align-items: end; height: 54px; }
+  .bars i { display: block; border-radius: 2px 2px 0 0; background: var(--rule); height: var(--h); }
+  .bars i.hi { background: var(--accent); }
+  .years { display: flex; justify-content: space-between; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; color: var(--muted); margin-top: 6px; border-top: 1px solid var(--text); padding-top: 6px; }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 34px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="top-inner">
+      <a class="brand" href="#">GovGraph <span>Public Records</span></a>
+      <nav>
+        <a class="on" href="#">Search</a><a href="#">Presidents</a><a href="#">Executive Orders</a><a href="#">Supreme Court</a>
+        <a href="#">Congress</a><a href="#">U.S. Code</a><a href="#">Reports</a><a href="#">People</a>
+        <a href="#">Demographics</a><a href="#">Timeline</a><a href="#">Economic Data</a><a href="#">Corpus</a>
+        <a href="#">Case Graph</a><a href="#">Taxonomies</a><a href="#">Sources</a><a href="#">Tags</a><a href="#">Favorites</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Public records of the federal government</p>
+      <h1>What would you like to <em>explore?</em></h1>
+      <p class="lede">Orders, laws, court decisions, the U.S. Code and reports, searchable by number or by title, and linked to one another.</p>
+
+      <div class="search">
+        <span class="glass">⌕</span>
+        <input type="text" placeholder="A title, EO 14160, 25-332, 42 U.S.C. 1983, H.R. 1…" autofocus>
+        <button type="button" aria-label="Search">→</button>
+      </div>
+      <div class="try">
+        <a class="chip" href="#">H.R. 1</a>
+        <a class="chip" href="#">EO 14160</a>
+        <a class="chip" href="#">birthright citizenship</a>
+        <a class="chip" href="#">42 U.S.C. 1983</a>
+        <a class="chip" href="#">25-332</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="tile k-eo">
+        <div class="head"><h2>Executive orders</h2><span class="n">11,420</span></div>
+        <p class="how">By number, e.g. EO 14160</p>
+        <ul>
+          <li><a href="#"><span class="no">EO 14160</span><span class="t">Protecting the Meaning and Value of American Citizenship</span></a></li>
+          <li><a href="#"><span class="no">EO 13636</span><span class="t">Improving Critical Infrastructure Cybersecurity</span></a></li>
+        </ul>
+      </div>
+      <div class="tile k-memo">
+        <div class="head"><h2>Memoranda</h2><span class="n">3,208</span></div>
+        <p class="how">By Federal Register citation</p>
+        <ul>
+          <li><a href="#"><span class="no">82 FR 7629</span><span class="t">Memorandum on Hiring Freeze</span></a></li>
+          <li><a href="#"><span class="no">90 FR 8805</span><span class="t">Memorandum on Return to In-Person Work</span></a></li>
+        </ul>
+      </div>
+      <div class="tile k-bill">
+        <div class="head"><h2>Bills and laws</h2><span class="n">68,914</span></div>
+        <p class="how">H.R. 1, S. 1, P.L. 119-21</p>
+        <ul>
+          <li><a href="#"><span class="no">P.L. 119-21</span><span class="t">An Act to provide for reconciliation pursuant to title II of H. Con. Res. 14</span></a></li>
+          <li><a href="#"><span class="no">H.R. 1</span><span class="t">One Big Beautiful Bill Act</span></a></li>
+        </ul>
+      </div>
+      <div class="tile k-dec">
+        <div class="head"><h2>Supreme Court</h2><span class="n">27,051</span></div>
+        <p class="how">By docket, e.g. 25-332 or 24A884</p>
+        <ul>
+          <li><a href="#"><span class="no">24-1287</span><span class="t">Trump v. Slaughter</span></a></li>
+          <li><a href="#"><span class="no">22-506</span><span class="t">Biden v. Nebraska</span></a></li>
+        </ul>
+      </div>
+      <div class="tile k-code">
+        <div class="head"><h2>U.S. Code</h2><span class="n">58,376</span></div>
+        <p class="how">Cite a section, e.g. 42 U.S.C. 1983</p>
+        <ul>
+          <li><a href="#"><span class="no">42 U.S.C. § 1983</span><span class="t">Civil action for deprivation of rights</span></a></li>
+          <li><a href="#"><span class="no">5 U.S.C. § 8335</span><span class="t">Mandatory separation</span></a></li>
+        </ul>
+      </div>
+      <div class="tile k-rep">
+        <div class="head"><h2>Reports</h2><span class="n">212</span></div>
+        <p class="how">Commissions and investigations</p>
+        <ul>
+          <li><a href="#"><span class="no">Report</span><span class="t">The 9/11 Commission Report</span></a></li>
+          <li><a href="#"><span class="no">Report</span><span class="t">Report of the President's Commission on the Assassination of President Kennedy</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="span">
+      <h3><span>When the documents are from</span><a href="#">Open the timeline →</a></h3>
+      <div class="bars">
+        <i style="--h:14%"></i><i style="--h:18%"></i><i style="--h:16%"></i><i style="--h:22%"></i><i style="--h:20%"></i>
+        <i style="--h:26%"></i><i style="--h:24%"></i><i style="--h:30%"></i><i style="--h:34%"></i><i style="--h:32%"></i>
+        <i style="--h:38%"></i><i style="--h:42%"></i><i style="--h:40%"></i><i style="--h:46%"></i><i style="--h:50%"></i>
+        <i style="--h:48%"></i><i style="--h:56%"></i><i style="--h:60%"></i><i style="--h:58%"></i><i style="--h:66%"></i>
+        <i style="--h:72%"></i><i style="--h:78%"></i><i style="--h:84%"></i><i style="--h:90%"></i><i style="--h:96%" class="hi"></i><i style="--h:100%" class="hi"></i>
+      </div>
+      <div class="years"><span>1789</span><span>1850</span><span>1900</span><span>1950</span><span>2000</span><span>2026</span></div>
+    </section>
+  </main>
+</body>
+</html>

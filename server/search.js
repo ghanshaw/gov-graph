@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import NodeCache from 'node-cache';
 import { pool } from './db.js';
 import { resolveRefs } from './tags.js';
 import { parseSearchQuery, normalizeQuery } from './lib/search-query.js';
@@ -449,6 +450,74 @@ export async function search({ query, kinds, page = 1, perPage = 20 }) {
   return { rows, counts, totalCount, reachable, page, perPage, mode };
 }
 
+// ---------------------------------------------------------------------------------------------
+// The home page before a search (client/src/pages/Explore.jsx): what is here, so there is something to
+// click without typing. For each kind, how many documents there are, how to search for one, and two
+// examples that are real rows (by ref, resolved by resolveRefs like every other link); and how many
+// documents there are in each year.
+
+const cache = new NodeCache({ stdTTL: 600 });
+
+// The examples are chosen by hand and are well-known documents; a ref with no row is dropped.
+const OVERVIEW = [
+  { kind: 'eo', how: 'By number, e.g. EO 14160', refs: ['fr:2025-02007', 'fr:2013-03915'],
+    count: `SELECT count(*)::int AS n FROM executive_documents WHERE doc_type = 'executive_order' AND source_id !~ '^[CR][0-9]-'` },
+  { kind: 'memo', how: 'By title or Federal Register number', refs: [],
+    count: `SELECT count(*)::int AS n FROM executive_documents WHERE doc_type = 'memorandum'`,
+    latest: `SELECT 'fr:' || source_id AS ref FROM executive_documents WHERE doc_type = 'memorandum' ORDER BY signed_date DESC, source_id LIMIT 2` },
+  { kind: 'bill', how: 'H.R. 1, S. 1, P.L. 119-21', refs: ['bill:119-HR-1', 'bill:117-HR-4346'],
+    count: `SELECT count(*)::int AS n FROM legislation` },
+  { kind: 'decision', how: 'By docket, e.g. 25-332 or 24A884', refs: ['scotus:25-332', 'scotus:22-506'],
+    count: `SELECT count(*)::int AS n FROM court_decisions WHERE court = 'scotus'` },
+  { kind: 'code', how: 'Cite a section, e.g. 42 U.S.C. 1983', refs: ['usc:/us/usc/t42/s1983', 'usc:/us/usc/t8/s1401'],
+    count: `SELECT count(*)::int AS n FROM usc_nodes WHERE kind = 'section' AND slug IS NOT NULL` },
+  { kind: 'report', how: 'Commissions and investigations', refs: ['report:9-11-commission'],
+    count: `SELECT count(*)::int AS n FROM reports` },
+];
+
+// Documents per year: orders and memoranda by signing date, Supreme Court decisions by decision date.
+// Bills are left out on purpose: they are loaded only from the 115th Congress (2017) and number up to
+// 12,000 a year, so with them every earlier year is a sliver and the strip shows where the loading
+// began, not what there is. The kinds here run from 2001 (orders), 2009 (memoranda) and 2020 (decisions).
+const PER_YEAR = `
+  SELECT y::int AS year, sum(n)::int AS count FROM (
+    SELECT extract(year FROM signed_date) AS y, count(*) AS n FROM executive_documents WHERE signed_date IS NOT NULL GROUP BY 1
+    UNION ALL SELECT extract(year FROM date_decided), count(*) FROM court_decisions WHERE date_decided IS NOT NULL GROUP BY 1
+  ) x GROUP BY y ORDER BY y`;
+
+async function exploreOverview() {
+  const cached = cache.get('overview');
+  if (cached) return cached;
+
+  const kinds = await Promise.all(OVERVIEW.map(async o => {
+    const { rows: [{ n }] } = await pool.query(o.count);
+    const refs = o.latest ? (await pool.query(o.latest)).rows.map(r => r.ref) : o.refs;
+    return { kind: o.kind, how: o.how, count: n, refs };
+  }));
+
+  // One lookup for every example, in the same code the tag and favorite pages use.
+  const resolved = new Map((await resolveRefs(kinds.flatMap(k => k.refs))).map(i => [i.ref, i]));
+  const overview = {
+    kinds: kinds.map(({ refs, ...k }) => ({
+      ...k,
+      // A ref with no row (or no link) is dropped rather than shown broken.
+      examples: refs.map(ref => resolved.get(ref)).filter(i => i?.kind && i.href).map(i => ({ ref: i.ref, label: i.label, title: i.title, href: i.href })),
+    })),
+    years: (await pool.query(PER_YEAR)).rows,
+  };
+  cache.set('overview', overview);
+  return overview;
+}
+
+// Called by the server as it starts (server/index.js), so the first visitor to the home page does not
+// wait for a cold database (about 8 s) and the ten minutes of cache start early. A failure is only
+// logged: the query runs again when the page asks. Not run on import, so scripts that import this file
+// (create-search-indexes.js) do no work and leave nothing running.
+export function warmSearch() {
+  return exploreOverview().catch(err => console.warn(`search: home page overview not warmed (${err.message})`));
+}
+
 export const searchQueries = {
   search: (_, args) => search(args),
+  exploreOverview: () => exploreOverview(),
 };

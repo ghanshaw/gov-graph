@@ -82,6 +82,32 @@ export const typeDefs = `#graphql
     mode: String!
   }
 
+  # What is on the home page before a search (server/search.js exploreOverview): per kind, how many
+  # documents, how to search for one, and examples that are real rows; and documents per year.
+  type ExploreExample {
+    ref: String!
+    label: String
+    title: String
+    href: String!
+  }
+
+  type ExploreKind {
+    kind: String!
+    count: Int!
+    how: String!
+    examples: [ExploreExample!]!
+  }
+
+  type ExploreYear {
+    year: Int!
+    count: Int!
+  }
+
+  type ExploreOverview {
+    kinds: [ExploreKind!]!
+    years: [ExploreYear!]!
+  }
+
   # A user of the app (server/users.js); not a person in \`people\`.
   type User {
     id: String!
@@ -966,6 +992,9 @@ export const typeDefs = `#graphql
     # report) narrows the rows returned; it never changes what was found, and counts always cover every kind,
     # so a filter rail stays the same whichever kind is chosen. Empty means all.
     search(query: String!, kinds: [String!], page: Int, perPage: Int): SearchPage!
+
+    # The home page before a search: what is here, with examples to click. Cached for ten minutes.
+    exploreOverview: ExploreOverview!
 
     # The current user (CURRENT_USER_ID until there is sign-in); null if none is set.
     me: User

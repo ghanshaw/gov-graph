@@ -11,6 +11,7 @@ import { resolvers } from './resolvers.js';
 import { pdfRouter } from './pdf.js';
 import { currentUser } from './users.js';
 import { basicAuth } from './auth.js';
+import { warmSearch } from './search.js';
 
 https.globalAgent.setMaxListeners(50);
 
@@ -47,4 +48,5 @@ if (fs.existsSync(path.join(CLIENT_DIST, 'index.html'))) {
 
 app.listen(PORT, () => {
   console.log(`🚀 Server ready at http://localhost:${PORT}/graphql`);
+  warmSearch();
 });

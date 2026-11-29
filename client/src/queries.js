@@ -496,6 +496,17 @@ export const SEARCH = gql`
   }
 `;
 
+// The home page before a search: each kind with its count, how to search for one and examples; and
+// documents per year.
+export const GET_EXPLORE_OVERVIEW = gql`
+  query GetExploreOverview {
+    exploreOverview {
+      kinds { kind count how examples { ref label title href } }
+      years { year count }
+    }
+  }
+`;
+
 export const GET_FAVORITES = gql`
   query GetFavorites {
     me { id name }

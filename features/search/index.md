@@ -222,7 +222,15 @@ address updates), the back button, and the page on a narrow window.
   indexes; `executive_documents (number)`. No large table was rewritten (the rewrites took 0.1 to 4.9 s each);
   `legislation` was not touched. Largest index: 43 MB on `bill_titles.title`
 - [x] The home page is search, at `/`; the presidents list is at `/presidents` (nav, three breadcrumbs)
-- [x] `PageLayout rail={false}`: a page with no rail, one centred column
+- [x] Home page redesigned to the Atlas reference (`server/references/search-design/c-atlas.html`),
+  2026-11-29: a centred title and a square search box with a square button; a square tile for each kind
+  with its real count, how to search for it, and two real examples to click; and a strip of documents
+  by year. Square corners everywhere and one colour (the accent): the reference's colour for each
+  branch of government (top borders, hover borders, counts) is not used (user, 2026-11-29). The results
+  page's box is square too (`.search.angular`, via `SearchBox className`), so the two match; the search
+  boxes of other pages are unchanged. GraphQL `exploreOverview` (counts, examples by ref resolved by
+  `resolveRefs`, documents per year), cached ten minutes and looked up as the server starts
+  (`warmSearch`, called from `server/index.js`) so the first visitor does not wait for a cold database
 - [x] `server/lib/bill-search.js`: `parseBillQuery` ("H.R. 1", "hr1", "H. J. Res. 12", "Senate Bill 5",
   with the Congress before or after: "119-hr-1", "H.R. 1 (119th Congress)"; "Public Law 119-21",
   "P.L. 119-21", "Pub. L. No. 119-21", "Private Law 115-1") and `titleKind`. Test: `bill-search.test.js`
@@ -256,6 +264,12 @@ address updates), the back button, and the page on a narrow window.
   finds nothing). Matching each word of a title needs a word list (`pg_trgm` over `ts_stat` words)
 - [ ] The Affordable Care Act, the Voting Rights Act and other laws before the 115th Congress are not in
   results: those Congresses are not loaded. A search for them finds only later bills that mention them
+- [ ] The year strip counts orders (from 2001), memoranda (from 2009) and decisions (from 2020), not bills:
+  bills are loaded from 2017 only and number up to 12,000 a year, so with them every earlier year was a
+  sliver and the strip showed where loading began. It says so under the strip. Revisit when more
+  Congresses are loaded
+- [ ] The tile examples are chosen by hand in `OVERVIEW` (`server/search.js`); a ref with no row is
+  dropped. The Reports tile has one report because there is one
 - [ ] Searching while typing: `Box` is keyed by the address's search, so it remounts when the address
   updates 400 ms after the last key. Check the caret does not jump when editing the middle of a search
 - [ ] A search typed with fewer than 3 characters says nothing (the page shows the prompt)

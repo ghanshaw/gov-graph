@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search — Alternative A: Registry (mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Alternative A, Registry: the search box is wide and sits at the top of the page like the
+     filter bar of a list page. Under it, the kinds of document we hold are an index with real
+     counts, so the empty page is also a table of contents. Dark teal tokens, no cards. */
+  :root {
+    --bg: #ffffff; --panel: #f7f8fa; --text: #14181f; --muted: #667085; --rule: #e4e7ec;
+    --accent: #0f766e; --accent-soft: #e6f4f2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; font-size: 14.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  .top { border-bottom: 1px solid var(--rule); }
+  .top-inner { max-width: 1240px; margin: 0 auto; padding: 12px 28px; display: flex; align-items: flex-start; gap: 32px; min-height: 54px; }
+  .brand { font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; line-height: 30px; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; line-height: 30px; color: var(--muted); white-space: nowrap; }
+  .top nav a.on { color: var(--text); font-weight: 600; }
+  .top nav a:hover { color: var(--text); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 56px 28px 80px; }
+  .wrap { max-width: 880px; }
+
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 6px; }
+  .sub-head { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+  .sub-head b { color: var(--text); font-weight: 600; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; }
+
+  /* The bar: one wide field with the button joined to it */
+  .bar { display: flex; align-items: stretch; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); box-shadow: 0 1px 0 rgba(16,24,40,.04); }
+  .bar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .bar .glass { display: grid; place-items: center; width: 48px; color: var(--muted); font-size: 16px; }
+  .bar input { flex: 1; border: 0; outline: none; background: none; font: inherit; font-size: 17px; padding: 15px 0; color: var(--text); min-width: 0; }
+  .bar input::placeholder { color: #98a2b3; }
+  .bar button { border: 0; margin: 6px; padding: 0 20px; border-radius: 7px; background: var(--accent); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+  /* Kind tabs under the bar: they filter, so they are the same as the rail on a results page */
+  .kinds { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 14px 0 0; }
+  .kinds a { font-size: 13px; color: var(--muted); padding: 4px 11px; border-radius: 999px; }
+  .kinds a:hover { background: var(--panel); color: var(--text); }
+  .kinds a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+  .try { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 20px; font-size: 13px; color: var(--muted); }
+  .chip { display: inline-flex; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; font-weight: 500; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; }
+  .chip:hover { background: #d3ece8; }
+
+  /* The index of what we hold */
+  .index { margin-top: 52px; }
+  .index h2 { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 0; padding: 10px 12px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--text); display: flex; justify-content: space-between; }
+  .row { display: grid; grid-template-columns: 190px 1fr 110px 28px; gap: 16px; align-items: baseline; padding: 14px 12px; border-bottom: 1px solid var(--rule); }
+  .row:hover { background: var(--panel); }
+  .row .name { font-weight: 600; }
+  .row .what { color: var(--muted); font-size: 13.5px; }
+  .row .what .mono { color: var(--accent); font-size: 12.5px; font-weight: 500; }
+  .row .n { text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; }
+  .row .go { color: var(--muted); text-align: right; }
+  .row:hover .go { color: var(--accent); }
+  .foot { font-size: 12px; color: var(--muted); margin-top: 14px; }
+
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 1fr auto; }
+    .row .what, .row .go { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="top-inner">
+      <a class="brand" href="#">GovGraph <span>Public Records</span></a>
+      <nav>
+        <a class="on" href="#">Search</a><a href="#">Presidents</a><a href="#">Executive Orders</a><a href="#">Supreme Court</a>
+        <a href="#">Congress</a><a href="#">U.S. Code</a><a href="#">Reports</a><a href="#">People</a>
+        <a href="#">Demographics</a><a href="#">Timeline</a><a href="#">Economic Data</a><a href="#">Corpus</a>
+        <a href="#">Case Graph</a><a href="#">Taxonomies</a><a href="#">Sources</a><a href="#">Tags</a><a href="#">Favorites</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+      <h1>Search</h1>
+      <p class="sub-head">Every document we hold, by <b>number</b> or by title.</p>
+
+      <div class="bar">
+        <span class="glass">⌕</span>
+        <input type="text" placeholder="A title, EO 14160, 25-332, 42 U.S.C. 1983, H.R. 1…" autofocus>
+        <button type="button">Search</button>
+      </div>
+
+      <div class="kinds">
+        <a class="on" href="#">All</a>
+        <a href="#">Executive orders</a>
+        <a href="#">Memoranda</a>
+        <a href="#">Bills and laws</a>
+        <a href="#">Supreme Court</a>
+        <a href="#">U.S. Code</a>
+        <a href="#">Reports</a>
+      </div>
+
+      <div class="try">
+        Try
+        <a class="chip" href="#">H.R. 1</a>
+        <a class="chip" href="#">EO 14160</a>
+        <a class="chip" href="#">birthright citizenship</a>
+        <a class="chip" href="#">42 U.S.C. 1983</a>
+        <a class="chip" href="#">25-332</a>
+      </div>
+
+      <section class="index">
+        <h2><span>What we hold</span><span>Documents</span></h2>
+        <a class="row" href="#">
+          <span class="name">Executive orders</span>
+          <span class="what">Signed by the President. Search by number, e.g. <span class="mono">EO 14160</span></span>
+          <span class="n">11,420</span><span class="go">→</span>
+        </a>
+        <a class="row" href="#">
+          <span class="name">Memoranda</span>
+          <span class="what">Presidential memoranda, cited by Federal Register page, e.g. <span class="mono">82 FR 7629</span></span>
+          <span class="n">3,208</span><span class="go">→</span>
+        </a>
+        <a class="row" href="#">
+          <span class="name">Bills and laws</span>
+          <span class="what">Congress from the 115th on. Try <span class="mono">H.R. 1</span> or <span class="mono">P.L. 119-21</span></span>
+          <span class="n">68,914</span><span class="go">→</span>
+        </a>
+        <a class="row" href="#">
+          <span class="name">Supreme Court</span>
+          <span class="what">Decisions by docket, e.g. <span class="mono">25-332</span> or <span class="mono">24A884</span></span>
+          <span class="n">27,051</span><span class="go">→</span>
+        </a>
+        <a class="row" href="#">
+          <span class="name">U.S. Code</span>
+          <span class="what">Every section, e.g. <span class="mono">42 U.S.C. § 1983</span></span>
+          <span class="n">58,376</span><span class="go">→</span>
+        </a>
+        <a class="row" href="#">
+          <span class="name">Reports</span>
+          <span class="what">Reports of commissions and investigations</span>
+          <span class="n">212</span><span class="go">→</span>
+        </a>
+        <p class="foot">Counts are illustrative in this mock. Searches match titles and numbers only, not the full text.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
