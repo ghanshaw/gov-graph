@@ -134,7 +134,7 @@ export default function Home() {
 
   return (
     <PageLayout rail={rail}>
-      <Crumbs items={[{ label: 'Presidents', to: '/' }, { label: meta.name, to: `/${slug}` }, { label: docMeta.label }]} />
+      <Crumbs items={[{ label: 'Presidents', to: '/presidents' }, { label: meta.name, to: `/${slug}` }, { label: docMeta.label }]} />
       <div className="page-head">
         <h1 className="page-title">
           {docMeta.label}

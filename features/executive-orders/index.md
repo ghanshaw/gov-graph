@@ -58,7 +58,10 @@ search and year filtering. Individual orders have detail and full-text views.
 - [ ] Add remaining presidents (Trump I, Bush, Clinton)
 - [ ] Add Proclamations document type
 - [ ] Add Notices / Rules document type
-- [ ] Fix search function (currently broken — may require own DB table)
+- [ ] Fix search function (currently broken). Decided 2026-11-28 (user): replace it with our own search, not
+  build on the Federal Register's. The search is built (`features/search`, home page `/`, kinds `eo` and
+  `memo`, by number and title); the order lists' own search box and year counts still call the Federal
+  Register and have not been moved onto it
 
 ## Decisions / Notes
 - `:slug` param is the Federal Register president slug (e.g. `barack-obama`, `donald-trump`)

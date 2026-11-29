@@ -1,0 +1,15 @@
+{
+  "about": "Names people search by that are not the words of a title. Read by server/search.js and expanded in the query (hosted Supabase does not let us edit dictionary files): a search containing any of `terms`, as whole words, also matches every phrase in `means`. Entered by hand, one entry per idea, each with a note saying where it comes from. Add an entry only with a source; do not invent. Not for names Congress.gov already records as a title (those match as they are: see bill-names.json for ours).",
+  "synonyms": [
+    {
+      "terms": ["Obamacare", "ObamaCare"],
+      "means": ["Patient Protection and Affordable Care Act", "Affordable Care Act"],
+      "note": "Congress.gov's own titles use both: 115-HR-1072 is titled \"Obamacare Replacement Act\" and its official title is \"To repeal provisions of the Patient Protection and Affordable Care Act and provide private health insurance …\"; 115-HR-1718's short title is \"ObamaCare Repeal Act\". The Act itself (Pub. L. 111-148) has no title with the word, so a search for it matches only through this entry."
+    },
+    {
+      "terms": ["ACA"],
+      "means": ["Patient Protection and Affordable Care Act", "Affordable Care Act"],
+      "note": "Abbreviation of the Act's name, widely used for it; kept on the user's say-so, no further source needed (user, 2026-11-28). It appears in no stored title, so it matches only through this entry."
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 
 const NAV = [
-  { to: '/', label: 'Presidents' },
+  { to: '/', label: 'Search' },
+  { to: '/presidents', label: 'Presidents' },
   { to: '/executive-orders', label: 'Executive Orders' },
   { to: '/supreme-court', label: 'Supreme Court' },
   { to: '/congress', label: 'Congress' },
@@ -25,12 +26,14 @@ export default function Header() {
   return (
     <header className="top">
       <div className="top-inner">
-        <Link className="brand" to="/">GovLens <span>Public Records</span></Link>
+        <Link className="brand" to="/">GovGraph <span>Public Records</span></Link>
         <nav>
           {NAV.map(({ to, label }) => {
-            // President pages live at the root (/:slug/…), so "Presidents" is whatever no other item claims.
-            const active = to === '/'
-              ? !NAV.some(item => item.to !== '/' && pathname.startsWith(item.to))
+            // Search is the home page, and only that. President pages live at the root (/:slug/…), so
+            // "Presidents" is /presidents and whatever else no other item claims.
+            const claimed = path => NAV.some(item => item.to !== '/' && item.to !== '/presidents' && path.startsWith(item.to));
+            const active = to === '/' ? pathname === '/'
+              : to === '/presidents' ? pathname.startsWith('/presidents') || (pathname !== '/' && !claimed(pathname))
               : pathname.startsWith(to);
             return <Link key={to} to={to} className={active ? 'on' : undefined}>{label}</Link>;
           })}

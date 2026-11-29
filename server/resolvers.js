@@ -14,6 +14,7 @@ import { uscQueries } from './usc.js';
 import { tagQueries, tagMutations } from './tags.js';
 import { userQueries } from './users.js';
 import { favoriteQueries, favoriteMutations } from './favorites.js';
+import { searchQueries } from './search.js';
 import { populationQueries } from './population.js';
 import { withUscReferences } from './lib/usc-references.js';
 import { parseBillQuery, KIND_WEIGHT } from './lib/bill-search.js';
@@ -405,6 +406,7 @@ export const resolvers = {
     ...tagQueries,
     ...userQueries,
     ...favoriteQueries,
+    ...searchQueries,
     ...populationQueries,
     executiveOrders: async (_, { president, documentType = 'executive_order', page = 1, perPage = 20, search, year, order }) => {
       // Federal Register sort orders; anything else falls back to oldest first.

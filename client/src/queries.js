@@ -480,6 +480,22 @@ export const GET_FAVORITE_STATE = gql`
   }
 `;
 
+// Every kind of document in one search (server/search.js). kinds limits it; counts are per kind, for
+// the rail, and are "at least" where capped.
+export const SEARCH = gql`
+  query Search($query: String!, $kinds: [String!], $page: Int, $perPage: Int) {
+    search(query: $query, kinds: $kinds, page: $page, perPage: $perPage) {
+      mode
+      totalCount
+      reachable
+      page
+      perPage
+      counts { kind count capped }
+      rows { ref kind jurisdiction title date matchedField matchedText score label href }
+    }
+  }
+`;
+
 export const GET_FAVORITES = gql`
   query GetFavorites {
     me { id name }

@@ -3,6 +3,7 @@ import { ApolloProvider } from '@apollo/client/react';
 import client from './apollo';
 import Header from './components/Header';
 import BackToTop from './components/BackToTop';
+import Explore from './pages/Explore';
 import Presidents from './pages/Presidents';
 import President from './pages/President';
 import Home from './pages/Home';
@@ -44,7 +45,8 @@ export default function App() {
       <BrowserRouter>
         <Header />
         <Routes>
-          <Route path="/" element={<Presidents />} />
+          <Route path="/" element={<Explore />} />
+          <Route path="/presidents" element={<Presidents />} />
           <Route path="/timeline" element={<Timeline />} />
           <Route path="/economy" element={<Economy />} />
           <Route path="/economy/:tab" element={<Economy />} />

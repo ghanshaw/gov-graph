@@ -28,6 +28,8 @@ cross-references, and legal relationships.
   `parse-legislators.js` (people) and `parse-slip-opinion.js` (Supreme Court slip
   opinion PDFs, read through `pdf-lines.js`). Run with `node --test server/lib/<file>.test.js`
 - `server/pdf.js` — PDF pass-through routes (see PDFs below)
+- `server/search.js` — the home page's search across every kind of document (see Search below); its
+  schema is applied by `server/seed/create-search-indexes.js`
 - `server/seed/` — ingest and load scripts; data files in `server/seed/data/`
 - `server/references/` — sample source documents kept for reference (e.g. the `eo-13636-*` files)
   and static HTML design mocks (`eo-list-design-*`, `eo-detail-design-*`; see Design Mocks)
@@ -95,7 +97,8 @@ Register HTML), both filled for all Obama, Trump (both terms) and Biden executiv
 Presidential memoranda are rows with `doc_type = 'memorandum'` and no `number`; their only
 identifier is `source_id` (584 rows, same four presidents, Federal Register set only).
 Federal Register correction and republication notices share an EO number with the order
-itself and have `source_id` like `C1-…` / `R1-…`.
+itself and have `source_id` like `C1-…` / `R1-…`. `title_search` (generated tsvector of `title`) is
+for search; so are `court_decisions.name_search`, `usc_nodes.heading_search` and `reports.title_search`.
 
 `court_decisions`: one row per decision of a court (`court` = 'scotus'; addressed by `slug`, the
 docket number: `25-332`, `145-orig`, `24a884`; `docket_numbers` text[], `name`, `term`, dates, `kind`
@@ -313,7 +316,8 @@ is read as one (`server/lib/bill-search.js`); words are matched by Postgres full
 source `congress.gov`), plus our own names in common use from `server/seed/data/bill-names.json`
 (source `govgraph`, loaded by `load-bill-names.js`). Bills whose status is not loaded are matched on
 `legislation.title` only. The words of each title are stored (`bill_titles.search`, `legislation.title_search`).
-A one-word search matching most bills ("act") takes about 4 s; others take well under 1 s.
+A one-word search matching most bills ("act") takes about 4 s in `billSearch`; others take well under 1 s.
+The home page's search (see Search below) reads the same titles but treats bills like every other kind.
 
 The session page's introduction-date orders come from `legislation` (19,531 bills of the 119th Congress
 have dates; re-run `load-bill-status-bulk.js` to pick up new bills); the update-date orders from Congress.gov.
@@ -321,6 +325,48 @@ have dates; re-run `load-bill-status-bulk.js` to pick up new bills); the update-
 Congress.gov quirks: the bill list sorts only by record update date, and the direction must be
 separated by a space (`sort=updateDate desc`; `updateDate+desc` is silently ignored). The bill
 detail response has no public URL, so the Congress.gov link is built from congress, type and number.
+
+## Search
+
+The home page (`/`, `client/src/pages/Explore.jsx`; the presidents list is at `/presidents`) searches every
+kind of document at once: executive orders (`eo`), memoranda (`memo`), bills (`bill`), Supreme Court
+decisions (`decision`), U.S. Code sections (`code`) and reports (`report`). GraphQL `search(query, kinds,
+page, perPage)`; tracked in `features/search/index.md`. In house only: it reads our own tables and never
+calls another site. Code: `server/search.js` (`SCHEMA`, one branch per kind, the merge),
+`server/lib/search-query.js` (identifiers), `server/lib/search-text.js` (minimum length, synonyms);
+`server/seed/create-search-indexes.js` creates what it needs (`--dry-run` prints the SQL).
+
+- **One row shape for every kind**: `ref` (the tag ref: `fr:`, `bill:`, `scotus:`, `usc:`, `report:`), `kind`,
+  `jurisdiction` (both plain text, so a state or a historical document is one more branch), `title`, `date`,
+  `matchedField` (`id` or `title` now; `name` and `body` later), `matchedText`, `score` (0 to 100 within
+  its kind). `href` and `label` come from `resolveRefs` in `server/tags.js`, the same code the tag and
+  favorite pages use. A shared index table could replace the branches with no change to the query or client.
+- **Ways to match, best first**: an identifier read from the box (`EO 14160`, `25-332`, `24a884`, `145-orig`,
+  `42 U.S.C. § 1983`, `H.R. 1`, `P.L. 119-21`, a Federal Register number such as `2025-02007`; score 100, an
+  exact indexed lookup; a bare `14160` is 90); then the words of the title (full-text, `english`, with
+  synonyms; the whole title 90, the phrase 70 to 89, the words 40 to 69, placed in the band by how much of
+  the title the search is); then, only if fewer than 5 rows were found, trigram similarity for typos (score 10 to 35). An
+  input can have several readings (`25-332` is a docket and is shaped like a Federal Register number); each
+  branch looks up the readings it understands. Words need 3 characters and a letter.
+- **Text columns**: a plain `text` column with a generated `tsvector` beside it, the same for every kind
+  (`executive_documents.title_search`, `court_decisions.name_search`, `usc_nodes.heading_search`,
+  `reports.title_search`; bills keep `bill_titles.search` and `legislation.title_search`). `structure` is
+  never searched; XML is an input for extracting text, never a search format. `pg_trgm` and `unaccent` are
+  installed (in the `extensions` schema); `unaccent` is not used yet (it is not immutable, so it cannot be
+  in a generated column).
+- **Synonyms** ("Obamacare" for the Affordable Care Act) are in `server/seed/data/search-synonyms.json`, a note
+  per entry, expanded in the query, because hosted Supabase does not let us edit dictionary files.
+- **Bills are not special**: every title a bill has had is matched like any other title, with no weight by
+  kind of title, no enacted boost and no grouping by proposal, so one law can appear several times (a House
+  bill, its Senate twin, a reintroduction). Grouping is `features/legislative-efforts`. `billSearch` (the
+  `/congress` pages) is unchanged.
+- **Speed**: all kinds are one SQL statement (one round trip); each kind scores at most 2,000 candidates and
+  keeps its best 200, so counts are "at least" where capped. "act" takes about 250 ms warm; the first
+  search after the server starts is slow (cold cache). The `kinds` filter only narrows the rows returned;
+  counts and every decision cover all kinds. Paging order is score, newest, then `ref`, the same in SQL
+  and JavaScript.
+- Known limits: titles only (no body or name search); the Congresses before the 115th are not loaded, so
+  the Affordable Care Act and Voting Rights Act themselves are not found; typo search compares whole titles.
 
 ## Supreme Court Decisions
 

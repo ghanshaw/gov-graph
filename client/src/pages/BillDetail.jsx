@@ -329,7 +329,7 @@ function RelatedBills({ relationships, congress }) {
                 {r.congress !== congress && <span className="sub">{ordinal(r.congress)} Congress</span>}
                 {r.note && <span className="sub">{r.note}</span>}
               </td>
-              <td className="date">{r.source === 'govgraph' ? 'GovLens' : r.identifiedBy}</td>
+              <td className="date">{r.source === 'govgraph' ? 'GovGraph' : r.identifiedBy}</td>
             </tr>
           ))}
         </tbody>
@@ -603,7 +603,7 @@ export default function BillDetail() {
           <RelatedBills relationships={relationships} congress={bill.congress} />
           <p className="note">
             Relationships as recorded on Congress.gov, with who identified each (mostly the Congressional Research
-            Service); “GovLens” marks ones added here. Bills not loaded here link to Congress.gov.
+            Service); “GovGraph” marks ones added here. Bills not loaded here link to Congress.gov.
           </p>
         </div>
       )}

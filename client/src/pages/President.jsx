@@ -55,7 +55,7 @@ export default function President() {
 
   return (
     <PageLayout rail={rail}>
-      <Crumbs items={[{ label: 'Presidents', to: '/' }, { label: meta.name }]} />
+      <Crumbs items={[{ label: 'Presidents', to: '/presidents' }, { label: meta.name }]} />
       <div className="page-head">
         <h1 className="page-title">
           {meta.name}

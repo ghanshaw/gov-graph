@@ -42,6 +42,46 @@ export const typeDefs = `#graphql
     note: String
   }
 
+  # One search result (server/search.js, features/search). Every kind of document returns this same row,
+  # so a shared index could replace the per-type searches without changing the query or the client.
+  # ref is the tag ref ("fr:2025-02137", "bill:119-HR-1", "scotus:25-332", "usc:/us/usc/t42/s1983",
+  # "report:9-11-commission"). kind and jurisdiction are plain text (eo, memo, bill, decision, code, report;
+  # federal today). matchedField is id | title (later name | body); matchedText is what matched.
+  # score is 0-100 within its kind of document, so rows of different kinds can be ordered together.
+  type SearchResult {
+    ref: String!
+    kind: String!
+    jurisdiction: String!
+    title: String
+    date: String
+    matchedField: String!
+    matchedText: String
+    score: Float!
+    label: String
+    href: String
+  }
+
+  # Rows matching in one kind, for the filter rail; always every kind, whatever kinds was. count stops at a
+  # cap (capped: true means "at least").
+  type SearchKindCount {
+    kind: String!
+    count: Int!
+    capped: Boolean!
+  }
+
+  type SearchPage {
+    rows: [SearchResult!]!
+    counts: [SearchKindCount!]!
+    # Every match, up to a cap per kind (see counts.capped).
+    totalCount: Int!
+    # How many rows can be paged to: each kind keeps its best 200, so this can be less than totalCount.
+    reachable: Int!
+    page: Int!
+    perPage: Int!
+    # How the rows were found: id | title | typo; none for a search too short to run.
+    mode: String!
+  }
+
   # A user of the app (server/users.js); not a person in \`people\`.
   type User {
     id: String!
@@ -920,6 +960,12 @@ export const typeDefs = `#graphql
     tags: [Tag!]!
     tagPage(word: String!): TagPageResult
     tagsForItem(ref: String!): [Tag!]!
+
+    # Every kind of document in one search (server/search.js): by identifier ("EO 14160", "25-332",
+    # "42 U.S.C. 1983", "H.R. 1") or by title, best match first. kinds (eo, memo, bill, decision, code,
+    # report) narrows the rows returned; it never changes what was found, and counts always cover every kind,
+    # so a filter rail stays the same whichever kind is chosen. Empty means all.
+    search(query: String!, kinds: [String!], page: Int, perPage: Int): SearchPage!
 
     # The current user (CURRENT_USER_ID until there is sign-in); null if none is set.
     me: User

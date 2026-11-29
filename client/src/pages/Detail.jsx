@@ -78,7 +78,7 @@ export default function Detail() {
 
   const crumbs = (
     <Crumbs items={[
-      { label: 'Presidents', to: '/' },
+      { label: 'Presidents', to: '/presidents' },
       { label: PRESIDENT_NAMES[slug] ?? slug, to: `/${slug}` },
       { label: type.plural, to: `/${slug}/${docType}` },
       { label: number ?? documentNumber },
